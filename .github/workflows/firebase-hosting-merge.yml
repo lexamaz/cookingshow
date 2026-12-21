@@ -1,0 +1,31 @@
+# Deploys public/ to the live site (cooking-show-kitchen.web.app) on every push to main.
+# Based on the workflow `firebase init hosting:github` writes.
+# It needs the repository secret FIREBASE_SERVICE_ACCOUNT_COOKING_SHOW_KITCHEN;
+# until that exists, runs skip the deploy with a warning instead of failing.
+# "Run workflow" on the Actions tab deploys again without a new commit.
+name: Deploy to Firebase Hosting on merge
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+concurrency:
+  group: firebase-live
+  cancel-in-progress: false
+jobs:
+  build_and_deploy:
+    runs-on: ubuntu-latest
+    env:
+      HAS_KEY: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_COOKING_SHOW_KITCHEN != '' }}
+    steps:
+      - if: env.HAS_KEY != 'true'
+        run: echo "::warning::Not deployed. Add the repository secret FIREBASE_SERVICE_ACCOUNT_COOKING_SHOW_KITCHEN, then use Run workflow."
+      - if: env.HAS_KEY == 'true'
+        uses: actions/checkout@v4
+      - if: env.HAS_KEY == 'true'
+        uses: FirebaseExtended/action-hosting-deploy@v0
+        with:
+          repoToken: ${{ secrets.GITHUB_TOKEN }}
+          firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_COOKING_SHOW_KITCHEN }}
+          channelId: live
+          projectId: cooking-show-kitchen

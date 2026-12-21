@@ -1,0 +1,28 @@
+rules_version = '2';
+
+// Cooking Show — Process Journal backup.
+// Each signed-in cook can read and write only their own folder: users/{their id}/items.
+// Everything else in the database is closed.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    match /users/{uid}/items/{item} {
+      function isOwner() {
+        return request.auth != null && request.auth.uid == uid;
+      }
+      function isEntry() {
+        let d = request.resource.data;
+        return d.keys().hasOnly(['s', 'k', 'v', 'd', 't'])
+          && d.keys().hasAll(['s', 'k', 'd', 't'])
+          && d.s is string && d.s.size() <= 64
+          && d.k is string && d.k.size() <= 1400
+          && d.d is bool
+          && d.t == request.time
+          && (!('v' in d) || (d.v is string && d.v.size() <= 900000));
+      }
+
+      allow read, delete: if isOwner();
+      allow create, update: if isOwner() && isEntry();
+    }
+  }
+}
