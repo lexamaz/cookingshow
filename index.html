@@ -10264,17 +10264,18 @@ function ckBuilderHTML(){
       </div>
       <div class="jr-page jr-page-notes">
         <div class="cook-form" id="cook-form" oninput="ckFormInput(event)" onchange="ckFormInput(event)">
+          <!-- Which franchise comes first, always shown (Ms. Maz, Dec 21) -->
+          <div class="cf-field ck-franchise"><label for="ck-room">Which franchise?</label><select id="ck-room"><option value="">&mdash;</option><option value="community">Community</option><option value="kitchen">Kitchen</option><option value="competition">Competition</option><option value="classroom">Classroom</option></select></div>
           <div class="cf-field"><label for="ck-dish">Your dish</label><input type="text" id="ck-dish" placeholder="e.g. Grandma&rsquo;s Sunday gravy, reimagined"></div>
           <div class="cf-field ck-k-only"><label for="ck-inspo">Inspiration photo</label><div class="ck-photo"><button type="button" class="btn small ck-red" onclick="document.getElementById('ck-inspo').click()">Upload photo</button><input type="file" id="ck-inspo" accept="image/*" style="display:none" onchange="ckInspoPhoto(this)"><img id="ck-inspo-thumb" class="ck-photo-thumb" alt="" style="display:none"></div>
-            <div class="ck-kname"><input type="text" id="ck-inspo-cap" maxlength="24" placeholder="Whose? e.g. Grandma" aria-label="Whose kitchen the inspiration comes from"><span>&rsquo;s kitchen</span></div>
+            <div class="ck-kname"><span>From</span><input type="text" id="ck-inspo-cap" maxlength="24" placeholder="e.g. Grandma&rsquo;s, Popcorn Country" aria-label="From: where the inspiration comes from"></div>
             <div class="ck-kbrief">${jrBriefBtn(!!(CK_ENTRY && NOTES[CK_ENTRY] && NOTES[CK_ENTRY].thread && NOTES[NOTES[CK_ENTRY].thread]), "addKitchenBrief(this)", "ck-kbrief")}</div></div>
           <div class="cf-field ck-k-only"><label for="ck-myname">Your Cooking Show name</label>
-            <div class="ck-kname"><input type="text" id="ck-myname" maxlength="24" placeholder="e.g. Ms. Maz" autocomplete="nickname"><span>&rsquo;s Kitchen</span></div></div>
+            <div class="ck-kname"><span>to</span><input type="text" id="ck-myname" maxlength="24" placeholder="e.g. Ms. Maz" autocomplete="nickname"><span>&rsquo;s Kitchen</span></div></div>
           <div class="cf-field"><label for="ck-photo">Your photo</label><div class="ck-photo"><button type="button" class="btn small ck-red" onclick="document.getElementById('ck-photo').click()">Upload photo</button><input type="file" id="ck-photo" accept="image/*" style="display:none" onchange="ckPhoto(this)"><img id="ck-photo-thumb" class="ck-photo-thumb" alt="" style="display:none"></div></div>
-          <!-- What the game set (room, concepts, brief): shown as chips, changed by hand (Ms. Maz, Dec 19) -->
+          <!-- What the game set (concepts, brief): shown as chips, changed by hand (Ms. Maz, Dec 19) -->
           <div class="ck-game" id="ck-game">
             <div class="ck-given" id="ck-given" hidden></div>
-            <div class="cf-field ck-g" data-g="room"><label for="ck-room">Which room?</label><select id="ck-room"><option value="">&mdash;</option><option value="classroom">Classroom</option><option value="competition">Competition</option><option value="community">Community / free-form</option><option value="kitchen">Kitchen</option></select></div>
             <div class="cf-field ck-g" data-g="concepts"><label>Which concept(s) did you cook?</label><div class="ck-concepts" id="ck-concepts"></div></div>
             <div class="cf-field ck-g" data-g="brief"><label for="ck-brief">Which challenge or brief?</label><input type="text" id="ck-brief" placeholder="e.g. Unit 2 &mdash; Winner, Winner, or your own brief"></div>
           </div>
@@ -10331,9 +10332,8 @@ function jbGivenLayout(){
   const game = $("ck-game"); if(!game) return;
   const v = jbGameVals(), sum = !!v.room && !CK_CHANGING, n = CK_ENTRY && NOTES[CK_ENTRY];
   const free = n ? ckIsFree(n) : !!(JB_PRESET && JB_PRESET.free);
-  CK_SUMMED = { room: sum && free, concepts: sum && v.cids.length > 0, brief: sum && !!v.brief };
+  CK_SUMMED = { room: false, concepts: sum && v.cids.length > 0, brief: sum && !!v.brief };
   const f = k => game.querySelector(`[data-g="${k}"]`);
-  f("room").hidden = sum;
   f("concepts").hidden = CK_SUMMED.concepts;
   f("brief").hidden = sum;
   game.classList.toggle("is-changing", CK_CHANGING);
@@ -10350,7 +10350,7 @@ function jbGivenChips(){
   el.hidden = false; el.classList.toggle("is-lone", !chips.length && !CK_SUMMED.brief);
   el.innerHTML = `<div class="ck-given-row">${chips.join("")}${btn("Change")}</div>${CK_SUMMED.brief ? `<p class="ck-given-brief">${esc(v.brief)}</p>` : ""}`;
 }
-function jbChange(){ CK_CHANGING = !CK_CHANGING; jbGivenLayout(); if(CK_CHANGING){ const r = $("ck-room"); if(r) r.focus({ preventScroll:true }); } }
+function jbChange(){ CK_CHANGING = !CK_CHANGING; jbGivenLayout(); if(CK_CHANGING){ const r = document.querySelector("#ck-concepts .ck-concept"); if(r) r.focus({ preventScroll:true }); } }
 /* Tap the card's empty frame to add the photo (Kitchen: the left frame is the inspiration, the right one yours). */
 function jbFrameEmpty(){
   const kit = $("ck-room") && $("ck-room").value === "kitchen";
@@ -10434,7 +10434,7 @@ function jbBuildD(){
               dice: pl ? [{ kind:"insp", id:CK_POTLUCK.insp, label:pl.label }] : ((n && n.dice) || []),
               challenge: ckKnownChallenge(brief) || (n && n.challenge) || null,
               focus:(n && n.focus) || null, zoom:(n && n.zoom) || 1 };
-  if(d.room === "kitchen"){ const c = ckPairCaps(v.inspoCap, v.myName); d.pair = [{ img:CK_INSPO, caption:c[0] }, { img:CK_PHOTO, caption:c[1] }]; }
+  if(d.room === "kitchen"){ d.pair = [{ img:CK_INSPO, caption:"" }, { img:CK_PHOTO, caption:"" }]; d.pairCap = ckKitchenCap(v.inspoCap, v.myName); }
   else if(!CK_PHOTO && JB_PAIR) d.pair = JB_PAIR;
   return d;
 }
@@ -10499,7 +10499,7 @@ function jrPostData(kind, key){
     const pl = n.potluck && String(n.potluck.brief || "").trim() === brief && cv2Type(n.potluck.insp);
     const photoKey = (n.photoKey && MEDIA[n.photoKey]) ? n.photoKey : jrSourcePhotoKey(n);
     const pairSlug = (CK_KITCHEN_PAIR && !photoKey && n.from && n.from.kind === "kitchen" && kitchenHasPost(n.from.key)) ? n.from.key : null;
-    const kpair = n.room === "kitchen" ? { inspoKey:(n.inspoKey && MEDIA[n.inspoKey]) ? n.inspoKey : null, caps:ckPairCaps(n.inspoCap, n.myName) } : null;
+    const kpair = n.room === "kitchen" ? { inspoKey:(n.inspoKey && MEDIA[n.inspoKey]) ? n.inspoKey : null, cap:ckKitchenCap(n.inspoCap, n.myName) } : null;
     return { d:{ room: n.room || "community", dish:(n.dish || "").trim(), story:(n.story || "").trim(), brief,
                  concepts:(n.concepts || []).map(id=>concept(id)).filter(Boolean),
                  dice: pl ? [{ kind:"insp", id:n.potluck.insp, label:pl.label }] : (n.dice || []),
@@ -10536,7 +10536,7 @@ function jrPostSig(pd){
   const d = pd.d;
   if(pd.brief) return JSON.stringify([jrPcStamp(), "brief", d, pd.photoKey, pd.photoKey ? mediaVer(pd.photoKey) : 0]);
   return JSON.stringify([jrPcStamp(), d.room, d.dish, d.brief, d.challenge, (d.concepts || []).map(c=>c.id), (d.dice || []).map(x=>x.id), pd.photoKey, pd.photoKey ? mediaVer(pd.photoKey) : 0, pd.pairSlug || "", d.focus || "", d.zoom || 1,
-    pd.kpair ? [pd.kpair.inspoKey, pd.kpair.inspoKey ? mediaVer(pd.kpair.inspoKey) : 0, pd.kpair.caps] : ""]);
+    pd.kpair ? [pd.kpair.inspoKey, pd.kpair.inspoKey ? mediaVer(pd.kpair.inspoKey) : 0, pd.kpair.cap] : ""]);
 }
 function jrPostSlot(kind, key){
   const pd = jrPostData(kind, key); if(!pd || !pd.hasPost) return "";
@@ -10565,7 +10565,7 @@ function jrHydratePosts(){
         try{
           const pd = it.pd, d = Object.assign({}, pd.d, { photo: await ckMediaImage(pd.photoKey) });
           if(pd.pairSlug) d.pair = await kitchenPairImages(pd.pairSlug);
-          if(pd.kpair) d.pair = [{ img: await ckMediaImage(pd.kpair.inspoKey), caption:pd.kpair.caps[0] }, { img:d.photo, caption:pd.kpair.caps[1] }];
+          if(pd.kpair){ d.pair = [{ img: await ckMediaImage(pd.kpair.inspoKey), caption:"" }, { img:d.photo, caption:"" }]; d.pairCap = pd.kpair.cap; }
           const cv = pd.brief ? await ckBriefCard(d) : await ckPostCanvas(d);
           const sm = document.createElement("canvas"); sm.width = 540; sm.height = 675;
           const sx = sm.getContext("2d"); sx.imageSmoothingEnabled = true; sx.imageSmoothingQuality = "high";
@@ -11422,6 +11422,13 @@ function ckKitchenOf(name, word){
   return (/['\u2019]s$/i.test(n) ? n : n + "\u2019s") + " " + word;
 }
 function ckPairCaps(inspoCap, myName){ return [ckKitchenOf(inspoCap, "kitchen"), ckKitchenOf(myName, "Kitchen") || CK_HOMEMADE]; }
+// The Kitchen card's one caption, under both photos: "From ____ to ____'s Kitchen" (Ms. Maz, Dec 21). A blank left empty is left out.
+// Kept in its two halves, so a caption too long for one line breaks before "to".
+function ckKitchenCap(inspoCap, myName){
+  const a = String(inspoCap || "").trim(), b = ckKitchenOf(myName, "Kitchen");
+  return a && b ? ["From " + a, "to " + b] : a ? ["From " + a] : b ? [b] : [];
+}
+function ckKitchenLine(inspoCap, myName){ return ckKitchenCap(inspoCap, myName).join(" "); }
 function ckInspoPhoto(inp){
   const f = inp.files && inp.files[0]; if(!f) return;
   if(CK_INSPO_URL) URL.revokeObjectURL(CK_INSPO_URL);
@@ -11819,7 +11826,7 @@ function ckPairMin(ctx, L, d, box){            // side by side: two photos, each
     ctx.save(); ctx.strokeStyle = L.ink; ctx.lineWidth = 3; mcRR(ctx, x - o, top - o, pw + 2*o, ph + 2*o, 12); ctx.stroke(); ctx.restore();
     return;
   }
-  const o = 14, gap = 2*o + 30, capH = pr.some(p=>p.caption) ? 58 : 0;
+  const o = 14, gap = 2*o + 30, capH = ((d.pairCap && d.pairCap.length) || pr.some(p=>p.caption)) ? 58 : 0;
   const pw = Math.min(440, (box.w - 2*o - 20 - gap)/2), ph = Math.min(pw*1.42, box.h - capH - 2*o - 8), top = box.y + o + (box.h - 2*o - ph - capH)/2;
   pr.forEach((p, i)=>{
     const x = box.x + box.w/2 + (i ? gap/2 : -gap/2 - pw);
@@ -11829,6 +11836,16 @@ function ckPairMin(ctx, L, d, box){            // side by side: two photos, each
     if(p.caption){ const f = ckCapsFit(ctx, p.caption, pw + 2*o, 2, 21, 13, .22, 500);
       f.lines.forEach((l, k)=>ckCaps(ctx, l, x + pw/2, top + ph + o + 40 - (f.lines.length - 1)*f.lh/2 + k*f.lh, f.fs, .22, 500, L.ink, "center")); }
   });
+  if(d.pairCap && d.pairCap.length){             // Kitchen: one caption across both photos, one line if it fits (down to 16px), else broken before "to"
+    const w = 2*pw + gap + 2*o, parts = d.pairCap.map(t=>String(t).toUpperCase()), wide = (t, fs)=>ckCapsW(ctx, t, fs, .22, 500) > w;
+    let fs = 21, lines = [parts.join(" ")];
+    while(fs > 16 && wide(lines[0], fs)) fs--;
+    if(wide(lines[0], fs)){
+      if(parts.length === 2){ fs = 19; lines = parts; while(fs > 13 && lines.some(t=>wide(t, fs))) fs--; }
+      else { const g = ckCapsFit(ctx, lines[0], w, 2, 19, 13, .22, 500); fs = g.fs; lines = g.lines; }
+    }
+    lines.forEach((l, k)=>ckCaps(ctx, l, box.x + box.w/2, top + ph + o + 40 + k*fs*1.34, fs, .22, 500, L.ink, "center"));
+  }
 }
 async function ckPostCanvas(d){
   d = Object.assign({}, d, { photo: ckVivid(ckTrimmed(d.photo)) });
