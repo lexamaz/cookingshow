@@ -1,7 +1,10 @@
 rules_version = '2';
 
-// Cooking Show — Process Journal backup.
-// Each signed-in cook can read and write only their own folder: users/{their id}/items.
+// Cooking Show — Process Journal: accounts, and Ms. Maz's public journal.
+// - Each signed-in cook can read and write only their own folder: users/{their id}/items.
+// - public/journal and publicphotos/{id} are Ms. Maz's public journal: anyone can read them, only her account can
+//   write them. Her account is the one with a document in owners/{her user id}, made by hand in the Firebase console;
+//   nothing on the site can add one.
 // Everything else in the database is closed.
 service cloud.firestore {
   match /databases/{database}/documents {
@@ -23,6 +26,29 @@ service cloud.firestore {
 
       allow read, delete: if isOwner();
       allow create, update: if isOwner() && isEntry();
+    }
+
+    function isMaz() {
+      return request.auth != null
+        && exists(/databases/$(database)/documents/owners/$(request.auth.uid));
+    }
+
+    match /owners/{uid} {
+      allow get: if request.auth != null && request.auth.uid == uid;
+    }
+    match /public/journal {
+      allow get: if true;
+      allow create, update: if isMaz()
+        && request.resource.data.keys().hasOnly(['v', 't'])
+        && request.resource.data.v is string && request.resource.data.v.size() <= 1000000;
+      allow delete: if isMaz();
+    }
+    match /publicphotos/{photo} {
+      allow get: if true;
+      allow create, update: if isMaz()
+        && request.resource.data.keys().hasOnly(['b', 't'])
+        && request.resource.data.b is string && request.resource.data.b.size() <= 900000;
+      allow delete: if isMaz();
     }
   }
 }
