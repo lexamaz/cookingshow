@@ -2777,8 +2777,9 @@ body.csc .rf-modes{ --rm:var(--mustard-deep); }
 .ssc-free textarea:focus{ outline:none; border-color:var(--rm, var(--accent)); }
 
 /* ---------- The Process Journal's pages (Ms. Maz, Dec 22) ----------
-   White pages, big food photos on one thin border of hand-cut paper in the color of the cook's concept, everything else
-   black line: cut-out letters, handwriting, stamps and a doodle for each franchise. Kitchen collects postcards, Classroom
+   White pages, big food photos in a thin frame of hand-cut paper in the franchise's color, with a line of the concept's color
+   inside it; everything else black line: cut-out letters, one handwriting, stamps and a doodle for each franchise. The game's
+   pieces (cards, coins, the die, postage) are sketched on the page beside each entry, never on the photo. Kitchen collects postcards, Classroom
    slides, Competition plates, Community polaroids; three to a page. Tapping one lifts it off the page and turns it over
    to the cook's own words. Every size is in em off the page's width (--pg), so the same object sits on a page, lifts off
    it and prints. Class names start with p- so nothing else on the site reaches them. */
@@ -2810,48 +2811,63 @@ body.csc .rf-modes{ --rm:var(--mustard-deep); }
 .pj-jump button[aria-pressed=true], .pj-views button[aria-pressed=true]{ background:#3A3834; color:#FBF7EE; }
 .pj-views{ display:flex; flex-wrap:wrap; justify-content:center; gap:8px; margin:0 0 18px; }
 /* the title: small cut-out letters, drawn in line */
-.p-ttl{ position:absolute; left:5.5%; top:2.9%; height:calc(var(--pg) * .092); } .p-ttl svg{ display:block; height:100%; width:auto; overflow:visible; }
-/* the franchise's color (Ms. Maz, Dec 22): its name, and one very slim line; the concept's color stays the strong one */
+.p-ttl{ position:absolute; left:5.5%; top:2.9%; height:calc(var(--pg) * .092); } .p-pg.r > .p-ttl{ left:auto; top:auto; right:5.5%; bottom:5.8%; } .p-ttl svg{ display:block; height:100%; width:auto; overflow:visible; }
+/* the franchise's color (Ms. Maz, Dec 22): its name and the frame. The concept's: the line inside the frame. Where the two are close, "i like the color echoes" */
 .p-pg{ --fr:var(--p-ink); } .p-pg[data-room="kitchen"], #pj-card.p-postcard{ --fr:#3E8C5C; } .p-pg[data-room="classroom"], #pj-card.p-slide{ --fr:#C6901F; } .p-pg[data-room="competition"], #pj-card.p-plate{ --fr:#3F66B0; } .p-pg[data-room="community"], #pj-card.p-pola{ --fr:#C73E63; } #pj-card.p-note{ --fr:var(--p-ink); }
 .p-ttl .t-out{ fill:#fff; stroke:var(--fr); } .p-ttl .t-in{ fill:var(--fr); stroke:var(--fr); } .p-ttl .t-c{ fill:var(--fr); } .p-ttl .t-w{ fill:#fff; }
-.p-face::after{ content:""; position:absolute; inset:.17em; border:.075em solid var(--fr); pointer-events:none; z-index:2; }
-.p-pola .p-face::after{ inset:.36em; } .p-note .p-face::after, .p-plate .p-face::after{ display:none; } .p-blank .p-face::after, .p-open .p-face::after{ inset:0; }
-.p-cap, .p-art, .p-arw{ position:absolute; left:calc(var(--x) * 1%); top:calc(var(--y) * 1%); width:calc(var(--w) * 1%); }
+.p-face::after{ content:""; position:absolute; inset:.2em; border:max(2px, .25em) solid; border-color:var(--k1, transparent) var(--k2, transparent) var(--k2, transparent) var(--k1, transparent); pointer-events:none; z-index:2; }
+.p-pola .p-face::after{ inset:.28em; } .p-plate .p-face::after{ inset:1.42em; border-radius:50%; } .p-note .p-face::after{ display:none; }
+.p-blank .p-face::after, .p-open .p-face::after{ inset:0; border:max(1.4px, .12em) solid var(--fr); } .p-plate.p-blank .p-face::after, .p-plate.p-open .p-face::after{ inset:1.42em; }
+.p-cap, .p-art, .p-sk{ position:absolute; left:calc(var(--x) * 1%); top:calc(var(--y) * 1%); width:calc(var(--w) * 1%); }
 .p-cap{ font:400 calc(var(--pg) * .05)/1.24 var(--p-hand); text-align:center; text-wrap:balance; overflow-wrap:anywhere; } .p-cap .kp-w{ --ws:1; font-size:calc(var(--pg) * .044); margin-bottom:.28em; color:var(--p-ink); overflow-wrap:normal; }
 .p-cap .kp-w.f-places{ font-size:calc(var(--pg) * .058); } .p-cap .kp-w.f-people, .p-cap .kp-w.f-cultures{ font-size:calc(var(--pg) * .066); } .p-cap .kp-w.f-occasions{ font-size:calc(var(--pg) * .033); } .p-cap .kp-w.f-flavors{ font-size:calc(var(--pg) * .04); }
-.p-cap small{ display:block; font-size:.78em; margin-top:.3em; }
+.p-cap .p-aw{ display:block; width:42%; margin:.15em auto 0; } .p-cap .p-aw.is-l svg{ transform:scaleX(-1); } .p-cap .p-aw svg{ display:block; width:100%; overflow:visible; }
+/* the game pieces, sketched beside the entry */
+.p-sk{ display:flex; justify-content:center; align-items:flex-start; gap:calc(var(--pg) * .022); line-height:1; } .p-cap .p-sk{ position:static; width:auto; gap:calc(var(--pg) * .012); margin-top:calc(var(--pg) * .012); }
+.p-ski{ display:block; flex:none; } .p-ski > svg{ display:block; margin:0 auto; overflow:visible; stroke-width:3.2; } .p-sk-card{ width:calc(var(--pg) * .085); } .p-sk-coin{ width:calc(var(--pg) * .105); } .p-sk-post{ width:calc(var(--pg) * .075); }
+.p-sk .p-ic *{ fill:#FEFEFD; stroke:inherit; stroke-width:2.6; stroke-linejoin:round; stroke-linecap:round; } .p-sk .is-ghost > svg{ stroke:var(--p-line); }
+.p-die{ position:relative; flex:none; width:3.1em; height:3.1em; border-radius:.55em; background:#fff; box-shadow:inset 0 0 0 .1em var(--p-ink), 0 .14em .3em rgba(0,0,0,.3); display:flex; align-items:center; justify-content:center; overflow:hidden; } .p-die .kp-w{ --ws:1; color:var(--p-ink); line-height:1; }
+.p-die .kp-w.f-times{ font-size:.98em; } .p-die .kp-w.f-places{ font-size:1em; } .p-die .kp-w.f-people{ font-size:1.2em; } .p-die .kp-w.f-cultures{ font-size:.86em; } .p-die .kp-w.f-occasions{ font-size:.415em; letter-spacing:-.02em; } .p-die .kp-w.f-flavors{ font-size:.53em; }
+.p-sk .p-die{ font-size:calc(var(--pg) * .036); background:none; box-shadow:none; border:.09em solid var(--p-ink); border-radius:.5em .7em .45em .65em / .65em .45em .7em .5em; } .p-sk .p-die.is-ghost{ border-color:var(--p-line); } .p-sk .p-die.is-ghost .kp-w{ color:#66645E; }
+/* and solid, on the backs */
+.p-tk{ position:relative; display:block; flex:none; background:var(--c); } .p-tk svg{ position:absolute; display:block; } .p-tk.is-coin{ width:3.3em; height:3.3em; border-radius:50%; box-shadow:0 0 0 .14em #fff, 0 .14em .3em rgba(0,0,0,.35), inset 0 0 0 .13em var(--c), inset 0 0 0 .2em rgba(255,255,255,.55); } .p-tk.is-coin svg{ width:2.1em; left:.6em; top:.6em; } .p-tk.is-ghost{ background:#fff; box-shadow:inset 0 0 0 .1em var(--c); }
+.p-tk.is-post{ width:2.3em; height:2.8em; background:radial-gradient(circle at .23em .23em, transparent .13em, #fff .15em) -.23em -.23em/.46em .46em; filter:drop-shadow(0 .06em .08em rgba(0,0,0,.3)); transform:rotate(-2deg); margin-top:.2em; } .p-tk.is-post + .p-tk.is-post{ transform:rotate(2.5deg); } .p-tk.is-post i{ position:absolute; inset:.24em; background:var(--c); } .p-tk.is-post svg{ width:1.6em; left:.35em; top:.6em; }
+.p-chip{ position:relative; display:inline-block; width:1.35em; height:1.35em; border-radius:.28em; background:var(--c); vertical-align:-.32em; margin-right:.3em; -webkit-text-stroke:0; } .p-chip svg{ position:absolute; left:.2em; top:.2em; width:.95em; height:.95em; }
 .p-art svg, .p-arw svg{ display:block; width:100%; height:auto; overflow:visible; } .p-pen{ fill:none; stroke:var(--p-ink); stroke-width:2.5; stroke-linecap:round; stroke-linejoin:round; }
 /* one entry: 20em wide at any size */
 .p-it{ position:absolute; left:calc(var(--x) * 1%); top:calc(var(--y) * 1%); width:20em; font-size:calc(var(--pg) * var(--w) / 2000); transform:rotate(var(--r, 0deg)); display:block; transition:transform .22s ease; margin:0; padding:0; border:0; background:none; color:inherit; text-align:left; line-height:1.3; letter-spacing:0; text-transform:none; }
 button.p-it{ cursor:pointer; } button.p-it:hover{ transform:rotate(0deg) translateY(-.2em) scale(1.02); z-index:5; } button.p-it:focus-visible{ outline:2px solid var(--p-ink); outline-offset:.6em; }
 .p-it.is-out{ visibility:hidden; } .p-it.is-flash{ animation:p-flash 1.4s ease; } @keyframes p-flash{ 30%{ transform:rotate(0deg) scale(1.07); } }
-.p-mnt{ display:block; position:relative; width:100%; height:100%; } .p-mats{ position:absolute; inset:0; display:block; filter:drop-shadow(0 .05em .06em rgba(30,25,20,.28)); } .p-mats i{ position:absolute; display:block; }
+.p-mnt{ display:block; position:relative; width:100%; height:100%; } .p-mats{ position:absolute; inset:0; display:block; filter:drop-shadow(0 .05em .06em rgba(30,25,20,.28)); } .p-mats i{ position:absolute; display:block; background:var(--fr); }
 .p-face{ display:block; position:relative; width:100%; height:100%; background:#fff; color:var(--p-ink); font-style:normal; } 
 .p-ph{ display:block; background:#F3F2EF center/cover no-repeat; } .p-open .p-ph:not([style*="url"]), .p-blank .p-ph{ background-color:transparent; }
-.p-hand{ font-family:var(--p-hand); font-weight:400; } .p-b{ font-family:var(--p-dis); font-weight:600; } .p-lb{ font-family:var(--p-lab); font-weight:700; } .p-dot{ display:inline-block; width:.56em; height:.56em; border-radius:50%; background:var(--c); margin-right:.32em; } .p-con{ white-space:nowrap; }
+/* one handwriting on every card, in ordinary upper and lower case; the spaced capitals stay on the plate's rim ("too much all caps"). Titles and labels are the same pen, pressed harder */
+.p-hand, .p-b, .p-lb{ font-family:var(--p-hand); font-weight:400; } .p-b{ -webkit-text-stroke:.03em currentColor; } .p-lb{ -webkit-text-stroke:.035em currentColor; } .p-con{ white-space:nowrap; }
 .p-seal{ position:absolute; z-index:4; display:block; } .p-seal svg{ display:block; width:100%; } .p-seal.is-disc{ background:#fff; border-radius:50%; box-shadow:inset 0 0 0 .1em var(--p-ink); padding:.24em; }
 .p-fit{ --fs:1; }
 .p-blank .p-slt, .p-blank .p-rim{ opacity:.62; }
 .jr-build:not([data-room="classroom"]) .ck-c-only{ display:none; }
 /* Kitchen: a postcard */
-.p-postcard{ height:13.33em; } .p-postcard .p-front{ padding:.42em; } .p-pair{ display:grid; grid-template-columns:1fr 1fr; gap:.3em; height:100%; } .p-pw{ display:flex; height:100%; align-items:center; justify-content:center; font-size:1.35em; } .p-pw .kp-w{ color:var(--p-ink); }
-.p-stamp{ position:absolute; z-index:3; top:.95em; right:.95em; width:2.7em; height:3.35em; background:radial-gradient(circle at .27em .27em, transparent .16em, #fff .18em) -.27em -.27em/.54em .54em; } .p-stamp i{ position:absolute; inset:.27em; border:.09em solid var(--p-ink); background:#fff; display:flex; align-items:center; justify-content:center; } .p-stamp svg{ width:90%; } .p-bx{ position:absolute; top:1.1em; right:1.1em; width:2.2em; height:2.7em; border:.07em dashed var(--p-line); }
-.p-pcb{ padding:1.05em 1.15em; display:grid; grid-template-columns:minmax(0,1.12fr) minmax(0,1fr); grid-template-rows:minmax(0,1fr); } .p-msg{ border-right:.07em solid var(--p-ink); padding-right:1em; height:100%; overflow:hidden; display:block; } .p-msg .p-lb{ display:block; font-size:.5em; line-height:1.3; margin-bottom:.45em; } .p-msg .p-tx{ display:block; font-size:calc(.88em * var(--fs)); line-height:1.3; }
-.p-to{ position:relative; padding-left:1em; display:flex; flex-direction:column; justify-content:flex-end; gap:.5em; } .p-to .p-stamp{ top:0; right:0; filter:drop-shadow(0 0 .03em rgba(0,0,0,.75)); } .p-to .p-day{ position:absolute; left:1.1em; top:.15em; font-size:.88em; line-height:1.15; width:5em; } .p-to b{ border-bottom:.07em solid var(--p-ink); display:flex; align-items:baseline; gap:.35em; font-weight:400; } .p-to b .p-lb{ font-size:.5em; } .p-to b .p-hand{ font-size:.92em; line-height:1.15; overflow-wrap:anywhere; }
+.p-postcard{ height:13.33em; } .p-postcard .p-front{ padding:.6em; } .p-pair{ display:grid; grid-template-columns:1fr 1fr; gap:.3em; height:100%; } .p-pw{ display:flex; height:100%; align-items:center; justify-content:center; font-size:1.35em; } .p-pw .kp-w{ color:var(--p-ink); }
+.p-stamp{ position:absolute; z-index:3; top:.95em; right:.95em; width:2.7em; height:3.35em; background:radial-gradient(circle at .27em .27em, transparent .16em, #fff .18em) -.27em -.27em/.54em .54em; } .p-stamp i{ position:absolute; inset:.27em; border:.09em solid var(--p-ink); background:#fff; display:flex; align-items:center; justify-content:center; } .p-stamp svg{ width:90%; } .p-stamp{ filter:drop-shadow(0 .06em .08em rgba(0,0,0,.3)); } .p-stamps{ position:absolute; z-index:4; top:0; right:0; display:flex; gap:.1em; align-items:flex-start; } .p-stamps .p-stamp{ position:relative; top:0; right:0; flex:none; } .p-bx{ position:absolute; top:1.1em; right:1.1em; width:2.2em; height:2.7em; border:.07em dashed var(--p-line); }
+.p-pcb{ padding:1.05em 1.15em; display:grid; grid-template-columns:minmax(0,1.12fr) minmax(0,1fr); grid-template-rows:minmax(0,1fr); } .p-msg{ border-right:.07em solid var(--p-ink); padding-right:1em; height:100%; overflow:hidden; display:block; } .p-msg .p-lb{ display:block; font-size:.8em; line-height:1.15; margin-bottom:.2em; } .p-msg .kp-w{ --ws:1; color:var(--p-ink); margin-bottom:.35em; line-height:1; } .p-msg .kp-w.f-times, .p-msg .kp-w.f-places{ font-size:1.05em; } .p-msg .kp-w.f-people{ font-size:1.3em; } .p-msg .kp-w.f-cultures{ font-size:1.3em; } .p-msg .kp-w.f-occasions{ font-size:.72em; } .p-msg .kp-w.f-flavors{ font-size:.8em; } .p-msg .p-tx{ display:block; font-size:calc(.88em * var(--fs)); line-height:1.3; }
+.p-to{ position:relative; padding-left:1em; display:flex; flex-direction:column; justify-content:flex-end; gap:.5em; } .p-to .p-day{ position:absolute; left:1.14em; top:4.5em; font-size:.88em; line-height:1.15; } .p-to b{ border-bottom:.07em solid var(--p-ink); display:flex; align-items:baseline; gap:.35em; font-weight:400; } .p-to b .p-lb{ font-size:.66em; } .p-to b .p-hand{ font-size:.86em; line-height:1.15; overflow-wrap:anywhere; }
 /* Classroom: a slide, and its progress report */
-.p-slide{ height:11.6em; } .p-sl{ display:grid; grid-template-rows:minmax(0,1fr); grid-template-columns:minmax(0,1.62fr) minmax(0,1fr); height:100%; padding:.42em; } .p-alt .p-sl{ grid-template-columns:minmax(0,1fr) minmax(0,1.62fr); } .p-alt .p-sl .p-ph{ order:2; } .p-slt{ position:relative; display:block; padding:.75em .5em .5em .8em; overflow:hidden; } .p-slt .p-b{ display:block; font-size:.98em; line-height:1.14; overflow-wrap:break-word; } .p-slt .p-b.is-long{ font-size:.8em; } .p-slt .p-hand{ display:block; font-size:.86em; line-height:1.15; margin-bottom:.35em; } .p-slt .p-cn{ margin:.4em 0 0; }
-.p-slide .p-front .p-seal{ width:3.1em; bottom:.75em; right:.8em; transform:rotate(-9deg); } .p-slide.p-alt .p-front .p-seal{ right:auto; left:4.1em; } .p-open .p-sl .p-ph, .p-blank .p-sl .p-ph{ border-right:.07em dashed var(--p-line); } .p-open.p-alt .p-sl .p-ph, .p-blank.p-alt .p-sl .p-ph{ border-right:0; border-left:.07em dashed var(--p-line); } .p-open .p-slt{ opacity:.62; }
-.p-rp{ padding:1.05em 1.2em; } .p-rph{ display:block; padding-right:4.6em; min-height:3.3em; } .p-rph .p-lb{ display:block; font-size:.56em; } .p-rph .p-b{ display:block; font-size:.95em; line-height:1.15; margin:.15em 0 .3em; } .p-rp .p-seal{ width:4em; right:1em; top:.8em; transform:rotate(8deg); } .p-rpg{ display:grid; grid-template-columns:repeat(var(--n), minmax(0,1fr)); gap:1em; border-top:.07em solid var(--p-ink); margin-top:.6em; padding-top:.55em; height:5.35em; overflow:hidden; } .p-rpg .p-lb{ display:block; font-size:.56em; } .p-rpg .p-tx{ display:block; font-size:calc(.92em * var(--fs)); line-height:1.24; }
+.p-slide{ height:11.6em; } .p-sl{ display:grid; grid-template-rows:minmax(0,1fr); grid-template-columns:minmax(0,1.62fr) minmax(0,1fr); height:100%; padding:.6em; } .p-alt .p-sl{ grid-template-columns:minmax(0,1fr) minmax(0,1.62fr); } .p-alt .p-sl .p-ph{ order:2; } .p-slt{ position:relative; display:block; padding:.75em .5em .5em .8em; overflow:hidden; } .p-slt .p-b{ display:block; font-size:1.1em; line-height:1.14; overflow-wrap:break-word; } .p-slt .p-b.is-long{ font-size:1em; } .p-slt .p-b.is-xl{ font-size:.86em; } .p-slt .p-hand{ display:block; font-size:.84em; line-height:1.15; margin-bottom:.35em; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.p-slide .p-front .p-seal{ width:3.1em; bottom:.75em; right:.8em; transform:rotate(-9deg); } .p-slide.p-alt .p-front .p-seal{ right:auto; left:1.1em; } .p-open .p-sl .p-ph, .p-blank .p-sl .p-ph{ border-right:.07em dashed var(--p-line); } .p-open.p-alt .p-sl .p-ph, .p-blank.p-alt .p-sl .p-ph{ border-right:0; border-left:.07em dashed var(--p-line); } .p-open .p-slt{ opacity:.62; }
+.p-rp{ padding:.66em 1.2em .72em; display:flex; flex-direction:column; } .p-rph{ display:block; flex:none; padding-right:4.6em; min-height:3.3em; } .p-rph .p-lb{ display:block; font-size:.62em; } .p-rph .p-kick{ white-space:nowrap; overflow:hidden; text-overflow:ellipsis; } .p-rph .p-b{ display:block; font-size:.96em; line-height:1.06; margin:.02em 0 .1em; } .p-rp .p-seal{ width:4em; right:1em; top:.8em; transform:rotate(8deg); }
+.p-rpf{ flex:none; display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:1em; margin-top:.12em; } .p-rpf > span{ border-bottom:.06em solid var(--p-ink); white-space:nowrap; overflow:hidden; } .p-rpf .p-lb{ display:block; font-size:.58em; line-height:1.3; } .p-rpf .p-hand{ display:block; font-size:.8em; line-height:1.2; overflow:hidden; text-overflow:ellipsis; }
+.p-rpg{ flex:1 1 0; min-height:0; display:grid; grid-template-columns:repeat(var(--n), minmax(0,1fr)); gap:1em; margin-top:.24em; overflow:hidden; } .p-rpg .p-lb{ display:block; font-size:.58em; line-height:1.3; } .p-rpg .p-tx{ display:block; font-size:calc(.88em * var(--fs)); line-height:1.12; }
 /* Competition: a plate. The dish on the front; the maker's mark and the scores underneath */
-.p-plate{ height:20em; } .p-plate .p-face{ border-radius:50%; box-shadow:inset 0 0 0 .1em var(--p-ink); } .p-plate .p-ph{ position:absolute; inset:1.72em; border-radius:50%; box-shadow:0 0 0 .1em var(--fr); } .p-plate.p-open .p-face, .p-plate.p-blank .p-face{ box-shadow:inset 0 0 0 .1em var(--fr); } .p-rim{ position:absolute; inset:0; width:100%; height:100%; overflow:visible; } .p-plate .p-front .p-seal{ width:3.9em; right:.35em; bottom:1.2em; }
-.p-pb{ display:block; text-align:center; } .p-pb::before{ content:""; position:absolute; inset:.75em; border-radius:50%; border:.07em solid var(--fr); } .p-pb .p-seal{ width:3.3em; left:50%; margin-left:-1.65em; top:1.1em; } .p-pbh{ position:absolute; left:2.4em; right:2.4em; top:4.45em; display:block; } .p-pbh > .p-b{ display:block; font-size:1.1em; line-height:1.1; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; } .p-pbh > .p-lb{ display:block; font-size:.54em; margin:.3em 0 .55em; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-.p-st{ display:grid; grid-template-columns:1fr auto; gap:.8em; align-items:center; border-top:.06em solid var(--p-ink); padding:.15em 0; text-align:left; } .p-st .p-lb{ font-size:.56em; } .p-st i{ font-style:normal; font-size:.86em; line-height:1.1; letter-spacing:.06em; } .p-st .p-hand{ font-size:1.1em; line-height:1; } .p-st:last-of-type{ border-bottom:.06em solid var(--p-ink); }
-.p-nts{ position:absolute; left:0; right:0; top:12.7em; height:6.1em; overflow:hidden; display:block; } .p-nts.is-top{ top:6.6em; height:12.2em; } .p-nts > u{ float:left; width:50%; height:100%; text-decoration:none; } .p-nts > u + u{ float:right; } .p-nt{ display:block; line-height:1.12; margin-top:.2em; font-size:calc(1em * var(--fs)); text-wrap:balance; } .p-nt .p-lb{ font-size:.54em; margin-right:.55em; } .p-nt .p-tx{ font-size:.9em; }
+.p-plate{ height:20em; } .p-plate .p-face{ border-radius:50%; } .p-plate .p-ph{ position:absolute; inset:1.9em; border-radius:50%; } .p-plate.p-open .p-face, .p-plate.p-blank .p-face{ box-shadow:inset 0 0 0 max(1.4px, .12em) var(--fr); } .p-rim{ position:absolute; inset:0; width:100%; height:100%; overflow:visible; } .p-plate .p-front .p-seal{ width:3.9em; left:50%; margin-left:-1.95em; bottom:-.55em; z-index:6; }
+.p-pb{ display:block; text-align:center; } .p-plate .p-pb::after{ inset:.62em; } .p-pbk{ position:absolute; z-index:5; top:4.9em; display:flex; font-size:.52em; } .p-pbk.is-l{ right:22.9em; } .p-pbk.is-r{ left:22.9em; } .p-pbk .p-tk + .p-tk{ margin-left:-.35em; } .p-pb .p-seal{ width:3.3em; left:50%; margin-left:-1.65em; top:1.1em; } .p-pbh{ position:absolute; left:2.4em; right:2.4em; top:4.45em; display:block; } .p-pbh > .p-b{ display:block; font-size:1.3em; line-height:1.1; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; } .p-pbh > .p-lb{ display:block; font-size:.68em; margin:.1em 0 .4em; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.p-st{ display:grid; grid-template-columns:1fr auto; gap:.8em; align-items:center; border-top:.06em solid var(--p-ink); padding:.15em 0; text-align:left; } .p-st .p-lb{ font-size:.72em; line-height:1.15; } .p-st i{ font-style:normal; font-size:.86em; line-height:1.1; letter-spacing:.06em; } .p-st .p-hand{ font-size:1.1em; line-height:1; } .p-st:last-of-type{ border-bottom:.06em solid var(--p-ink); }
+.p-nts{ position:absolute; left:0; right:0; top:12.7em; height:6.1em; overflow:hidden; display:block; } .p-nts.is-top{ top:6.6em; height:12.2em; } .p-nts > u{ float:left; width:50%; height:100%; text-decoration:none; } .p-nts > u + u{ float:right; } .p-nt{ display:block; line-height:1.12; margin-top:.2em; font-size:calc(1em * var(--fs)); text-wrap:balance; } .p-nt .p-lb{ font-size:.72em; margin-right:.4em; } .p-nt .p-tx{ font-size:.88em; }
 /* Community: a polaroid on the board. A free write: a note */
 .p-pola{ height:24em; } .p-pola .p-front{ padding:.85em .85em 0; } .p-pola .p-ph{ height:18.5em; } .p-po{ display:block; padding:.42em .15em 0; } .p-po .p-hand{ display:block; font-size:1.72em; line-height:1.1; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; } .p-po .p-s{ display:block; font:400 1.12em/1.2 var(--p-hand); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; } .p-pola .p-seal, .p-note .p-seal{ width:3.1em; left:50%; margin-left:-1.55em; top:-1.5em; box-shadow:inset 0 0 0 .1em var(--p-ink), 0 .12em .16em rgba(0,0,0,.2); }
 .p-open.p-pola .p-ph, .p-blank.p-pola .p-ph{ border:.07em solid var(--p-line); }
-.p-pb2{ padding:2.3em 1.5em 1em; } .p-pb2 .p-b{ display:block; font-size:1.15em; line-height:1.15; } .p-pb2 .p-lb{ display:block; font-size:.66em; margin:.45em 0 .9em; } .p-pb2 .p-bx2{ display:block; height:15.4em; overflow:hidden; } .p-pb2 .p-tx{ display:block; font-size:calc(1.34em * var(--fs)); line-height:1.32; }
-.p-note{ height:12.4em; } .p-note .p-front{ box-shadow:inset 0 0 0 .1em var(--p-ink); padding:1.5em 1.1em .8em; display:grid; grid-template-columns:minmax(0,1fr); gap:1em; } .p-note.has-ph .p-front{ grid-template-columns:minmax(0,1fr) 8em; } .p-note .p-nx{ display:block; overflow:hidden; height:100%; } .p-note .p-nx .p-b{ display:block; font-size:1em; line-height:1.15; margin-bottom:.35em; } .p-note .p-nx .p-hand{ display:block; font-size:1.02em; line-height:1.28; } .p-note .p-ph{ height:100%; } .p-note .p-back{ box-shadow:inset 0 0 0 .1em var(--p-ink); } .p-note .p-pb2{ padding:1.7em 1.2em .7em; } .p-note .p-bx2{ height:7em; } .p-note .p-pb2 .p-b{ font-size:.95em; } .p-note .p-pb2 .p-lb{ font-size:.54em; margin:.3em 0 .5em; } .p-note .p-pb2 .p-tx{ font-size:calc(1.05em * var(--fs)); }
+.p-pb2{ padding:2.3em 1.5em 1em; } .p-pb2 .p-b{ display:block; font-size:1.5em; line-height:1.1; } .p-pb2 .p-lb{ display:block; font-size:.86em; margin:.3em 0 .6em; } .p-pb2 .p-bx2{ display:block; height:15.4em; overflow:hidden; } .p-pb2 .p-tx{ display:block; font-size:calc(1.34em * var(--fs)); line-height:1.32; }
+.p-note{ height:12.4em; } .p-note .p-front{ box-shadow:inset 0 0 0 .1em var(--p-ink); padding:1.5em 1.1em .8em; display:grid; grid-template-columns:minmax(0,1fr); gap:1em; } .p-note.has-ph .p-front{ grid-template-columns:minmax(0,1fr) 8em; } .p-note .p-nx{ display:block; overflow:hidden; height:100%; } .p-note .p-nx .p-b{ display:block; font-size:1.2em; line-height:1.15; margin-bottom:.35em; } .p-note .p-nx .p-hand{ display:block; font-size:1.02em; line-height:1.28; } .p-note .p-ph{ height:100%; } .p-note .p-back{ box-shadow:inset 0 0 0 .1em var(--p-ink); } .p-note .p-pb2{ padding:1.7em 1.2em .7em; } .p-note .p-bx2{ height:7em; } .p-note .p-pb2 .p-b{ font-size:1.15em; } .p-note .p-pb2 .p-lb{ font-size:.7em; margin:.2em 0 .4em; } .p-note .p-pb2 .p-tx{ font-size:calc(1.05em * var(--fs)); }
 .p-tx{ font-family:var(--p-hand); font-weight:400; overflow-wrap:break-word; }
 /* lifted off the page and turned over */
 #pj-lift{ --p-ink:#1B1A19; --p-line:#8F8D87; --p-hand:'Shadows Into Light',cursive; --p-lab:'Hanken Grotesk',system-ui,sans-serif; --p-dis:'Outfit',system-ui,sans-serif; position:fixed; inset:0; z-index:900; display:none; flex-direction:column; align-items:center; background:rgba(237,237,235,0); transition:background .45s ease; padding:28px 20px; overflow-y:auto; overflow-x:hidden; }
@@ -5820,6 +5836,7 @@ function journalArchiveScorecard(){
     date: new Date().toLocaleDateString(undefined,{year:"numeric",month:"long",day:"numeric"}),
     source, seasonName, chLabel: c.label, theme: c.theme,
     concepts: (r.concepts || []).slice(), vsClassroom: r.vsClassroom || "",
+    insp: source === "competition" ? (ckSeasonDice(idx)[0] || {}).id || null : null,
     players: r.perPlayer.map((pp,pi)=>({
       name: (S.players[pi] || {}).name || ("Cook " + (pi+1)),
       dish: pp.dish || "", scores: {...(pp.scores || {})}, total: pp.total || 0,
@@ -9604,6 +9621,7 @@ function pjModel(){
         act:Math.max(+e.when || 0, n ? +n.edited || 0 : 0),
         rows: rows((pl.mode === "free" ? [["Free write", pl.free]] : [["Stop", pl.stop], ["Start", pl.start], ["Continue", pl.cont]]).concat([story(n)])) };
       if(comp) Object.assign(x, { title:T(e.theme) || dish || T(e.chLabel), u:T(e.chLabel), slot: ep ? { g:"season-" + ep[1] + "-" + pi, i:Math.min(+ep[2], 2) } : null,
+        insp: e.insp || ((((b && b.card) || {}).dice || [])[0] || {}).id || ((((n && n.from) || {}).dice || [])[0] || {}).id || null,
         stars: CRITERIA.map(cr=>[cr.name, Math.max(0, Math.min(5, Math.round((pl.scores && pl.scores[cr.id]) || 0)))]), total:`${pl.total || 0}/${CRITERIA.length * 5}` });
       else if(test) Object.assign(x, { title:T((CHALLENGES[+test[1]] || {}).q) || dish, u:`${CSC_EPISODES[test[1]] ? "Unit " + Number(CSC_EPISODES[test[1]].ep) + ", " : ""}Unit Test`, slot: pi ? null : { g:"unit-" + test[1], i:2 } });
       else Object.assign(x, { title: dish || T(e.theme) || T(e.chLabel), u:T(e.chLabel) });
@@ -9617,7 +9635,7 @@ function pjModel(){
       const s = n.src || {}, cd = n.card || {}; if(s.kind === "refl" || jrServed(n)) return;       // drawn with its lesson, or with its finished cook
       if(s.kind === "score" && JOURNAL[s.key]) return;
       const x = { open:true, c:(cd.concepts || []).slice(0, 2), title:T(cd.title), u:T(cd.kicker) }, ep = /^(.*)-ch(\d+)$/.exec(s.key || ""), test = /^test-(\d+)-/.exec(s.key || "");
-      if(n.room === "competition") add("note", n.id, n.when, Object.assign(x, { room:"competition", type:"plate", slot: ep ? { g:"season-" + ep[1] + "-0", i:Math.min(+ep[2], 2) } : null }));
+      if(n.room === "competition") add("note", n.id, n.when, Object.assign(x, { room:"competition", type:"plate", insp:((cd.dice || [])[0] || {}).id || null, slot: ep ? { g:"season-" + ep[1] + "-0", i:Math.min(+ep[2], 2) } : null }));
       else if(n.room === "kitchen") add("note", n.id, n.when, Object.assign(x, { room:"kitchen", type:"postcard", insp:((cd.dice || [])[0] || {}).id || null, cap:ckKitchenCap(n.credit, ""), p:[{ k: has(n.photoKey) ? n.photoKey : null }, { k:null }] }));
       else if(n.room === "community") add("note", n.id, n.when, Object.assign(x, { room:"community", type:"pola", insp:cd.insp || null, dish:"" }));
       else add("note", n.id, n.when, Object.assign(x, { room:"classroom", type:"slide", slot: test ? { g:"unit-" + test[1], i:2 } : null }));
@@ -9674,13 +9692,14 @@ function pjPages(model, o){
 const pjUnitWord = i=>"Unit " + (CSC_EPISODES[i] ? Number(CSC_EPISODES[i].ep) : +i + 1), PJ_LESSON = ["Lesson 1", "Lesson 2", "Unit Test"];
 function pjUnitPlace(g, i){
   const ch = +g.replace("unit-", ""), lv = ((CSC_EPISODES[ch] || {}).levels || [])[i] || {}; if(!unitNamed(ch)) return {};
-  return { ch, li:i, u:`${pjUnitWord(ch)}, ${PJ_LESSON[i]}`, title: i === 2 ? (CHALLENGES[ch] || {}).q || "" : lv.placeholder ? "" : lv.dish || "" };
+  const pc = ((CSC_EPISODES[ch] || {}).practice || {}).concept;
+  return { ch, li:i, c: pc ? [pc] : [], u:`${pjUnitWord(ch)}, ${PJ_LESSON[i]}`, title: i === 2 ? (CHALLENGES[ch] || {}).q || "" : lv.placeholder ? "" : lv.dish || "" };
 }
 function pjEpPlace(set, i){                      // one concept pair for the season: the coin puts one first, the other second, and the finale has both
   const U = ["Episode 1", "Episode 2", "Finale"], here = [0, 1, 2].filter(k=>set[k]); if(!here.every(k=>set[k].u === U[k])) return {};
   const one = here.find(k=>k < 2 && set[k].c.length === 1), at = one === undefined ? -1 : CONCEPTS.findIndex(c=>c.id === set[one].c[0]); if(at < 0) return { u:U[i] };
   const mine = CONCEPTS[at], other = CONCEPTS[at % 2 ? at - 1 : at + 1], first = one === 0 ? mine : other, second = one === 0 ? other : mine;
-  return { u:U[i], title: i === 2 ? `${first.name} & ${second.name}` : (i ? second : first).name };
+  return { u:U[i], c: i === 2 ? [first.id, second.id] : [(i ? second : first).id] };
 }
 
 /* ---- drawing ---- */
@@ -9688,15 +9707,15 @@ const pjRnd = s=>()=>(s = (s * 16807) % 2147483647) / 2147483647, pjSeed = str=>
 let PJ_RID = 0;
 function pjRoundel(arch){ const id = "pr" + (PJ_RID++); return `<svg viewBox="8 6 184 178" fill="#1B1A19" aria-hidden="true"><circle cx="100" cy="96" r="82" fill="none" stroke="#1B1A19" stroke-width="5" stroke-linecap="round" stroke-dasharray="415 100" stroke-dashoffset="-50" transform="rotate(90 100 96)"/><path id="${id}" d="M44 159A82 82 0 0 0 156 159" fill="none"/><g text-anchor="middle" style="font-family:'Lobster',cursive;font-size:41px"><text x="100" y="92">Cooking</text><text x="100" y="127">Show</text></g><text style="font-family:'Hanken Grotesk',sans-serif;font-weight:800;font-size:12px;letter-spacing:2px"><textPath href="#${id}" startOffset="50%" text-anchor="middle">${arch}</textPath></text></svg>`; }
 const pjSeal = (arch, disc)=>`<span class="p-seal${disc ? " is-disc" : ""}">${pjRoundel(arch)}</span>`, pjPostage = ()=>`<span class="p-stamp"><i>${pjRoundel("KITCHEN")}</i></span>`;
-// thin paper, cut by hand, in the color of the cook's concept (two colors for two concepts)
+// thin paper, cut by hand, in the color of the franchise; the line inside it is the color of the concept (two concepts share it: the first along the top and left, the second along the right and bottom)
 function pjLoose(seed, k = 1.5){ const q = pjRnd(seed * 7919 + 11), j = ()=>(q() * k).toFixed(2), J = ()=>(100 - q() * k).toFixed(2); return `polygon(${j()}% ${j()}%,${(38 + q() * 24).toFixed(1)}% ${(q() * k * .5).toFixed(2)}%,${J()}% ${j()}%,${(100 - q() * k * .4).toFixed(2)}% ${(40 + q() * 20).toFixed(1)}%,${J()}% ${J()}%,${(40 + q() * 20).toFixed(1)}% ${(100 - q() * k * .5).toFixed(2)}%,${j()}% ${J()}%)`; }
 function pjRound(seed){ const q = pjRnd(seed * 4729 + 5), n = 22; return `polygon(${Array.from({ length:n }, (_, k)=>{ const a = 2 * Math.PI * k / n, r = 49.2 + q() * .8; return `${(50 + r * Math.cos(a)).toFixed(2)}% ${(50 + r * Math.sin(a)).toFixed(2)}%`; }).join(",")})`; }
 function pjMats(m){
-  const cs = (m.c || []).map(id=>concept(id)).filter(Boolean).map(c=>c.color), cut = m.type === "plate" ? pjRound : pjLoose, s = pjSeed(m.id), t = .5;
-  if(m.open || m.type === "note" || !cs.length) return "";
-  return `<span class="p-mats">${cs.length > 1 ? `<i style="inset:-${t * 1.5}em -${t * .35}em -${t * .35}em -${t * 1.5}em;background:${cs[0]};clip-path:${cut(s)}"></i><i style="inset:-${t * .35}em -${t * 1.5}em -${t * 1.5}em -${t * .35}em;background:${cs[1]};clip-path:${cut(s + 40)}"></i>`
-    : `<i style="inset:-${t}em -${t * 1.15}em -${t * 1.05}em -${t}em;background:${cs[0]};clip-path:${cut(s)}"></i>`}</span>`;
+  if(m.open || m.type === "note") return "";
+  const cut = m.type === "plate" ? pjRound : pjLoose, t = .5;
+  return `<span class="p-mats"><i style="inset:-${t}em -${t * 1.15}em -${t * 1.05}em -${t}em;clip-path:${cut(pjSeed(m.id))}"></i></span>`;
 }
+function pjLine(m){ const cs = m.open || m.type === "note" ? [] : (m.c || []).map(concept).filter(Boolean); return cs.length ? ` style="--k1:${cs[0].color};--k2:${(cs[1] || cs[0]).color}"` : ""; }
 const PJ_FONT = ["700 74px 'Playfair Display',serif", "400 72px Anton,sans-serif", "400 60px Bungee,sans-serif", "400 78px Lobster,cursive", "600 74px Outfit,sans-serif", "700 78px 'Courier New',monospace"], PJ_WIDE = { M:18, W:22, I:-26, O:4 };
 function pjTitle(name, seed){   // cut-out letters, in line
   const q = pjRnd(seed * 31337 + 3), z = k=>(q() - .5) * k; let x = 4;
@@ -9739,35 +9758,69 @@ const PJ_QM = `<svg class="p-rim p-pen" viewBox="0 0 200 200"><path d="M84 78c2-
 const PJ_ARROW = pjDraw("0 0 100 44", `<path d="M4 12C26 40 62 42 92 24M92 24l-15 0M92 24l-9 13"/>`);
 function pjRim(top, low){
   const a = "pa" + (PJ_RID++), b = "pb" + (PJ_RID++), f = (t, base, n)=>(base * Math.min(1, n / Math.max(1, t.length))).toFixed(2);
-  return `<svg class="p-rim" viewBox="0 0 200 200" fill="#1B1A19" aria-hidden="true"><path id="${a}" d="M13.4 100A86.6 86.6 0 0 1 186.6 100" fill="none"/><path id="${b}" d="M4.8 100A95.2 95.2 0 0 0 195.2 100" fill="none"/><text style="font-family:'Shadows Into Light',cursive;font-size:${f(top, 12.5, 26)}px;letter-spacing:1.4px"><textPath href="#${a}" startOffset="50%" text-anchor="middle">${esc(top)}</textPath></text><text style="font-family:'Shadows Into Light',cursive;font-size:${f(low, 12, 26)}px;letter-spacing:.8px"><textPath href="#${b}" startOffset="41%" text-anchor="middle">${esc(low)}</textPath></text></svg>`;
+  return `<svg class="p-rim" viewBox="0 0 200 200" fill="#1B1A19" aria-hidden="true"><path id="${a}" d="M13.4 100A86.6 86.6 0 0 1 186.6 100" fill="none"/><path id="${b}" d="M4.8 100A95.2 95.2 0 0 0 195.2 100" fill="none"/><text style="font-family:'Shadows Into Light',cursive;font-size:${f(top, 12.5, 30)}px;letter-spacing:1.5px"><textPath href="#${a}" startOffset="50%" text-anchor="middle">${esc(top)}</textPath></text><text style="font-family:'Shadows Into Light',cursive;font-size:${f(low, 11, 26)}px;letter-spacing:.3px"><textPath href="#${b}" startOffset="50%" text-anchor="middle">${esc(low)}</textPath></text></svg>`;
 }
-const pjCon = id=>{ const c = concept(id); return c ? `<span class="p-con" style="--c:${c.color}"><span class="p-dot"></span>${esc(c.name)}</span>` : ""; };
+const pjIcon = (c, fg, bg)=>`<svg viewBox="0 0 48 48" aria-hidden="true">${(ICONS[c.id] || ICONS[c.dood] || (()=>""))(fg, bg)}</svg>`;
+const pjCon = id=>{ const c = concept(id); return c ? `<span class="p-con"><span class="p-chip" style="--c:${c.color}">${pjIcon(c, c.fg || "#FBF7EE", c.color)}</span>${esc(c.name)}</span>` : ""; };
 const pjCons = (m, sep)=>(m.c || []).map(pjCon).filter(Boolean).join(sep || " ");
+/* ---- the game pieces (Ms. Maz, Dec 22: "communicate cooking show specific information that if you know you know"; "sketched
+   next to the card on the paper beneath it not on the card itself"; "color filled with no label") ----
+   Classroom: the concept card dealt. Competition: the season's two coins, in the order they landed, and the episode's die.
+   Kitchen: the concepts as postage. Community: the die rolled and the card or two drawn. Not cooked yet: outlines. */
+const PJ_SK = {
+  card:[74, `<path d="M10 5c18-3 36-2 54 0 5 1 6 4 6 9 1 24 2 48 0 72-1 6-3 8-8 8-17 2-35 2-52 0-6-1-7-4-7-9-1-24-1-48 0-71 1-6 3-8 7-9Z"/>`, 11, 24, 52],
+  coin:[100, `<path d="M50 5c27-2 46 19 45 45s-20 46-46 45S4 75 5 49 24 6 50 5Z"/>`, 22, 22, 56],
+  post:[84, `<path d="M4 4h76v92H4Z" fill="none" stroke-width="5" stroke-dasharray="0 9.3"/><path d="M12 13c20-2 40-1 60 0 1 24 1 49 0 74-20 1-40 1-60 0-1-25-1-50 0-74Z"/>`, 17, 25, 50] };
+function pjPiece(kind, c, on, k){
+  const s = PJ_SK[kind];
+  return `<span class="p-ski${on ? "" : " is-ghost"}"><svg class="p-pen p-sk-${kind}" viewBox="0 0 ${s[0]} 100" style="transform:rotate(${k ? 5 : -4}deg)${on ? `;fill:${c.color}` : ""}">${s[1]}${kind === "coin" && on ? `<path d="M52 13c22-1 36 16 35 37S71 88 49 87 12 70 13 49 30 14 52 13Z"/>` : ""}<svg class="p-ic" x="${s[2]}" y="${s[3]}" width="${s[4]}" height="${s[4]}" viewBox="0 0 48 48">${(ICONS[c.id] || ICONS[c.dood] || (()=>""))("#fff", "#fff")}</svg></svg></span>`;
+}
+const pjDie = (insp, on, tilt)=>insp && cv2Type(insp) ? `<span class="p-die${on ? "" : " is-ghost"}"${tilt ? ` style="transform:rotate(${tilt}deg)"` : ""}>${kpWord(insp)}</span>` : "";
+// the season's pair: the coin toss sets the order; an episode's own coin is filled in, and the finale fills both
+function pjCoins(m){
+  const own = (m.c || []).map(concept).filter(Boolean), at = ["Episode 1", "Episode 2"].indexOf(m.u), i = own.length === 1 ? CONCEPTS.findIndex(c=>c.id === own[0].id) : -1;
+  if(at < 0 || i < 0) return own.map(c=>[c, !m.open]);
+  const other = CONCEPTS[i % 2 ? i - 1 : i + 1]; return at ? [[other, false], [own[0], !m.open]] : [[own[0], !m.open], [other, false]];
+}
+function pjSketch(m, p){
+  const cs = (m.c || []).map(concept).filter(Boolean), on = !m.open, w = m.insp && cv2Type(m.insp) ? cv2Type(m.insp).label : "";
+  const list = m.type === "plate" ? pjCoins(m) : cs.map(c=>[c, on]), kind = m.type === "plate" ? "coin" : m.type === "postcard" ? "post" : "card";
+  const pcs = list.map((x, k)=>pjPiece(kind, x[0], x[1], k)).join(""), h = m.type === "plate" ? pcs + pjDie(m.insp, on, 7) : m.type === "pola" ? pjDie(m.insp, on, -5) + pcs : pcs;
+  if(!h) return "";
+  return `<span class="p-sk" role="img" aria-label="${esc(list.map(x=>x[0].name).concat(m.type === "plate" || m.type === "pola" ? w : []).filter(Boolean).join(", "))}"${p ? ` style="--x:${p[0]};--y:${p[1]};--w:${p[2]}"` : ""}>${h}</span>`;
+}
+// on the backs: the same pieces, solid
+const pjTok = (kind, c, on)=>`<span class="p-tk is-${kind}${on ? "" : " is-ghost"}" style="--c:${c.color}">${kind === "post" ? "<i></i>" : ""}${pjIcon(c, on ? c.fg || "#FBF7EE" : c.color, on ? c.color : "#fff")}</span>`;
 const pjPh = p=>`<span class="p-ph"${p && p.k ? ` data-mk="${esc(p.k)}"` : p && p.id ? ` data-pp="${esc(p.id)}"` : ""}${p && p.f ? ` data-fr="${[p.f[0], p.f[1], p.z || 1].map(n=>(+n || 0).toFixed(4)).join(" ")}"` : ""}></span>`;
 const pjTx = t=>esc(t).replace(/\n/g, "<br>");
 const pjStars = n=>`<i aria-label="${n} of 5">${"\u2605".repeat(n)}${"\u2606".repeat(5 - n)}</i>`;
 // the round back: the lines get shorter as the circle closes
 const PJ_ARC = [12.7, 6.6].map((y0, k)=>{ const h = k ? 12.2 : 6.1, R = 8.75, pts = []; for(let i = 0; i <= 12; i++){ const y = y0 + h * i / 12, w = Math.sqrt(Math.max(0, R * R - (y - 10) * (y - 10))); pts.push([(10 - w) / 10 * 100, i / 12 * 100]); }
   return [`polygon(0 0,${pts.map(p=>`${p[0].toFixed(1)}% ${p[1].toFixed(1)}%`).join(",")},0 100%)`, `polygon(100% 0,${pts.map(p=>`${(100 - p[0]).toFixed(1)}% ${p[1].toFixed(1)}%`).join(",")},100% 100%)`]; });
+const pjLong = t=>{ const n = String(t || "").length; return n > 70 ? " is-xl" : n > 46 ? " is-long" : ""; };
+// the lesson a slide belongs to: its rank, its skill and its flavor go on the progress report
+function pjLesson(m){ const g = m.slot && /^unit-(\d+)$/.exec(m.slot.g); return (g && ((CSC_EPISODES[g[1]] || {}).levels || [])[m.slot.i]) || {}; }
 function pjFace(m, side){
   const day = pjDayText(m.day), one = m.rows.length === 1;
   if(m.type === "postcard"){
     if(side === "front") return (m.p[0] && (m.p[0].k || m.p[0].id)) || (m.p[1] && (m.p[1].k || m.p[1].id)) ? `<span class="p-pair">${pjPh(m.p[0])}${pjPh(m.p[1])}</span>${m.open ? `<span class="p-bx"></span>` : pjPostage()}` : `<span class="p-pw">${m.insp ? kpWord(m.insp) : `<span class="p-hand">${esc(m.dish || "")}</span>`}</span>${m.open ? `<span class="p-bx"></span>` : pjPostage()}`;
-    return `<span class="p-msg p-fit">${m.dish ? `<span class="p-lb">${esc(m.dish)}</span>` : ""}<span class="p-tx">${m.rows.map(r=>pjTx(r[1])).join("<br>")}</span></span><span class="p-to">${pjPostage()}${day ? `<span class="p-hand p-day">${esc(day)}</span>` : ""}${m.from ? `<b><span class="p-lb">From</span><span class="p-hand">${esc(m.from)}</span></b>` : ""}${m.to ? `<b><span class="p-lb">To</span><span class="p-hand">${esc(m.to)}</span></b>` : ""}</span>`;
+    return `<span class="p-msg p-fit">${m.insp ? kpWord(m.insp) : ""}${m.dish ? `<span class="p-lb">${esc(m.dish)}</span>` : ""}<span class="p-tx">${m.rows.map(r=>pjTx(r[1])).join("<br>")}</span></span><span class="p-to"><span class="p-stamps">${(m.c || []).map(concept).filter(Boolean).map(c=>pjTok("post", c, true)).join("")}${pjPostage()}</span>${day ? `<span class="p-hand p-day">${esc(day)}</span>` : ""}${m.from ? `<b><span class="p-lb">From</span><span class="p-hand">${esc(m.from)}</span></b>` : ""}${m.to ? `<b><span class="p-lb">To</span><span class="p-hand">${esc(m.to)}</span></b>` : ""}</span>`;
   }
   if(m.type === "slide"){
-    if(side === "front") return `<span class="p-sl">${pjPh(m.p[0])}<span class="p-slt">${m.u ? `<span class="p-hand">${esc(m.u)}</span>` : ""}<span class="p-b${String(m.title || "").length > 46 ? " is-long" : ""}">${esc(m.title || "")}</span>${m.c.length ? `<span class="p-hand p-cn">${pjCons(m)}</span>` : ""}</span></span>${m.open ? "" : pjSeal("CLASSROOM")}`;
-    return `<span class="p-rph"><span class="p-lb">${esc(["Progress Report", m.u].filter(Boolean).join(" \u00b7 "))}</span><span class="p-b">${esc(m.dish || m.title || "")}</span><span class="p-lb">${[pjCons(m), esc(m.rate || ""), esc(m.who || ""), esc(day)].filter(Boolean).join(" \u00b7 ")}</span></span>${pjSeal("CLASSROOM")}<span class="p-rpg p-fit" style="--n:${Math.max(1, Math.min(3, m.rows.length))}">${m.rows.map(r=>`<span><span class="p-lb">${esc(r[0])}</span><span class="p-tx">${pjTx(r[1])}</span></span>`).join("")}</span>`;
+    if(side === "front") return `<span class="p-sl">${pjPh(m.p[0])}<span class="p-slt">${m.u ? `<span class="p-hand">${esc(m.u)}</span>` : ""}<span class="p-b${pjLong(m.title)}">${esc(m.title || "")}</span></span></span>${m.open ? "" : pjSeal("CLASSROOM")}`;
+    const lv = pjLesson(m), fl = [["Technical skill", lv.tech], ["Flavor profile", lv.flavor]].filter(x=>x[1]);
+    return `<span class="p-rph"><span class="p-lb p-kick">${esc(["Progress Report", m.u, lv.brigade].filter(Boolean).join(" \u00b7 "))}</span><span class="p-b">${esc(m.dish || m.title || "")}</span><span class="p-lb">${[pjCons(m), esc(m.rate || ""), esc(m.who || ""), esc(day)].filter(Boolean).join(" \u00b7 ")}</span></span>${pjSeal("CLASSROOM")}${fl.length ? `<span class="p-rpf">${fl.map(x=>`<span><span class="p-lb">${x[0]}</span><span class="p-hand">${esc(x[1])}</span></span>`).join("")}</span>` : ""}<span class="p-rpg p-fit" style="--n:${Math.max(1, Math.min(3, m.rows.length))}">${m.rows.map(r=>`<span><span class="p-lb">${esc(r[0])}</span><span class="p-tx">${pjTx(r[1])}</span></span>`).join("")}</span>`;
   }
   if(m.type === "plate"){
-    if(side === "front") return `${pjPh(m.p[0])}${m.open && !(m.p[0] && (m.p[0].k || m.p[0].id)) ? PJ_QM : ""}${pjRim(String(m.title || "").toUpperCase(), m.open ? "PLATING \u2192 TBD" : [m.u, m.c.map(id=>(concept(id) || {}).name).filter(Boolean).join(" & "), m.who].filter(Boolean).join(" \u00b7 "))}${m.open ? "" : pjSeal("COMPETITION", 1)}`;
+    if(side === "front") return `${pjPh(m.p[0])}${m.open && !(m.p[0] && (m.p[0].k || m.p[0].id)) ? PJ_QM : ""}${pjRim([m.u, m.title, m.who].filter(Boolean).join(" \u00b7 ").toUpperCase(), m.open ? "PLATING \u2192 TBD" : "")}${m.open ? "" : pjSeal("COMPETITION", 1)}`;
     const k = m.stars ? 0 : 1;
-    return `${pjSeal("COMPETITION")}<span class="p-pbh"><span class="p-b">${esc(m.title || "")}</span><span class="p-lb">${esc([m.u, m.dish !== m.title ? m.dish : "", m.who, day].filter(Boolean).join(" \u00b7 "))}</span>${m.stars ? m.stars.map(s=>`<span class="p-st"><span class="p-lb">${esc(s[0])}</span>${pjStars(s[1])}</span>`).join("") + `<span class="p-st"><span class="p-lb">Total</span><span class="p-hand">${esc(m.total)}</span></span>` : ""}</span>
+    const coins = pjCoins(m).map(x=>pjTok("coin", x[0], x[1])).join(""), die = pjDie(m.insp, true);
+    return `${coins ? `<span class="p-pbk is-l">${coins}</span>` : ""}${die ? `<span class="p-pbk is-r">${die}</span>` : ""}${pjSeal("COMPETITION")}<span class="p-pbh"><span class="p-b">${esc(m.title || "")}</span><span class="p-lb">${esc([m.u, m.dish !== m.title ? m.dish : "", m.who, day].filter(Boolean).join(" \u00b7 "))}</span>${m.stars ? m.stars.map(s=>`<span class="p-st"><span class="p-lb">${esc(s[0])}</span>${pjStars(s[1])}</span>`).join("") + `<span class="p-st"><span class="p-lb">Total</span><span class="p-hand">${esc(m.total)}</span></span>` : ""}</span>
       <span class="p-nts p-fit${k ? " is-top" : ""}"><u style="shape-outside:${PJ_ARC[k][0]}"></u><u style="shape-outside:${PJ_ARC[k][1]}"></u>${m.rows.map(r=>`<span class="p-nt">${one && k ? "" : `<span class="p-lb">${esc(r[0])}</span>`}<span class="p-tx">${pjTx(r[1])}</span></span>`).join("")}</span>`;
   }
   const w = m.insp && cv2Type(m.insp) ? cv2Type(m.insp).label : "";
   if(m.type === "pola"){
-    if(side === "front") return `${pjSeal("COMMUNITY", 1)}${pjPh(m.p[0])}<span class="p-po"><span class="p-hand">${esc(m.dish || "") || "&nbsp;"}</span><span class="p-s">${[pjCons(m), esc(w)].filter(Boolean).join(" \u00b7 ")}</span></span>`;
+    if(side === "front") return `${pjSeal("COMMUNITY", 1)}${pjPh(m.p[0])}<span class="p-po"><span class="p-hand">${esc(m.dish || "") || "&nbsp;"}</span><span class="p-s">${esc([m.c.map(id=>(concept(id) || {}).name).filter(Boolean).join(" & "), w].filter(Boolean).join(" \u00b7 "))}</span></span>`;
     return `${pjSeal("COMMUNITY", 1)}<span class="p-b">${esc(m.dish || "")}</span><span class="p-lb">${[pjCons(m), esc(w), esc(day)].filter(Boolean).join(" \u00b7 ")}</span><span class="p-bx2 p-fit"><span class="p-tx">${m.rows.map(r=>pjTx(r[1])).join("<br>")}</span></span>`;
   }
   const text = m.rows.map(r=>r[1]).join("\n");
@@ -9776,39 +9829,45 @@ function pjFace(m, side){
 }
 const PJ_BACK = { postcard:"p-pcb", slide:"p-rp", plate:"p-pb", pola:"p-pb2", note:"p-pb2" }, PJ_SIZE = { postcard:"wide", slide:"wide", plate:"round", pola:"tall", note:"wide" };
 const pjCls = (m, alt)=>`p-${m.type}${alt ? " p-alt" : ""}${m.open ? " p-open" : ""}${m.type === "note" && m.p[0] ? " has-ph" : ""}`;
-const pjSide = (m, side)=>`<span class="p-mnt${side === "back" ? " p-bk" : ""}">${pjMats(m)}<span class="p-face p-${side}${side === "back" ? " " + PJ_BACK[m.type] : ""}">${pjFace(m, side)}</span></span>`;
+const pjSide = (m, side)=>`<span class="p-mnt${side === "back" ? " p-bk" : ""}"${pjLine(m)}>${pjMats(m)}<span class="p-face p-${side}${side === "back" ? " " + PJ_BACK[m.type] : ""}">${pjFace(m, side)}</span></span>`;
 function pjBlank(type, w, it){
   it = it || {};
   if(type === "postcard") return `<span class="p-mnt"><span class="p-face p-front"><span class="p-pw">${w ? kpWord(w) : ""}</span><span class="p-bx"></span></span></span>`;
-  if(type === "slide") return `<span class="p-mnt"><span class="p-face p-front"><span class="p-sl"><span class="p-ph"></span><span class="p-slt">${it.u ? `<span class="p-hand">${esc(it.u)}</span>` : ""}${it.title ? `<span class="p-b${it.title.length > 46 ? " is-long" : ""}">${esc(it.title)}</span>` : ""}</span></span></span></span>`;
-  return `<span class="p-mnt"><span class="p-face p-front"><span class="p-ph"></span>${PJ_QM}${pjRim([it.u, it.title].filter(Boolean).join(" \u00b7 ").toUpperCase(), "PLATING \u2192 TBD")}</span></span>`;
+  if(type === "slide") return `<span class="p-mnt"><span class="p-face p-front"><span class="p-sl"><span class="p-ph"></span><span class="p-slt">${it.u ? `<span class="p-hand">${esc(it.u)}</span>` : ""}${it.title ? `<span class="p-b${pjLong(it.title)}">${esc(it.title)}</span>` : ""}</span></span></span></span>`;
+  return `<span class="p-mnt"><span class="p-face p-front"><span class="p-ph"></span>${PJ_QM}${pjRim(String(it.u || "").toUpperCase(), "PLATING \u2192 TBD")}</span></span>`;
 }
 /* where things sit on a page: x, y and width in % of the page, and a tilt */
 const PJ_AT = {
-  postcard:{ l:[[6,11.5,59,-.5],[35,39,59,.7],[6,66.5,59,.4]], r:[[35,7.5,59,.5],[6,35,59,-.5],[35,62.5,59,-.7]] },
-  slide:{ l:[[6,12.5,63,-.6],[31,39.5,63,.7],[6,66.5,63,.4]], r:[[31,9,63,.6],[6,36,63,-.4],[31,63,63,.4]] },
+  postcard:{ l:[[6,11.5,59,-.5],[35,39,59,.7],[6,66.5,59,.4]], r:[[35,4.5,59,.5],[6,32,59,-.5],[35,59.5,59,-.7]] },
+  slide:{ l:[[6,12.5,63,-.6],[31,39.5,63,.7],[6,66.5,63,.4]], r:[[31,6,63,.6],[6,33,63,-.4],[31,60,63,.4]] },
   plate:{ l:[[4.5,12,48,-3],[47.5,34.5,48,2],[4.5,57,48,-1]], r:[[47.5,7,48,2],[4.5,29.5,48,-2],[47.5,52,48,3]] },
-  pola:{ l:[[7,14.5,41,-1],[53,26.5,41,1.2],[7,52.5,41,.8]], r:[[7,8,41,1],[53,20,41,-1.2],[7,46,41,-.6]] },
-  note:{ l:[[6,13,63,-.5],[31,39.5,63,.6],[6,66,63,.3]], r:[[31,9,63,.5],[6,35.5,63,-.4],[31,62,63,.3]] } };
-const PJ_ARTAT = { classroom:[71,65.5,27], competition:[56,71.5,39], community:[57,65,35] };
+  pola:{ l:[[7,12,40,-1],[53,22,40,1.2],[7,55.5,40,.8]], r:[[7,4.5,40,1],[53,20,40,-1.2],[7,48,40,-.6]] },
+  note:{ l:[[6,13,63,-.5],[31,39.5,63,.6],[6,66,63,.3]], r:[[31,6,63,.5],[6,32.5,63,-.4],[31,59,63,.3]] } };
+/* and beside each, its game pieces */
+const PJ_SKAT = {
+  slide:{ l:[[71,19,26],[3,46,26],[73,85,24]], r:[[3,13,26],[71,40,26],[3,67,26]] },
+  plate:{ l:[[55,19,42],[3,44.5,42],[55,66,42]], r:[[3,15,42],[55,39.5,42],[3,64,42]] },
+  pola:{ l:[[7,43.2,40],[53,53.2,40],[7,86.7,40]], r:[[7,35.7,40],[53,51.2,40],[7,79.2,40]] } };
+const PJ_ARTAT = { classroom:[71,65.5,27], competition:[58,75.5,34], community:[57,65,35] };
 const pjPut = (cls, p, html)=>`<div class="${cls}" style="--x:${p[0]};--y:${p[1]};--w:${p[2]}">${html}</div>`;
 function pjPageHTML(pg, i, pages, o){
   const L = pg.side === "l", at = j=>{ const it = pg.items[j]; return PJ_AT[it ? (it.m ? it.m.type : it.blank) : "slide"][pg.side][j]; };
-  let h = L ? pjTitle(pg.name, PJ_ROOMS.findIndex(r=>r[0] === pg.room) + 2) : "";
+  let h = pjTitle(pg.name, PJ_ROOMS.findIndex(r=>r[0] === pg.room) + 2);   // at the top left of a left page, and the bottom right of a right one
   pg.items.forEach((it, j)=>{
-    const p = at(j), st = `style="--x:${p[0]};--y:${p[1]};--w:${p[2]};--r:${p[3]}deg"`, m = it.m;
+    const p = at(j), sk = x=>{ const q = PJ_SKAT[x.type]; return q ? pjSketch(x, q[pg.side][j]) : ""; }, st = `style="--x:${p[0]};--y:${p[1]};--w:${p[2]};--r:${p[3]}deg"`, m = it.m;
     if(!m){
       const mine = it.w && !o.pub, go = !o.pub && it.blank === "slide" && it.ch != null && cscUnitHas(it.ch, it.li), cls = `p-it p-${it.blank}${it.blank === "slide" && j === 1 ? " p-alt" : ""} p-blank`;   // in the cook's own journal an empty postcard names its inspiration and starts it (in the public one it names nothing), and an empty slide opens its lesson
       h += go ? `<button type="button" class="${cls}" ${st} aria-label="${esc([it.u, it.title].filter(Boolean).join(", "))}" onclick="${it.li === 2 ? `goClassroomTest(${it.ch})` : `goLesson(${it.ch},${it.li})`}">${pjBlank("slide", "", it)}</button>` : mine ? `<button type="button" class="p-it p-postcard p-blank" ${st} aria-label="${esc(cv2Type(it.w).label)}" onclick="jbKitchen('${it.w}')">${pjBlank("postcard", it.w)}</button>`
         : `<div class="${cls}" ${st}${it.u ? "" : ` aria-hidden="true"`}>${pjBlank(it.blank, "", it)}</div>`;
+      if((it.c || []).length) h += sk({ type:it.blank, u:it.u, c:it.c, open:true });
       return;
     }
     const alt = m.type === "slide" && j === 1;
-    if(o.pub && m.open){ h += `<div class="p-it ${pjCls(m, alt)}" ${st}>${pjSide(m, "front")}</div>`; return; }     // started, not cooked yet: nothing on the back
-    h += `<button type="button" class="p-it ${pjCls(m, alt)}" data-id="${esc(m.id)}" ${st} aria-label="${esc([m.title || m.dish || "", m.u].filter(Boolean).join(", ") || pg.name)}" onclick="pjTap(this)">${pjSide(m, "front")}</button>`;
+    if(o.pub && m.open){ h += `<div class="p-it ${pjCls(m, alt)}" ${st}>${pjSide(m, "front")}</div>` + sk(m); return; }     // started, not cooked yet: nothing on the back
+    h += `<button type="button" class="p-it ${pjCls(m, alt)}" data-id="${esc(m.id)}" ${st} aria-label="${esc([m.title || m.dish || "", m.u, ...m.c.map(id=>(concept(id) || {}).name)].filter(Boolean).join(", ") || pg.name)}" onclick="pjTap(this)">${pjSide(m, "front")}</button>` + sk(m);
     if(m.type === "postcard" && !m.open && (m.p.some(x=>x && (x.k || x.id)))){
-      const left = p[0] > 20, x = left ? 4 : 69, cap = (m.cap || []).filter(Boolean).join(" ").replace(/\b(Mr|Mrs|Ms|Mx|Dr|St)\. /g, "$1.\u00a0");
-      h += pjPut("p-cap", [x, p[1] + 1.5, 27], `${m.insp ? kpWord(m.insp) : ""}${esc(cap)}${m.c.length ? `<small>${pjCons(m)}</small>` : ""}${cap && left ? `<span style="display:block;width:55%;margin:.5em auto 0">${PJ_ARROW}</span>` : ""}`);
+      const left = p[0] > 20, cap = (m.cap || []).filter(Boolean).join(" ").replace(/\b(Mr|Mrs|Ms|Mx|Dr|St)\. /g, "$1.\u00a0");      // the arrow points at the card; a long caption takes its place
+      h += pjPut("p-cap", [left ? 3 : 67, p[1] - 1.2, 30], `${m.insp ? kpWord(m.insp) : ""}${cap.length > 46 ? `<span style="display:block;font-size:${cap.length > 90 ? .6 : cap.length > 62 ? .7 : .8}em">${esc(cap)}</span>` : esc(cap)}${cap && cap.length <= 46 ? `<span class="p-aw${left ? "" : " is-l"}">${PJ_ARROW}</span>` : ""}${pjSketch(m)}`);
     }
   });
   if(pg.room === "kitchen"){                                        // the doodle takes the first clear margin on the spread
