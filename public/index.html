@@ -2811,6 +2811,11 @@ body.csc .rf-modes{ --rm:var(--mustard-deep); }
 .pj-views{ display:flex; flex-wrap:wrap; justify-content:center; gap:8px; margin:0 0 18px; }
 /* the title: small cut-out letters, drawn in line */
 .p-ttl{ position:absolute; left:5.5%; top:2.9%; height:calc(var(--pg) * .092); } .p-ttl svg{ display:block; height:100%; width:auto; overflow:visible; }
+/* the franchise's color (Ms. Maz, Dec 22): its name, and one very slim line; the concept's color stays the strong one */
+.p-pg{ --fr:var(--p-ink); } .p-pg[data-room="kitchen"], #pj-card.p-postcard{ --fr:#3E8C5C; } .p-pg[data-room="classroom"], #pj-card.p-slide{ --fr:#C6901F; } .p-pg[data-room="competition"], #pj-card.p-plate{ --fr:#3F66B0; } .p-pg[data-room="community"], #pj-card.p-pola{ --fr:#C73E63; } #pj-card.p-note{ --fr:var(--p-ink); }
+.p-ttl .t-out{ fill:#fff; stroke:var(--fr); } .p-ttl .t-in{ fill:var(--fr); stroke:var(--fr); } .p-ttl .t-c{ fill:var(--fr); } .p-ttl .t-w{ fill:#fff; }
+.p-face::after{ content:""; position:absolute; inset:.17em; border:.075em solid var(--fr); pointer-events:none; z-index:2; }
+.p-pola .p-face::after{ inset:.36em; } .p-note .p-face::after, .p-plate .p-face::after{ display:none; } .p-blank .p-face::after, .p-open .p-face::after{ inset:0; }
 .p-cap, .p-art, .p-arw{ position:absolute; left:calc(var(--x) * 1%); top:calc(var(--y) * 1%); width:calc(var(--w) * 1%); }
 .p-cap{ font:400 calc(var(--pg) * .05)/1.24 var(--p-hand); text-align:center; text-wrap:balance; overflow-wrap:anywhere; } .p-cap .kp-w{ --ws:1; font-size:calc(var(--pg) * .044); margin-bottom:.28em; color:var(--p-ink); overflow-wrap:normal; }
 .p-cap .kp-w.f-places{ font-size:calc(var(--pg) * .058); } .p-cap .kp-w.f-people, .p-cap .kp-w.f-cultures{ font-size:calc(var(--pg) * .066); } .p-cap .kp-w.f-occasions{ font-size:calc(var(--pg) * .033); } .p-cap .kp-w.f-flavors{ font-size:calc(var(--pg) * .04); }
@@ -2821,11 +2826,13 @@ body.csc .rf-modes{ --rm:var(--mustard-deep); }
 button.p-it{ cursor:pointer; } button.p-it:hover{ transform:rotate(0deg) translateY(-.2em) scale(1.02); z-index:5; } button.p-it:focus-visible{ outline:2px solid var(--p-ink); outline-offset:.6em; }
 .p-it.is-out{ visibility:hidden; } .p-it.is-flash{ animation:p-flash 1.4s ease; } @keyframes p-flash{ 30%{ transform:rotate(0deg) scale(1.07); } }
 .p-mnt{ display:block; position:relative; width:100%; height:100%; } .p-mats{ position:absolute; inset:0; display:block; filter:drop-shadow(0 .05em .06em rgba(30,25,20,.28)); } .p-mats i{ position:absolute; display:block; }
-.p-face{ display:block; position:relative; width:100%; height:100%; background:#fff; color:var(--p-ink); font-style:normal; } .p-open .p-face, .p-blank .p-face{ box-shadow:inset 0 0 0 .07em var(--p-line); }
+.p-face{ display:block; position:relative; width:100%; height:100%; background:#fff; color:var(--p-ink); font-style:normal; } 
 .p-ph{ display:block; background:#F3F2EF center/cover no-repeat; } .p-open .p-ph:not([style*="url"]), .p-blank .p-ph{ background-color:transparent; }
 .p-hand{ font-family:var(--p-hand); font-weight:400; } .p-b{ font-family:var(--p-dis); font-weight:600; } .p-lb{ font-family:var(--p-lab); font-weight:700; } .p-dot{ display:inline-block; width:.56em; height:.56em; border-radius:50%; background:var(--c); margin-right:.32em; } .p-con{ white-space:nowrap; }
 .p-seal{ position:absolute; z-index:4; display:block; } .p-seal svg{ display:block; width:100%; } .p-seal.is-disc{ background:#fff; border-radius:50%; box-shadow:inset 0 0 0 .1em var(--p-ink); padding:.24em; }
 .p-fit{ --fs:1; }
+.p-blank .p-slt, .p-blank .p-rim{ opacity:.62; }
+.jr-build:not([data-room="classroom"]) .ck-c-only{ display:none; }
 /* Kitchen: a postcard */
 .p-postcard{ height:13.33em; } .p-postcard .p-front{ padding:.42em; } .p-pair{ display:grid; grid-template-columns:1fr 1fr; gap:.3em; height:100%; } .p-pw{ display:flex; height:100%; align-items:center; justify-content:center; font-size:1.35em; } .p-pw .kp-w{ color:var(--p-ink); }
 .p-stamp{ position:absolute; z-index:3; top:.95em; right:.95em; width:2.7em; height:3.35em; background:radial-gradient(circle at .27em .27em, transparent .16em, #fff .18em) -.27em -.27em/.54em .54em; } .p-stamp i{ position:absolute; inset:.27em; border:.09em solid var(--p-ink); background:#fff; display:flex; align-items:center; justify-content:center; } .p-stamp svg{ width:90%; } .p-bx{ position:absolute; top:1.1em; right:1.1em; width:2.2em; height:2.7em; border:.07em dashed var(--p-line); }
@@ -2836,8 +2843,8 @@ button.p-it{ cursor:pointer; } button.p-it:hover{ transform:rotate(0deg) transla
 .p-slide .p-front .p-seal{ width:3.1em; bottom:.75em; right:.8em; transform:rotate(-9deg); } .p-slide.p-alt .p-front .p-seal{ right:auto; left:4.1em; } .p-open .p-sl .p-ph, .p-blank .p-sl .p-ph{ border-right:.07em dashed var(--p-line); } .p-open.p-alt .p-sl .p-ph, .p-blank.p-alt .p-sl .p-ph{ border-right:0; border-left:.07em dashed var(--p-line); } .p-open .p-slt{ opacity:.62; }
 .p-rp{ padding:1.05em 1.2em; } .p-rph{ display:block; padding-right:4.6em; min-height:3.3em; } .p-rph .p-lb{ display:block; font-size:.56em; } .p-rph .p-b{ display:block; font-size:.95em; line-height:1.15; margin:.15em 0 .3em; } .p-rp .p-seal{ width:4em; right:1em; top:.8em; transform:rotate(8deg); } .p-rpg{ display:grid; grid-template-columns:repeat(var(--n), minmax(0,1fr)); gap:1em; border-top:.07em solid var(--p-ink); margin-top:.6em; padding-top:.55em; height:5.35em; overflow:hidden; } .p-rpg .p-lb{ display:block; font-size:.56em; } .p-rpg .p-tx{ display:block; font-size:calc(.92em * var(--fs)); line-height:1.24; }
 /* Competition: a plate. The dish on the front; the maker's mark and the scores underneath */
-.p-plate{ height:20em; } .p-plate .p-face{ border-radius:50%; box-shadow:inset 0 0 0 .1em var(--p-ink); } .p-plate .p-ph{ position:absolute; inset:1.72em; border-radius:50%; box-shadow:0 0 0 .1em var(--p-ink); } .p-rim{ position:absolute; inset:0; width:100%; height:100%; overflow:visible; } .p-plate .p-front .p-seal{ width:3.9em; right:.35em; bottom:1.2em; }
-.p-pb{ display:block; text-align:center; } .p-pb::before{ content:""; position:absolute; inset:.75em; border-radius:50%; border:.07em solid var(--p-ink); } .p-pb .p-seal{ width:3.3em; left:50%; margin-left:-1.65em; top:1.1em; } .p-pbh{ position:absolute; left:2.4em; right:2.4em; top:4.45em; display:block; } .p-pbh > .p-b{ display:block; font-size:1.1em; line-height:1.1; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; } .p-pbh > .p-lb{ display:block; font-size:.54em; margin:.3em 0 .55em; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.p-plate{ height:20em; } .p-plate .p-face{ border-radius:50%; box-shadow:inset 0 0 0 .1em var(--p-ink); } .p-plate .p-ph{ position:absolute; inset:1.72em; border-radius:50%; box-shadow:0 0 0 .1em var(--fr); } .p-plate.p-open .p-face, .p-plate.p-blank .p-face{ box-shadow:inset 0 0 0 .1em var(--fr); } .p-rim{ position:absolute; inset:0; width:100%; height:100%; overflow:visible; } .p-plate .p-front .p-seal{ width:3.9em; right:.35em; bottom:1.2em; }
+.p-pb{ display:block; text-align:center; } .p-pb::before{ content:""; position:absolute; inset:.75em; border-radius:50%; border:.07em solid var(--fr); } .p-pb .p-seal{ width:3.3em; left:50%; margin-left:-1.65em; top:1.1em; } .p-pbh{ position:absolute; left:2.4em; right:2.4em; top:4.45em; display:block; } .p-pbh > .p-b{ display:block; font-size:1.1em; line-height:1.1; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; } .p-pbh > .p-lb{ display:block; font-size:.54em; margin:.3em 0 .55em; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
 .p-st{ display:grid; grid-template-columns:1fr auto; gap:.8em; align-items:center; border-top:.06em solid var(--p-ink); padding:.15em 0; text-align:left; } .p-st .p-lb{ font-size:.56em; } .p-st i{ font-style:normal; font-size:.86em; line-height:1.1; letter-spacing:.06em; } .p-st .p-hand{ font-size:1.1em; line-height:1; } .p-st:last-of-type{ border-bottom:.06em solid var(--p-ink); }
 .p-nts{ position:absolute; left:0; right:0; top:12.7em; height:6.1em; overflow:hidden; display:block; } .p-nts.is-top{ top:6.6em; height:12.2em; } .p-nts > u{ float:left; width:50%; height:100%; text-decoration:none; } .p-nts > u + u{ float:right; } .p-nt{ display:block; line-height:1.12; margin-top:.2em; font-size:calc(1em * var(--fs)); text-wrap:balance; } .p-nt .p-lb{ font-size:.54em; margin-right:.55em; } .p-nt .p-tx{ font-size:.9em; }
 /* Community: a polaroid on the board. A free write: a note */
@@ -3786,6 +3793,7 @@ const VIDEO_MAP = {
 function videoFor(key){
   const raw = (VIDEO_MAP[key] || "").trim();
   if(!raw) return null;
+  if(GATE && /^lesson-/.test(key) && !GATE.done.includes(key.slice(7))) return null;   // a lesson's video drops after its journal entry
   const m = raw.match(/(?:youtu\.be\/|[?&]v=|shorts\/|embed\/)([A-Za-z0-9_-]{11})/) || raw.match(/^([A-Za-z0-9_-]{11})$/);
   return m ? m[1] : null;
 }
@@ -3993,7 +4001,7 @@ function goClassroom(focusCh){
   renderClassroom();
   show("classroom");
   setRoute("classroom");
-  hydrateMedia();
+  hydrateMedia(); gateLook();
 }
 function leaveClassroom(){
   if(classroomReturn==="board" && S && !S.v2 && S.deck){ renderBoard(); show("board"); }
@@ -4147,8 +4155,9 @@ function lncKey(e, el){
   if(e.key === "Enter" || e.key === " "){ e.preventDefault(); el.click(); }
 }
 
-/* A unit opens in the Classroom only once it has episode data and isn't flagged comingSoon. */
-function cscUnitOpen(i){ const ep = CSC_EPISODES[i]; return !!(ep && !ep.comingSoon); }
+/* A unit opens in the Classroom once it has episode data and is in Ms. Maz's public journal (GATE); before her first
+   Classroom entry, once it isn't flagged comingSoon. */
+function cscUnitOpen(i){ const ep = CSC_EPISODES[i]; return !!ep && (GATE ? GATE.units.includes(+i) : !ep.comingSoon); }
 function classroomUnitsAvailable(){
   return CHALLENGES.map((c,i)=>i).filter(i=>cscUnitOpen(i));
 }
@@ -4161,12 +4170,14 @@ function renderClassroom(){
   const cards = CHALLENGES.map((c,i)=>{
     const ep = cscUnitOpen(i) ? CSC_EPISODES[i] : null;
     const num = ep ? ("Unit "+Number(ep.ep)) : (c.finale ? "Finale" : "Unit "+(i+1));
-    if(!ep){
-      return `<div class="unit-nav-card soon">
-        <div class="unc-top"><span class="unc-num">${num}</span><span class="unc-soon">Coming soon</span></div>
+    if(!ep){                                     // not in her journal: not on the page. Started, but its lessons aren't built: its name, its question and her journal
+      if(!unitNamed(i)) return "";
+      return `<button class="unit-nav-card" onclick="goPublicJournal()">
+        <div class="unc-top"><span class="unc-num">${num} \u00b7 ${esc(c.label)}</span></div>
         <h3 class="unc-title">${esc(c.theme)}</h3>
-        <p class="unc-desc">In production. New units drop as the series grows.</p>
-      </div>`;
+        ${c.q ? `<p class="unc-desc">${esc(c.q)}</p>` : ""}
+        <span class="unc-go">Ms. Maz\u2019s journal <span class="arr">\u2192</span></span>
+      </button>`;
     }
     const concept = CONCEPTS.find(x=>x.id===ep.practice.concept);
     const lessons = ep.levels.filter(l=>!l.test && !l.placeholder).length;
@@ -5855,7 +5866,7 @@ function goKitchenBuild(){
     return `
     <div class="comp-ch">
       <span class="ch-no">${unitNo} &middot; ${esc(c.mech)}</span>
-      <input type="text" id="kb-t${i}" maxlength="48" placeholder="${esc(isFinale ? c.theme : "e.g. "+c.theme)}">
+      <input type="text" id="kb-t${i}" maxlength="48" placeholder="${unitNamed(i) ? esc(isFinale ? c.theme : "e.g. "+c.theme) : ""}">
       <textarea id="kb-b${i}" maxlength="220" placeholder="Optional one-liner about what this unit is about"></textarea>
     </div>`;
   }).join("");
@@ -5874,6 +5885,7 @@ function kitchenBuildContinue(){
     const b = ($("kb-b"+i) ? $("kb-b"+i).value : "").trim();
     const copy = JSON.parse(JSON.stringify(c));
     if(t) copy.theme = t;
+    else if(!unitNamed(i)){ copy.theme = i === CHALLENGES.length - 1 ? "Finale" : "Unit " + (i + 1); copy.q = ""; }   // left blank, and not out yet: only its number
     if(b) copy.customBrief = b;
     return copy;
   });
@@ -7323,7 +7335,7 @@ function goCompSetup(){
   $("comp-challenges").innerHTML = CHALLENGES.map((c,i)=>`
     <div class="comp-ch">
       <span class="ch-no">${esc(c.label)} &middot; ${esc(c.mech)}</span>
-      <input type="text" id="comp-t${i}" maxlength="48" placeholder="${esc(i===CHALLENGES.length-1 ? c.theme : "e.g. "+c.theme)}">
+      <input type="text" id="comp-t${i}" maxlength="48" placeholder="${unitNamed(i) ? esc(i===CHALLENGES.length-1 ? c.theme : "e.g. "+c.theme) : ""}">
       <textarea id="comp-b${i}" maxlength="220" placeholder="Optional one-liner about what this challenge is about"></textarea>
     </div>`).join("");
   show("competition");
@@ -7576,6 +7588,7 @@ function show(name){
   }
   else if(["board","challenge","recap"].includes(name)) mode = (S && S.custom && isComp()) ? "comp" : "csc";
   else mode = "csk";
+  pjCameFrom(name, mode);
   document.body.classList.toggle("csc", mode==="csc");
   document.body.classList.toggle("comp", mode==="comp");
   document.body.classList.toggle("csm", mode==="csm");
@@ -7744,7 +7757,7 @@ function confirmReset(){
 
 /* =================== SEASON BOARD =================== */
 
-function challengeUnlocked(i){ if(S.testRun != null) return i === S.testRun; return i <= S.completedCount; }
+function challengeUnlocked(i){ if(S.testRun != null) return i === S.testRun; return i <= S.completedCount && (!GATE || unitShown(i)); }   // the debut season waits for a unit that isn't out yet
 
 function renderBoard(){
   if(S && S.v2){ renderCompV2Board(); return; }
@@ -7759,7 +7772,7 @@ function renderBoard(){
                      : next ? `<span class="status next">● Up next</span>`
                      : `<span class="status locked">Locked</span>`;
     const briefTBD = S.custom && S.custom.briefMode==="alacarte" && ch.tbd && !ch.written;
-    const themeShown = briefTBD ? "Brief set at the table" : ch.theme;
+    const themeShown = briefTBD ? "Brief set at the table" : next || unitShown(i) ? ch.theme : "";
     const deal = ch.layout==="facedown" ? "unseen" : "seen";
     return `<button class="burner ${done?"done":""} ${next?"next-up":""} ${ch.finale?"finale":""}" ${locked?"disabled":""}
               onclick="openChallenge(${i})">
@@ -9543,6 +9556,20 @@ function pjDateSet(ref, day, when){
 }
 function pjDayText(day){ const t = pjDayMs(day); return t ? new Date(t).toLocaleDateString(undefined, { day:"numeric", month:"short", year:"numeric" }) : ""; }
 
+/* ---- the room the cook came from: "Journal your cook" opens on that franchise (Ms. Maz, Dec 22) ---- */
+let PJ_FROM = { room:"", unit:"" };
+const PJ_ROOM_OF = { csc:"classroom", comp:"competition", csm:"community" };
+function pjCameFrom(name, mode){
+  if(name === "journal") return;
+  const room = name === "kitchen" ? "kitchen" : PJ_ROOM_OF[mode] || "";
+  PJ_FROM = { room, unit: name === "classroom" && CLASSROOM_UNIT !== null && CLASSROOM_LESSON !== null ? CLASSROOM_UNIT + "-" + (CLASSROOM_LESSON === "test" ? 2 : CLASSROOM_LESSON) : "" };
+}
+// the lessons a Classroom cook can be: the open units; all six for Ms. Maz, whose entry is what opens one
+function ckUnitOptions(val){
+  const o = []; CHALLENGES.forEach((c, i)=>{ if(!PUB.owner && !unitNamed(i) && String(val || "").split("-")[0] !== String(i)) return; PJ_LESSON.forEach((l, k)=>o.push([i + "-" + k, `${pjUnitWord(i)}, ${l}`])); });
+  return `<option value="">&mdash;</option>` + o.map(([v, t])=>`<option value="${v}"${v === val ? " selected" : ""}>${esc(t)}</option>`).join("");
+}
+
 /* ---- the entries ---- */
 const PJ_ROOMS = [["kitchen","Kitchen"],["classroom","Classroom"],["competition","Competition"],["community","Community"],["free","Free writes"]];
 function pjModel(){
@@ -9607,7 +9634,9 @@ function pjModel(){
     else if(n.room === "kitchen") Object.assign(x, { room:"kitchen", type:"postcard", insp:n.insp || null, cap:ckKitchenCap(n.inspoCap, n.myName), from:T(n.inspoCap), to:T(ckKitchenOf(n.myName, "Kitchen")), p:[{ k: has(n.inspoKey) ? n.inspoKey : null }, { k:pk }] });
     else if(n.room === "community") Object.assign(x, { room:"community", type:"pola", insp:(n.potluck && n.potluck.insp) || null });
     else if(n.room === "competition"){ const br = T(n.brief); Object.assign(x, { room:"competition", type:"plate", title: br && br.length <= 34 ? br : T(n.dish), u:"" }); }
-    else Object.assign(x, { room:"classroom", type:"slide", u: T(n.brief).length <= 44 ? T(n.brief) : "" });
+    else { const at = /^(\d+)-([0-2])$/.exec(n.unit || ""), pc = at && ((CSC_EPISODES[at[1]] || {}).practice || {}).concept;
+      Object.assign(x, { room:"classroom", type:"slide", u: at ? `${pjUnitWord(at[1])}, ${PJ_LESSON[at[2]]}` : T(n.brief).length <= 44 ? T(n.brief) : "" });
+      if(at) Object.assign(x, { slot:{ g:"unit-" + at[1], i:+at[2] }, title: at[2] === "2" ? T((CHALLENGES[at[1]] || {}).q) || x.title : x.title, c: x.c.length || !pc ? x.c : [pc] }); }
     add("note", n.id, when, x);
   });
   return out.sort((a, b)=>(a.t - b.t) || (a.when - b.when) || (a.id < b.id ? -1 : 1));
@@ -9630,13 +9659,28 @@ function pjPages(model, o){
     } else {
       const groups = new Map();
       ms.forEach(m=>{ if(!m.slot){ loose.push(m); return; } const g = groups.get(m.slot.g) || groups.set(m.slot.g, { t:m.t, s:[] }).get(m.slot.g); if(g.s[m.slot.i]) loose.push(m); else g.s[m.slot.i] = m; });
-      groups.forEach(g=>ps.push({ t:g.t, items:[0, 1, 2].map(i=>g.s[i] ? { m:g.s[i] } : { blank: room === "classroom" ? "slide" : "plate" }) }));
+      groups.forEach((g, k)=>ps.push({ t:g.t, items:[0, 1, 2].map(i=>g.s[i] ? { m:g.s[i] } : Object.assign({ blank: room === "classroom" ? "slide" : "plate" }, room === "classroom" ? pjUnitPlace(k, i) : pjEpPlace(g.s, i))) }));
       ps = ps.concat(chunk(loose)).sort((a, b)=>a.t - b.t);
     }
     if(ps.length % 2) ps.push({ items:[] });
     ps.forEach((p, i)=>pages.push(Object.assign(p, { room, name, side:i % 2 ? "r" : "l" })));
   });
   return pages;
+}
+
+/* A started unit or season names what's still to come (Ms. Maz, Dec 22): "unit 2 lesson 1 dropping opens up titles for
+   unit 2 lesson 2 and unit test question"; "a competition has concept placeholders because the coinflip reveals which
+   concept goes first". */
+const pjUnitWord = i=>"Unit " + (CSC_EPISODES[i] ? Number(CSC_EPISODES[i].ep) : +i + 1), PJ_LESSON = ["Lesson 1", "Lesson 2", "Unit Test"];
+function pjUnitPlace(g, i){
+  const ch = +g.replace("unit-", ""), lv = ((CSC_EPISODES[ch] || {}).levels || [])[i] || {}; if(!unitNamed(ch)) return {};
+  return { ch, li:i, u:`${pjUnitWord(ch)}, ${PJ_LESSON[i]}`, title: i === 2 ? (CHALLENGES[ch] || {}).q || "" : lv.placeholder ? "" : lv.dish || "" };
+}
+function pjEpPlace(set, i){                      // one concept pair for the season: the coin puts one first, the other second, and the finale has both
+  const U = ["Episode 1", "Episode 2", "Finale"], here = [0, 1, 2].filter(k=>set[k]); if(!here.every(k=>set[k].u === U[k])) return {};
+  const one = here.find(k=>k < 2 && set[k].c.length === 1), at = one === undefined ? -1 : CONCEPTS.findIndex(c=>c.id === set[one].c[0]); if(at < 0) return { u:U[i] };
+  const mine = CONCEPTS[at], other = CONCEPTS[at % 2 ? at - 1 : at + 1], first = one === 0 ? mine : other, second = one === 0 ? other : mine;
+  return { u:U[i], title: i === 2 ? `${first.name} & ${second.name}` : (i ? second : first).name };
 }
 
 /* ---- drawing ---- */
@@ -9658,7 +9702,7 @@ function pjTitle(name, seed){   // cut-out letters, in line
   const q = pjRnd(seed * 31337 + 3), z = k=>(q() - .5) * k; let x = 4;
   const o = [...name.toUpperCase()].map((ch, k)=>{ if(ch === " "){ x += 34; return ""; }
     const w = 70 + (PJ_WIDE[ch] || 0) + z(6), y = 12 + z(12), h = 98 + z(12), p = [[x + z(8), y + z(9)], [x + w + z(8), y + z(9)], [x + w + z(8), y + h + z(9)], [x + z(8), y + h + z(9)]].map(v=>v.map(n=>n.toFixed(1)).join(" ")).join("L"), inv = (k + seed) % 5 === 2, r = z(5).toFixed(1);
-    const g = `<g transform="rotate(${r} ${(x + w / 2).toFixed(1)} 60)"><path d="M${p}Z" fill="${inv ? "#1B1A19" : "#fff"}" stroke="#1B1A19" stroke-width="3" stroke-linejoin="round"/><text x="${(x + w / 2).toFixed(1)}" y="${(y + h / 2 + 25).toFixed(1)}" text-anchor="middle" fill="${inv ? "#fff" : "#1B1A19"}" style="font:${PJ_FONT[(k * 5 + seed) % 6]}">${ch}</text></g>`; x += w + 7; return g; }).join("");
+    const g = `<g transform="rotate(${r} ${(x + w / 2).toFixed(1)} 60)"><path d="M${p}Z" class="${inv ? "t-in" : "t-out"}" stroke-width="3" stroke-linejoin="round"/><text x="${(x + w / 2).toFixed(1)}" y="${(y + h / 2 + 25).toFixed(1)}" text-anchor="middle" class="${inv ? "t-w" : "t-c"}" style="font:${PJ_FONT[(k * 5 + seed) % 6]}">${ch}</text></g>`; x += w + 7; return g; }).join("");
   return `<div class="p-ttl" role="heading" aria-level="3" aria-label="${esc(name)}"><svg viewBox="0 0 ${(x + 2).toFixed(0)} 124" aria-hidden="true">${o}</svg></div>`;
 }
 /* doodles, after Ms. Maz's own: her Dutch oven (twin dishes, crossing a border), her paper bag, her hand mixer, her jar, her plate */
@@ -9733,10 +9777,11 @@ function pjFace(m, side){
 const PJ_BACK = { postcard:"p-pcb", slide:"p-rp", plate:"p-pb", pola:"p-pb2", note:"p-pb2" }, PJ_SIZE = { postcard:"wide", slide:"wide", plate:"round", pola:"tall", note:"wide" };
 const pjCls = (m, alt)=>`p-${m.type}${alt ? " p-alt" : ""}${m.open ? " p-open" : ""}${m.type === "note" && m.p[0] ? " has-ph" : ""}`;
 const pjSide = (m, side)=>`<span class="p-mnt${side === "back" ? " p-bk" : ""}">${pjMats(m)}<span class="p-face p-${side}${side === "back" ? " " + PJ_BACK[m.type] : ""}">${pjFace(m, side)}</span></span>`;
-function pjBlank(type, w){
+function pjBlank(type, w, it){
+  it = it || {};
   if(type === "postcard") return `<span class="p-mnt"><span class="p-face p-front"><span class="p-pw">${w ? kpWord(w) : ""}</span><span class="p-bx"></span></span></span>`;
-  if(type === "slide") return `<span class="p-mnt"><span class="p-face p-front"><span class="p-sl"><span class="p-ph"></span><span class="p-slt"></span></span></span></span>`;
-  return `<span class="p-mnt"><span class="p-face p-front"><span class="p-ph"></span>${PJ_QM}${pjRim("", "PLATING \u2192 TBD")}</span></span>`;
+  if(type === "slide") return `<span class="p-mnt"><span class="p-face p-front"><span class="p-sl"><span class="p-ph"></span><span class="p-slt">${it.u ? `<span class="p-hand">${esc(it.u)}</span>` : ""}${it.title ? `<span class="p-b${it.title.length > 46 ? " is-long" : ""}">${esc(it.title)}</span>` : ""}</span></span></span></span>`;
+  return `<span class="p-mnt"><span class="p-face p-front"><span class="p-ph"></span>${PJ_QM}${pjRim([it.u, it.title].filter(Boolean).join(" \u00b7 ").toUpperCase(), "PLATING \u2192 TBD")}</span></span>`;
 }
 /* where things sit on a page: x, y and width in % of the page, and a tilt */
 const PJ_AT = {
@@ -9753,12 +9798,13 @@ function pjPageHTML(pg, i, pages, o){
   pg.items.forEach((it, j)=>{
     const p = at(j), st = `style="--x:${p[0]};--y:${p[1]};--w:${p[2]};--r:${p[3]}deg"`, m = it.m;
     if(!m){
-      const mine = it.w && !o.pub;                                   // in the cook's own journal an empty postcard names its inspiration and starts it; in the public one it names nothing
-      h += mine ? `<button type="button" class="p-it p-postcard p-blank" ${st} aria-label="${esc(cv2Type(it.w).label)}" onclick="jbKitchen('${it.w}')">${pjBlank("postcard", it.w)}</button>`
-        : `<div class="p-it p-${it.blank}${it.blank === "slide" && j === 1 ? " p-alt" : ""} p-blank" ${st} aria-hidden="true">${pjBlank(it.blank, "")}</div>`;
+      const mine = it.w && !o.pub, go = !o.pub && it.blank === "slide" && it.ch != null && cscUnitHas(it.ch, it.li), cls = `p-it p-${it.blank}${it.blank === "slide" && j === 1 ? " p-alt" : ""} p-blank`;   // in the cook's own journal an empty postcard names its inspiration and starts it (in the public one it names nothing), and an empty slide opens its lesson
+      h += go ? `<button type="button" class="${cls}" ${st} aria-label="${esc([it.u, it.title].filter(Boolean).join(", "))}" onclick="${it.li === 2 ? `goClassroomTest(${it.ch})` : `goLesson(${it.ch},${it.li})`}">${pjBlank("slide", "", it)}</button>` : mine ? `<button type="button" class="p-it p-postcard p-blank" ${st} aria-label="${esc(cv2Type(it.w).label)}" onclick="jbKitchen('${it.w}')">${pjBlank("postcard", it.w)}</button>`
+        : `<div class="${cls}" ${st}${it.u ? "" : ` aria-hidden="true"`}>${pjBlank(it.blank, "", it)}</div>`;
       return;
     }
     const alt = m.type === "slide" && j === 1;
+    if(o.pub && m.open){ h += `<div class="p-it ${pjCls(m, alt)}" ${st}>${pjSide(m, "front")}</div>`; return; }     // started, not cooked yet: nothing on the back
     h += `<button type="button" class="p-it ${pjCls(m, alt)}" data-id="${esc(m.id)}" ${st} aria-label="${esc([m.title || m.dish || "", m.u].filter(Boolean).join(", ") || pg.name)}" onclick="pjTap(this)">${pjSide(m, "front")}</button>`;
     if(m.type === "postcard" && !m.open && (m.p.some(x=>x && (x.k || x.id)))){
       const left = p[0] > 20, x = left ? 4 : 69, cap = (m.cap || []).filter(Boolean).join(" ").replace(/\b(Mr|Mrs|Ms|Mx|Dr|St)\. /g, "$1.\u00a0");
@@ -9941,7 +9987,7 @@ let PJ_SHEET = null;
 function pjSheet(ref){
   const card = pjCardFor(ref), body = $("journal-body"); if(!card || !body) return;
   const el = document.createElement("div"); el.id = "pj-sheet"; el.setAttribute("role", "dialog"); el.setAttribute("aria-modal", "true");
-  el.innerHTML = `<div class="pj-sheet-in"><div class="pj-sheet-x"><button type="button" onclick="pjSheetClose()">Close</button></div></div>`;
+  el.innerHTML = `<div class="pj-sheet-in"><div class="pj-sheet-x">${PUB.owner && JR_BK && JR_BK.model.some(m=>m.ref === ref && m.open) ? pubBtn({ ref }) : ""}<button type="button" onclick="pjSheetClose()">Close</button></div></div>`;
   PJ_SHEET = { el, ref }; body.appendChild(el); el.firstElementChild.appendChild(card);
   el.addEventListener("click", e=>{ if(e.target === el) pjSheetClose(); });
   el.addEventListener("keydown", e=>{ if(e.key === "Escape") pjSheetClose(); });
@@ -9961,7 +10007,7 @@ async function jrCoverForPrint(){
   const c = document.createElement("div"); c.className = "jr-book jr-cover-print";
   c.style.setProperty("--jr-art-cover", getComputedStyle(cover).getPropertyValue("--jr-art-cover").trim());   // the print window gets only the first <style>
   const pg = 336; let h = cover.querySelector(".jr-leather") ? cover.querySelector(".jr-leather").outerHTML : "";
-  if(BK) for(let i = 2; i < BK.pages.length; i += 2) h += `<div class="bk-sheet"><div class="bk-view" style="width:${2 * pg}px;height:${(pg * 21 / 13).toFixed(1)}px"><div class="bk-strip" style="--pg:${pg}px">${[0, 1].map(k=>BK.pages[i + k] ? `<div class="p-pg ${k ? "r" : "l"}" style="--at:${k}">${pjPageHTML(BK.pages[i + k], i + k - 2, BK.pages.slice(2), { pub:BK.pub })}</div>` : "").join("")}</div></div></div>`;
+  if(BK) for(let i = 2; i < BK.pages.length; i += 2) h += `<div class="bk-sheet"><div class="bk-view" style="width:${2 * pg}px;height:${(pg * 21 / 13).toFixed(1)}px"><div class="bk-strip" style="--pg:${pg}px">${[0, 1].map(k=>BK.pages[i + k] ? `<div class="p-pg ${k ? "r" : "l"}" data-room="${BK.pages[i + k].room || ""}" style="--at:${k}">${pjPageHTML(BK.pages[i + k], i + k - 2, BK.pages.slice(2), { pub:BK.pub })}</div>` : "").join("")}</div></div></div>`;
   const head = document.querySelector("#journal-report .rc-masthead");
   if(BK && BK.shown.length) h += (head ? head.outerHTML : "") + `<div class="p-words">${BK.pages.slice(2).map(p=>p.items.map(it=>it.m ? pjWordsHTML(it.m) : "").join("")).join("")}</div>`;
   c.innerHTML = h; await pjHydrate(c);
@@ -9985,11 +10031,13 @@ let PUB = { entries:null, raw:"", owner:false, view:"mine", timer:null, poll:nul
 const PUB_PHOTOS = new Map();
 function pubFlags(){ try{ return JSON.parse(localStorage.getItem(PUB_KEY)) || {}; }catch(e){ return {}; } }
 function pubList(){ return Object.values(PUB.entries || {}).filter(m=>m && m.id && PJ_AT[m.type]).map(m=>Object.assign({ c:[], p:[], rows:[], ref:m.id, kind:"", key:"" }, m)).sort((a, b)=>(a.t - b.t) || (a.id < b.id ? -1 : 1)); }
-async function pubRead(){                       // true when something changed
+function pubRead(){ return PUB.flight || (PUB.flight = pubReadNow().finally(()=>{ PUB.flight = null; })); }
+async function pubReadNow(){                    // true when something changed
+  PUB.at = Date.now();
   try{
     const r = await fetch(PUB_URL + "public/journal", { cache:"no-store" }); if(!r.ok) return false;
     const raw = (((await r.json()).fields || {}).v || {}).stringValue || ""; if(!raw || raw === PUB.raw) return false;
-    PUB.entries = (JSON.parse(raw) || {}).entries || {}; PUB.raw = raw; return true;
+    PUB.entries = (JSON.parse(raw) || {}).entries || {}; PUB.raw = raw; gateSet(); return true;
   }catch(e){ return false; }
 }
 async function pubPhoto(id){
@@ -10024,22 +10072,48 @@ function pubStart(){                            // on the journal page: read it 
   look(); PUB.poll = setInterval(()=>{ if(onPage()) look(); }, 60000);
   document.addEventListener("visibilitychange", ()=>{ if(onPage()) look(); });
 }
+/* ---- the site follows her journal (Ms. Maz, Dec 22) ----
+   "Anything I don't have process journal started for doesn't get revealed yet in season titles or placeholders. so basically a
+   season builds in classroom as I drop cooks into my process journals. then videos drop after the PJ drops."
+   Once one Classroom entry is public: a unit is open when any of its three is in her public journal, even one just started;
+   a lesson's video shows once that lesson's own entry is in. Until then the units with lessons are open, as before.
+   What was last seen is kept on the device, so a page draws right the first time. */
+const GATE_KEY = "csk-maz-gate-v1";
+let GATE = (()=>{ try{ const g = JSON.parse(localStorage.getItem(GATE_KEY)); return g && Array.isArray(g.units) && g.units.length && Array.isArray(g.done) ? g : null; }catch(e){ return null; } })();
+function gateOf(list){
+  const units = new Set(), done = new Set();
+  list.forEach(m=>{ const g = m.room === "classroom" && m.slot && /^unit-(\d+)$/.exec(m.slot.g); if(!g || !CHALLENGES[g[1]]) return; units.add(+g[1]); if(!m.open) done.add(g[1] + "-" + m.slot.i); });
+  return units.size ? { units:[...units].sort((a, b)=>a - b), done:[...done].sort() } : null;
+}
+function gateSet(){
+  const g = gateOf(pubList()); if(JSON.stringify(g) === JSON.stringify(GATE)) return; GATE = g;
+  try{ if(g) localStorage.setItem(GATE_KEY, JSON.stringify(g)); else localStorage.removeItem(GATE_KEY); }catch(e){}
+  const on = n=>$("screen-" + n) && $("screen-" + n).classList.contains("active");
+  if(on("classroom") && (CLASSROOM_UNIT === null || !cscUnitOpen(CLASSROOM_UNIT))) goClassroom();        // a lesson someone's reading stays as it is
+  else if(on("board") && S && !S.v2) renderBoard();
+}
+function gateLook(){ if(!PUB.at || Date.now() - PUB.at > 60000) pubRead(); }
+// may a unit's name be shown?
+function unitNamed(i){ return GATE ? GATE.units.includes(+i) : cscUnitOpen(i); }
+// and in a season: a challenge that's been cooked, or is being cooked, has its name too
+function unitShown(i){ return !!(S && (S.custom || S.testRun != null || S.results[i])) || unitNamed(i); }
 /* ---- her side ---- */
 async function pubOwner(uid){                   // is this account hers? (nobody else has a document in owners)
   PUB.owner = false; if(!FB || !uid) return;
   try{ const d = await FB.F.getDoc(FB.F.doc(FB.db, "owners", uid)); PUB.owner = !!(d && d.exists()); }catch(e){}
   if(PUB.owner) pubDirty();
 }
-function pubBtn(m){ const on = pubFlags()[m.ref] === 1; return `<button type="button" class="pub-btn${on ? " is-on" : ""}" aria-pressed="${on}" onclick="pubToggle(this)">${on ? "Public \u2713" : "Make public"}</button>`; }
+function pubBtn(m){ const on = pubFlags()[m.ref] === 1; return `<button type="button" class="pub-btn${on ? " is-on" : ""}" aria-pressed="${on}" data-ref="${esc(m.ref)}" onclick="pubToggle(this)">${on ? "Public \u2713" : "Make public"}</button>`; }
 function pubToggle(btn){
-  const o = PJ_OPEN; if(!o) return; const all = pubFlags(), on = all[o.m.ref] !== 1; all[o.m.ref] = on ? 1 : 0;
+  const ref = btn.dataset.ref; if(!ref) return; const all = pubFlags(), on = all[ref] !== 1; all[ref] = on ? 1 : 0;
   try{ localStorage.setItem(PUB_KEY, JSON.stringify(all)); }catch(e){}
   btn.classList.toggle("is-on", on); btn.setAttribute("aria-pressed", on); btn.textContent = on ? "Public \u2713" : "Make public"; pubDirty(200);
 }
 function pubDirty(ms){ if(!PUB.owner) return; clearTimeout(PUB.timer); PUB.timer = setTimeout(pubPush, ms || 2500); }
 // what goes out: what's drawn on the card, and nothing else (no other cook's name, no brief, no first thoughts)
 function pubSnap(m, old){
-  const x = { id:m.id, room:m.room, type:m.type, t:m.t, day:m.day, act:m.act, c:m.c, rows:m.rows };
+  const x = { id:m.id, room:m.room, type:m.type, t:m.t, day:m.day, act:m.act, c:m.c, rows: m.open ? [] : m.rows };
+  if(m.open){ x.open = true; x.p = []; ["slot", "u", "title", "insp"].forEach(k=>{ if(m[k]) x[k] = m[k]; }); return x; }      // a dish in progress: what it is, and nothing she's written
   ["slot", "u", "title", "dish", "insp", "cap", "from", "to", "stars", "total", "rate", "link"].forEach(k=>{ if(m[k]) x[k] = m[k]; });
   x.p = m.p.map((p, i)=>p && p.k ? Object.assign({ id: jrHash(p.k).toString(36) + "-" + mediaVer(p.k) }, p.f ? { f:p.f, z:p.z } : {}) : (old && old.p && old.p[i] && old.p[i].id ? { id:old.p[i].id } : {}));   // a photo that's on another device stays as it is
   if(!m.p.length && old && old.p && old.p.length) x.p = old.p;
@@ -10061,14 +10135,17 @@ async function pubPush(){
     const { F, db } = FB, ref = F.doc(db, "public", "journal"), snap = await F.getDoc(ref), was = snap.exists() ? (bkParse(snap.data().v, {}).entries || {}) : {};
     const flags = pubFlags(), next = {}, photos = {}, refOf = id=>id.replace(/\/\d+$/, "");
     Object.keys(was).forEach(id=>{ if(flags[refOf(id)] !== 0) next[id] = was[id]; });                 // an entry this device doesn't hold stays as it is
-    pjModel().forEach(m=>{ if(flags[m.ref] !== 1 || m.open){ return; } next[m.id] = pubSnap(m, was[m.id]); m.p.forEach((p, i)=>{ if(p && p.k) photos[next[m.id].p[i].id] = p.k; }); });
+    pjModel().forEach(m=>{ if(flags[m.ref] !== 1) return;
+      if(!m.open){ const b = m.kind === "note" ? (NOTES[m.key] || {}).thread : (jrBriefFor(m.kind, m.key) || {}).id; if(b) delete next["note:" + b]; }   // the finished cook takes its place
+      else if((NOTES[m.key] || {}).kind !== "brief") return;
+      next[m.id] = pubSnap(m, was[m.id]); m.p.forEach((p, i)=>{ if(p && p.k) photos[next[m.id].p[i].id] = p.k; }); });
     const v = JSON.stringify({ entries:next }), ids = o=>new Set(Object.values(o).flatMap(m=>(m.p || []).map(p=>p && p.id).filter(Boolean))), had = ids(was), have = ids(next);
     if(v !== JSON.stringify({ entries:was })){
       if(v.length > 950000) throw { code:"public-full" };
       for(const id of have) if(!had.has(id) && photos[id]){ const b = await pubJpeg(photos[id]); if(b) await F.setDoc(F.doc(db, "publicphotos", id), { b, t:F.serverTimestamp() }); }
       await F.setDoc(ref, { v, t:F.serverTimestamp() });                                                 // the photos are up before the entry that shows them
       for(const id of had) if(!have.has(id)) await F.deleteDoc(F.doc(db, "publicphotos", id)).catch(()=>{});
-      PUB.entries = next; PUB.raw = v;
+      PUB.entries = next; PUB.raw = v; gateSet();
       const b = $("journal-body"); if(b && PUB.view === "mine"){ const s = b.querySelector(".pj-views"); if(s) s.outerHTML = pubSwitchHTML(); else b.insertAdjacentHTML("afterbegin", pubSwitchHTML()); }
     }
     PUB.err = "";
@@ -10525,6 +10602,7 @@ function ckBuilderHTML(){
         <div class="cook-form" id="cook-form" oninput="ckFormInput(event)" onchange="ckFormInput(event)">
           <!-- Which franchise comes first, always shown (Ms. Maz, Dec 21) -->
           <div class="cf-field ck-franchise"><label for="ck-room">Which franchise?</label><select id="ck-room"><option value="">&mdash;</option><option value="community">Community</option><option value="kitchen">Kitchen</option><option value="competition">Competition</option><option value="classroom">Classroom</option></select></div>
+          <div class="cf-field ck-c-only"${CK_ENTRY && NOTES[CK_ENTRY] && NOTES[CK_ENTRY].from ? " hidden" : ""}><label for="ck-unit">Unit</label><select id="ck-unit">${ckUnitOptions(CK_ENTRY && NOTES[CK_ENTRY] ? NOTES[CK_ENTRY].unit : JB_PRESET && JB_PRESET.unit)}</select></div>
           <div class="cf-field"><label for="ck-dish">Your dish</label><input type="text" id="ck-dish" placeholder="e.g. Grandma&rsquo;s Sunday gravy, reimagined"></div>
           <div class="cf-field ck-k-only"><label for="ck-inspo">Inspiration photo</label><div class="ck-photo"><button type="button" class="btn small ck-red" onclick="document.getElementById('ck-inspo').click()">Upload photo</button><input type="file" id="ck-inspo" accept="image/*" style="display:none" onchange="ckInspoPhoto(this)"><img id="ck-inspo-thumb" class="ck-photo-thumb" alt="" style="display:none"></div>
             <div class="ck-kname"><span>From</span><input type="text" id="ck-inspo-cap" maxlength="24" placeholder="e.g. Grandma&rsquo;s, Popcorn Country" aria-label="From: where the inspiration comes from"></div>
@@ -10676,7 +10754,7 @@ function jbFreeWrite(){
 // The journal's own cook button: the cook in progress, or a blank page that starts by asking which franchise (Dec 22)
 function jbCook(){
   const n = CK_ENTRY && NOTES[CK_ENTRY];
-  if(n && n.status === "draft" && !ckIsFree(n)) jbOpen(CK_ENTRY); else jbOpen(null, { free:false });
+  if(n && n.status === "draft" && !ckIsFree(n)) jbOpen(CK_ENTRY); else jbOpen(null, { free:false, room:PJ_FROM.room, unit:PJ_FROM.unit });
 }
 // A free write from a room's page: a free write, tagged with that room
 function jbFreeWriteIn(room){
@@ -11589,7 +11667,7 @@ function ckFormValues(){
   return { dish:g("ck-dish"), brief:g("ck-brief"), story:g("ck-story"), link:g("ck-link").trim(), caption:g("ck-caption"),
            captionManual:CK_CAP_MANUAL, tagsOn:[...CK_TAGS_ON], tagsOff:[...CK_TAGS_OFF],
            concepts:[...document.querySelectorAll('#ck-concepts .ck-concept.on')].map(b=>b.dataset.cid),
-           room:g("ck-room"), potluck:CK_POTLUCK || null, inspoCap:g("ck-inspo-cap"), myName:g("ck-myname"), insp:CK_INSP || null };
+           room:g("ck-room"), potluck:CK_POTLUCK || null, inspoCap:g("ck-inspo-cap"), myName:g("ck-myname"), insp:CK_INSP || null, unit:g("ck-unit") || null };
 }
 function ckHasContent(v){ return !!([v.dish, v.brief, v.story, v.link, v.inspoCap].some(x=>(x || "").trim()) || v.concepts.length || CK_PHOTO || CK_INSPO); }
 let CK_SAVE_T = 0;
@@ -12383,7 +12461,7 @@ function setRoute(hash){
   }catch(e){}
 }
 function cscUnitHas(i, what){
-  const ep = CSC_EPISODES[i]; if(!ep || !ep.levels || ep.comingSoon) return false;
+  const ep = CSC_EPISODES[i]; if(!ep || !ep.levels || !cscUnitOpen(i)) return false;
   if(what==="any") return ep.levels.some(l=>!l.placeholder);
   if(what==="test") return ep.levels.some(l=>l.test && !l.placeholder);
   const lv = ep.levels[what]; return !!(lv && !lv.placeholder);
@@ -12434,6 +12512,7 @@ try{ if(navigator.storage && navigator.storage.persist) navigator.storage.persis
 try{ trashPurge(); }catch(e){}
 try{ snapDaily().catch(()=>{}); }catch(e){}
 routeFromHash();   // open whatever page the address names (home if none)
+try{ gateLook(); }catch(e){}   // what's in Ms. Maz's public journal decides which units are out
 try{ syncBoot(); }catch(e){}   // someone signed in on this device: their account keeps up in the background
 </script>
 </body>
