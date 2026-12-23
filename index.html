@@ -1858,6 +1858,7 @@ body.comp ::selection{ background:var(--cobalt); color:var(--cream); }
 }
 .cc-media img, .cc-media video{ max-height:140px; border-color:rgba(244,237,223,.4); }
 .rf-actions{ display:flex; gap:8px; flex-wrap:wrap; margin-top:2px; }
+.rf-again[hidden]{ display:none !important; }
 .rf-print{ justify-content:center; margin-top:24px; }
 .rf-add{ cursor:pointer; }
 .rf-add input{ display:none; }
@@ -2116,14 +2117,20 @@ body.csm footer .big .serif-accent{ color:var(--red-dk); }
 .home-watch{ margin-top:16px; padding:12px 16px; }
 .watch-strip{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; align-items:center; }
 .watch-strip .kicker{ margin:0 6px 0 2px; white-space:nowrap; }
-.watch-link{ display:flex; align-items:center; gap:10px; min-width:0; padding:9px 14px; border:1px solid var(--line); border-radius:12px; background:var(--white); color:var(--ink); font:inherit; text-align:left; cursor:pointer; transition:transform .15s ease, box-shadow .15s ease; }
-.watch-link:hover, .watch-link:focus-visible{ transform:translateY(-1px); box-shadow:0 6px 16px rgba(31,30,27,.08); }
+/* Bolder (Ms. Maz, Dec 23: "these buttons need to be so much bolder!"): filled in the room's colour, as the menu's
+   filled pills are, so they read as doors */
+.watch-link{ display:flex; align-items:center; gap:14px; min-width:0; min-height:76px; padding:16px 22px; border:1px solid transparent; border-radius:16px; background:var(--white); color:var(--cream); font:inherit; text-align:left; cursor:pointer; transition:transform .15s ease, box-shadow .15s ease, background .15s ease; }
+.watch-link:hover, .watch-link:focus-visible{ transform:translateY(-2px); box-shadow:0 10px 22px rgba(31,30,27,.16); }
+.wl-kitchen{ background:var(--green); border-color:var(--green); }
+.wl-kitchen:hover, .wl-kitchen:focus-visible{ background:var(--green-dk); border-color:var(--green-dk); }
+.wl-journal{ background:#3A3834; border-color:#3A3834; }
+.wl-journal:hover, .wl-journal:focus-visible{ background:#1F1E1B; border-color:#1F1E1B; }
 .wl-text{ display:flex; flex-direction:column; flex:1; min-width:0; }
-.wl-t{ font-family:var(--font-label); font-size:16px; line-height:1.15; }
-.wl-s{ margin-top:3px; font-family:var(--font-label); font-size:9.5px; font-weight:800; letter-spacing:.14em; text-transform:uppercase; color:var(--ink-soft); }
-.watch-link .arr{ flex:none; color:var(--ink-soft); }
-.wl-kitchen .serif-accent, .wl-blog .serif-accent{ color:var(--green); }
-.wl-journal .serif-accent{ color:var(--ink); }
+.wl-t{ font-family:var(--font-label); font-size:22px; font-weight:700; line-height:1.15; color:var(--cream); }
+.wl-s{ margin-top:5px; font-family:var(--font-label); font-size:11px; font-weight:800; letter-spacing:.16em; text-transform:uppercase; color:rgba(244,244,242,.85); }
+.watch-link .arr{ flex:none; color:var(--cream); font-size:22px; font-weight:800; transition:transform .15s ease; }
+.watch-link:hover .arr{ transform:translateX(4px); }
+.wl-kitchen .serif-accent, .wl-blog .serif-accent, .wl-journal .serif-accent{ color:var(--cream); }
 @media(max-width:860px){ .watch-strip{ grid-template-columns:1fr; gap:8px; } .watch-strip .kicker{ margin:2px 0 0 2px; } }
 /* Community: "Ready for more?" — the next two rungs */
 .csm-ladder{ margin-top:30px; border-top:1px solid var(--line); padding-top:26px; }
@@ -3647,7 +3654,7 @@ button.p-it{ cursor:pointer; } button.p-it:hover{ transform:rotate(0deg) transla
 </main>
 
 <footer>
-  <span class="big" id="foot-big">One deck. <span class="serif-accent">Three ways to gamify your kitchen.</span></span>
+  <span class="big" id="foot-big">12 Concepts. <span class="serif-accent">Infinite ways to inspire your kitchen.</span></span>
   <span id="foot-sub" class="later">Cooking Show: teach yourself to cook; test yourself to grow; challenge yourself to compete!</span>
 </footer>
 
@@ -4332,7 +4339,7 @@ function hideClassroomChrome(){
 
 /* ---------- UNIT LANDING: orientation + lesson navigation ---------- */
 function renderClassroomUnit(i){
-  CLASSROOM_UNIT = i; CLASSROOM_LESSON = null;
+  CLASSROOM_UNIT = i; CLASSROOM_LESSON = null; REFL_VIEW = null;
   $("classroom-intro-wrap") && ($("classroom-intro-wrap").style.display = "none");
   const c = CHALLENGES[i];
   const ep = CSC_EPISODES[i];
@@ -4349,7 +4356,7 @@ function renderClassroomUnit(i){
         <p class="lnc-desc">This lesson hasn't been filmed yet. It'll drop when the dish is ready for its close-up.</p>
       </div>`;
     }
-    const done = reflHasContent(i,li) || MEDIA[i+"-"+li] || RATES[i+"-"+li];
+    const done = reflStarted(reflCur(i, li));
     const post = blogPostByLesson(i+"-"+li);
     const storyTeaser = post ? `<span class="lnc-story-note">\ud83d\udcd6 Includes the story behind this dish</span>` : "";
     const vkey = "lesson-"+i+"-"+li;
@@ -4485,7 +4492,7 @@ function lessonPhases(i, li, isTest){
             ${lv.inspo && lv.inspo.url ? `<div class="lv-skills lv-note">No rigid step-by-step recipes here—watch the model, peek at the recipe inspo if you want a starting point, and adapt it to your own kitchen.</div>` : ""}
             ${lv.inspo && lv.inspo.url ? `<div class="lv-skills lv-inspo"><b>Recipe inspo:</b> <a href="${lv.inspo.url}" target="_blank" rel="noopener">${esc(lv.inspo.label)}</a></div>` : ""}
             ${lv.up ? `<div class="lv-up" style="border-color:var(--blue)"><b style="color:var(--blue)">The level-up</b>${esc(lv.up)}</div>` : ""}
-            <div class="lv-addbrief">${jrBriefBtn(!!jrBriefFor("refl", i + "-" + li), `addLessonBrief(${i},${li},this)`)}</div>
+            <div class="lv-addbrief">${jrBriefBtn(!!jrBriefFor("refl", reflCur(i, li)), `addLessonBrief(${i},${li},this)`)}</div>
             ${beside ? story : ""}
           </div>
         </div>
@@ -4561,7 +4568,7 @@ function lessonPhases(i, li, isTest){
               <div class="rate-row">
                 <p class="rf-prompt">Rank this plate in your own kitchen lineup: where would you put it?</p>
                 <div class="rate-chips" role="group" aria-label="Self-assessment">
-                  ${["top","mid","bottom"].map(r=>`<button class="rate-chip ${RATES[i+"-"+li]===r?"sel":""}" data-rate="${r}" onclick="setRate(${i},${li},'${r}')">${RATE_LABEL[r]}</button>`).join("")}
+                  ${["top","mid","bottom"].map(r=>`<button class="rate-chip ${RATES[reflCur(i, li)]===r?"sel":""}" data-rate="${r}" onclick="setRate(${i},${li},'${r}')">${RATE_LABEL[r]}</button>`).join("")}
                 </div>
                 ${CL_RATE_NOTE}
               </div>
@@ -4570,6 +4577,7 @@ function lessonPhases(i, li, isTest){
             <div class="rf-actions rf-print">
               <button class="btn primary go-csc" onclick="cscMakePost(${i},${li})">Journal your cook <span class="arr">&rarr;</span></button>
               <button class="btn outline" onclick="printReflection(${i},${li})">⎙ Print / Save as PDF</button>
+              <button class="btn ghost rf-again" onclick="reflAgain(${i},${li})"${reflStarted(reflCur(i, li)) ? "" : " hidden"}>Cook it again</button>
             </div>
             <span class="rf-hint">${isTest ? "Saves automatically on this device." : "Saves automatically on this device. Text and media will be waiting when you take the unit test."}</span>
           </div>
@@ -4581,7 +4589,7 @@ function lessonPhases(i, li, isTest){
 /* The photo/video slot of a reflection, drawn on its own so an upload can refresh just this
    slot (the page keeps its place, and a running clock keeps running). */
 function rfMediaBlock(i, li){
-  const k = i+"-"+li, m = MEDIA[k];
+  const k = reflCur(i, li), m = MEDIA[k];
   return `${m ? `<div class="rf-media" data-mkey="${k}"><span class="rf-hint">Loading your ${m.type}…</span></div>` : `<div class="rf-media-empty">📷 Add a photo or video of your dish</div>`}
               <div class="rf-actions">
                 <label class="btn ghost small rf-add">${m ? "Replace the" : "Upload"} photo / video<input type="file" accept="image/*,video/*" hidden onchange="reflMedia(${i},${li},this)"></label>
@@ -4591,7 +4599,11 @@ function rfMediaBlock(i, li){
 function refreshRfMedia(ch, li){
   const box = document.querySelector('.rf-media-add[data-rfm="'+ch+'-'+li+'"]');
   if(box) box.innerHTML = rfMediaBlock(ch, li); else renderClassroom();
-  hydrateMedia();
+  hydrateMedia(); rfAgainSync(ch, li);
+}
+// "Cook it again" shows once this cook of the lesson has been started
+function rfAgainSync(ch, li){
+  const b = document.querySelector(`.reflect[data-refl="${ch}-${li}"] .rf-again`); if(b) b.hidden = !reflStarted(reflCur(ch, li));
 }
 /* Redraw whichever lesson or unit-test page is open (used by the clock controls). */
 function redrawLessonView(){
@@ -4682,7 +4694,7 @@ function renderLesson(i, li){
 
   $("classroom-body").innerHTML = `
     <div class="unit-topnav-label-row">
-      <span class="unit-topnav-label">Lesson ${here+1} of ${order.length} · Unit ${Number(ep.ep)}</span>
+      <span class="unit-topnav-label">Lesson ${here+1} of ${order.length} · Unit ${Number(ep.ep)}${(()=>{ const a = reflAttempts(i, li); return a.length > 1 ? ` · Cook ${a.indexOf(reflCur(i, li)) + 1} of ${a.length}` : ""; })()}</span>
     </div>
     <div class="unit-pager-row top">${overviewBtn}${prevBtn}</div>
     <div class="episode lesson-page">
@@ -4698,13 +4710,16 @@ function renderLesson(i, li){
     <div class="unit-pager-row">${prevBtn}${nextBtn}</div>`;
 }
 
-function goLesson(i, li){
+function goLesson(i, li, key){
   // Guard: placeholder ("in production") levels have no lesson content yet.
   // Route back to the unit landing instead of crashing on missing data.
   const ep = CSC_EPISODES[i];
   const lv = ep && ep.levels && ep.levels[li];
   if(!cscUnitOpen(i)){ goClassroom(); return; }
   if(!lv || lv.placeholder){ goClassroomUnit(i); return; }
+  // key: an earlier cook of this lesson, opened from the PJ; otherwise the newest
+  REFL_VIEW = null;
+  if(key != null && reflAttempts(i, li).includes(String(key)) && reflCur(i, li) !== String(key)) REFL_VIEW = { lesson: i + "-" + li, key: String(key) };
   renderLesson(i, li);
   show("classroom");
   setRoute("unit-"+(i+1)+"/lesson-"+(li+1));
@@ -5645,6 +5660,7 @@ function syncPaint(){
 }
 
 const REFL_KEY = "csk-reflections-v1";
+let REFL_VIEW = null;                          // an earlier cook of a lesson, opened from the PJ: { lesson:"ch-li", key }
 function loadRefl(){ try{ const r = localStorage.getItem(REFL_KEY); return r ? JSON.parse(r) : {}; }catch(e){ return {}; } }
 let REFL = loadRefl();
 /* one-time migration from the old manual-save reflection store */
@@ -5655,7 +5671,7 @@ let REFL = loadRefl();
     const legacy = JSON.parse(raw);
     let changed = false;
     Object.keys(legacy).forEach(k=>{
-      if(legacy[k] && legacy[k].text && !reflField(k.split("-")[0], k.split("-").slice(1).join("-"), "story").trim()){
+      if(legacy[k] && legacy[k].text && !String(reflAt(k).story || "").trim()){
         REFL[k] = { story: legacy[k].text }; changed = true;
       }
     });
@@ -5668,23 +5684,52 @@ function saveRefl(ch, li, val){
   reflSet(ch, li, "story", val);
 }
 // 4-field reflection model: {dish, story, achieve, target}. Stored per "ch-li" key.
-function reflGet(ch, li){
-  const v = REFL[ch+"-"+li];
+/* A lesson cooked again (Dec 23; Ms. Maz: "What happens if you do the same challenge twice - does it over-write it
+   in the PJ?"). Each cook of a lesson keeps its own record: the first is "ch-li", the second "ch-li-2", and so on,
+   with its own photo, rank, brief, card and date under the same key. The lesson page writes to the newest cook, or
+   to an earlier one opened from the PJ (REFL_VIEW). Code that only needs the lesson reads the first two parts. */
+function reflKeyN(ch, li, n){ return n > 1 ? ch + "-" + li + "-" + n : ch + "-" + li; }
+function reflAttempts(ch, li){                 // every cook of a lesson, first to newest (the first always counts)
+  const base = ch + "-" + li, ns = new Set([1]), at = k=>{ const m = /^(\d+)-(\d+)-(\d+)$/.exec(String(k)); if(m && m[1] + "-" + m[2] === base && +m[3] > 1) ns.add(+m[3]); };
+  try{ Object.keys(REFL).forEach(at); Object.keys(RATES).forEach(at); Object.keys(MEDIA).forEach(at);
+       Object.values(NOTES).forEach(n=>{ const s = n && n.kind === "brief" && n.src; if(s && s.kind === "refl") at(s.key); }); }catch(e){}
+  return [...ns].sort((a, b)=>a - b).map(n=>reflKeyN(ch, li, n));
+}
+function reflCur(ch, li){
+  if(REFL_VIEW && REFL_VIEW.lesson === ch + "-" + li) return REFL_VIEW.key;
+  const a = reflAttempts(ch, li); return a[a.length - 1];
+}
+function reflAt(key){
+  const v = REFL[key];
   if(v == null) return {};
   if(typeof v === "string") return { story: v };   // legacy single-field
   return v;
 }
+function reflHasAt(key){
+  const o = reflAt(key);
+  return !!((o.dish||"").trim() || (o.story||"").trim() || (o.achieve||"").trim() || (o.target||"").trim() || (o.free||"").trim());
+}
+function reflGet(ch, li){ return reflAt(reflCur(ch, li)); }
 function reflField(ch, li, field){ const o = reflGet(ch,li); return (o && o[field]) ? o[field] : ""; }
 function reflSet(ch, li, field, val){
-  const o = reflGet(ch, li);
+  const k = reflCur(ch, li), o = reflAt(k);
   o[field] = val; o._t = Date.now();
-  REFL[ch+"-"+li] = o;
+  REFL[k] = o;
   try{ localStorage.setItem(REFL_KEY, JSON.stringify(REFL)); }catch(e){}
+  rfAgainSync(ch, li);
 }
 // Any reflection content present? (used for "done" badges and transcript filtering)
-function reflHasContent(ch, li){
-  const o = reflGet(ch, li);
-  return !!((o.dish||"").trim() || (o.story||"").trim() || (o.achieve||"").trim() || (o.target||"").trim() || (o.free||"").trim());
+function reflHasContent(ch, li){ return reflHasAt(reflCur(ch, li)); }
+// has this cook of the lesson been started (words, a photo or a rank)?
+function reflStarted(key){ return !!(reflHasAt(key) || RATES[key] || MEDIA[key]); }
+// "Cook it again": the newest cook stays in the PJ as it is, and the lesson opens blank for the next one
+function reflAgain(ch, li){
+  const a = reflAttempts(ch, li), last = a[a.length - 1];
+  if(!reflStarted(last)){ REFL_VIEW = null; goLesson(ch, li); return; }
+  const k = reflKeyN(ch, li, (+String(last).split("-")[2] || 1) + 1);
+  REFL[k] = { _t: Date.now() };
+  try{ localStorage.setItem(REFL_KEY, JSON.stringify(REFL)); }catch(e){}
+  REFL_VIEW = null; goLesson(ch, li);
 }
 // A single-line display summary of a reflection (for the growth transcript).
 function reflSummary(ch, li){
@@ -5761,10 +5806,11 @@ async function reflMedia(ch, li, input){
     alert("That video is pretty big. Try a clip under ~80 MB."); input.value=""; return;
   }
   let blob = f;
+  const mk = reflCur(ch, li);                  // this cook of the lesson
   if(type==="image"){ try{ blob = await compressImage(f); }catch(e){} }
   try{
-    await mediaPut(ch+"-"+li, blob);
-    MEDIA[ch+"-"+li] = { type };
+    await mediaPut(mk, blob);
+    MEDIA[mk] = { type };
     saveMediaManifest();
     refreshRfMedia(ch, li);
   }catch(e){
@@ -5772,8 +5818,9 @@ async function reflMedia(ch, li, input){
   }
 }
 async function reflMediaDel(ch, li){
-  mediaTrash(ch+"-"+li);
-  delete MEDIA[ch+"-"+li];
+  const mk = reflCur(ch, li);
+  mediaTrash(mk);
+  delete MEDIA[mk];
   saveMediaManifest();
   refreshRfMedia(ch, li);
 }
@@ -5808,10 +5855,11 @@ let RATES = (()=>{ try{ const r = localStorage.getItem(RATE_KEY); return r ? JSO
    (Restored by Ms. Maz's call after the casting sweep removed it.) */
 const RATE_LABEL = { top:"Top three", mid:"Middle of the pack", bottom:"Bottom three" };
 function setRate(ch, li, val){
-  const k = ch + "-" + li;
+  const k = reflCur(ch, li);
   if(RATES[k] === val) delete RATES[k]; else RATES[k] = val;
   try{ localStorage.setItem(RATE_KEY, JSON.stringify(RATES)); }catch(e){}
   document.querySelectorAll(".rate-chip").forEach(b => b.classList.toggle("sel", b.getAttribute("data-rate") === (RATES[k] || "")));
+  rfAgainSync(ch, li);
 }
 function lessonRefls(ch){
   return [0,1].map(li=>[li, reflSummary(ch,li)]).filter(r=>r[1]);
@@ -7532,11 +7580,11 @@ const FOOTERS = {
     sub: "Cooking Show Kitchen · Our Kitchen and Blog"
   },
   csc: {
-    big: 'Teach yourself to <span class="serif-accent">cook.</span>',
+    big: 'Play to <span class="serif-accent">learn.</span>',          // Ms. Maz, Dec 23
     sub: "Cooking Show Classroom · Run your own culinary school · We don't teach you how to cook because you teach yourself."
   },
   comp: {
-    big: 'Challenge yourself to <span class="serif-accent">compete.</span>',
+    big: 'Compete to <span class="serif-accent">win.</span>',          // Ms. Maz, Dec 23
     sub: "Cooking Show Competition · Free Play · Your concepts, your cooks, your season."
   },
   csm: {
@@ -7544,7 +7592,7 @@ const FOOTERS = {
     sub: "Cooking Show Community · Cook it, capture it, post it. · Photos, videos, captions · The biggest table we've got."
   },
   home: {
-    big: 'One deck. <span class="serif-accent">Three ways to gamify your kitchen.</span>',
+    big: '12 Concepts. <span class="serif-accent">Infinite ways to inspire your kitchen.</span>',   // Ms. Maz, Dec 23
     sub: "Cooking Show: teach yourself to cook; test yourself to grow; challenge yourself to compete!"
   }
 };
@@ -8047,10 +8095,10 @@ ${isUnitTest ? `
         </div>
         <button class="btn outline small" style="border-color:var(--cream);color:var(--cream)" onclick="goClassroom(${chIdx})">Practice the lessons first</button>
         ${(()=>{
-          const cells = [0,1].map(li=>({li, txt:reflSummary(chIdx,li), m:(!S.custom && MEDIA[chIdx+"-"+li])||null})).filter(x=>x.txt||x.m);
+          const cells = [0,1].map(li=>({li, k:reflCur(chIdx,li), txt:reflSummary(chIdx,li)})).map(x=>Object.assign(x, { m:(!S.custom && MEDIA[x.k])||null })).filter(x=>x.txt||x.m);
           return cells.length ? `<div class="cc-refl">
             <b>Your lesson reflections</b>
-            ${cells.map(x=>`${x.txt?`<p>&ldquo;${esc(x.txt)}&rdquo; <i>· Lesson ${x.li+1}</i></p>`:""}${x.m?`<div class="rf-media cc-media" data-mkey="${chIdx}-${x.li}"></div>`:""}`).join("")}
+            ${cells.map(x=>`${x.txt?`<p>&ldquo;${esc(x.txt)}&rdquo; <i>· Lesson ${x.li+1}</i></p>`:""}${x.m?`<div class="rf-media cc-media" data-mkey="${x.k}"></div>`:""}`).join("")}
           </div>` : "";
         })()}
       </div>` : ""}
@@ -9123,10 +9171,10 @@ function printReflection(i, li){
   const lv = ep.levels[li];
   const c = CHALLENGES[i];
   const concept = CONCEPTS.find(x=>x.id===ep.practice.concept);
-  const o = reflGet(i, li);
-  const rate = RATES[i+"-"+li];
+  const rk = reflCur(i, li), o = reflAt(rk);
+  const rate = RATES[rk];
   const today = new Date().toLocaleDateString(undefined,{year:"numeric",month:"long",day:"numeric"});
-  const has = MEDIA[i+"-"+li];
+  const has = MEDIA[rk];
   const field = (label, val, cls) => `
     <div class="pr-field ${cls||""}">
       <span class="pr-flabel">${label}</span>
@@ -9149,7 +9197,7 @@ function printReflection(i, li){
       </div>
       <p class="rc-concepts">Concept practiced: ${concept ? `<span class="concept-pill" style="background:${concept.color};color:${concept.fg}">${esc(concept.name)}</span>` : ""}
         </p>
-      ${has ? `<div class="rc-photo" id="pr-photo-slot" data-mkey="${i}-${li}"></div>` : ""}
+      ${has ? `<div class="rc-photo" id="pr-photo-slot" data-mkey="${rk}"></div>` : ""}
       <div class="pr-fields">
         ${field("The story behind the dish", o.story, "pr-story")}
         ${o.mode === "free" ? field("Free write", o.free, "pr-free") : `
@@ -9165,8 +9213,8 @@ function printReflection(i, li){
   // If there's an image, resolve it to a data URL so it can travel into a new
   // document (blob: URLs are scoped to this page and won't render elsewhere).
   function withPhoto(cb){
-    if(!has || (MEDIA[i+"-"+li] && MEDIA[i+"-"+li].type === "video")){ cb(null); return; }
-    mediaGet(i+"-"+li).then(blob=>{
+    if(!has || (MEDIA[rk] && MEDIA[rk].type === "video")){ cb(null); return; }
+    mediaGet(rk).then(blob=>{
       if(!blob){ cb(null); return; }
       const r = new FileReader();
       r.onloadend = ()=> cb(r.result);
@@ -9426,10 +9474,9 @@ function journalReflectionCards(){
     const ep = CSC_EPISODES[key];
     const ch = Number(key);
     if(!ep || !ep.levels) return;
-    ep.levels.forEach((lv, li)=>{
-      const rkey = ch + "-" + li;
-      if(!(reflHasContent(ch,li) || RATES[rkey] || MEDIA[rkey])) return;
-      const o = reflGet(ch, li);
+    ep.levels.forEach((lv, li)=>reflAttempts(ch, li).forEach(rkey=>{   // every cook of the lesson
+      if(!reflStarted(rkey)) return;
+      const o = reflAt(rkey);
       const free = o.mode === "free";                  // the cook chose a free write over the assessment questions
       const rate = free ? null : RATES[rkey];
       const k = ep.practice ? CONCEPTS.find(x=>x.id===ep.practice.concept) : null;
@@ -9463,7 +9510,7 @@ function journalReflectionCards(){
           </div>
         </div>
       </div>`, tb) });
-    });
+    }));
   });
   return out;
 }
@@ -9627,16 +9674,16 @@ function pjModel(){
   // a lesson
   Object.keys(CSC_EPISODES).forEach(ck=>{
     const ep = CSC_EPISODES[ck], ch = +ck; if(!ep || !ep.levels) return;
-    ep.levels.forEach((lv, li)=>{
-      const rkey = ch + "-" + li, slot = { g:"unit-" + ch, i:Math.min(li, 2) }, u = `Unit ${Number(ep.ep)}, ${lv.test ? "Unit Test" : "Lesson " + (li + 1)}`, b = jrBriefFor("refl", rkey);
+    ep.levels.forEach((lv, li)=>reflAttempts(ch, li).forEach(rkey=>{          // every cook of the lesson: a second cook starts the unit's next page
+      const slot = { g:"unit-" + ch, i:Math.min(li, 2) }, u = `Unit ${Number(ep.ep)}, ${lv.test ? "Unit Test" : "Lesson " + (li + 1)}`, b = jrBriefFor("refl", rkey);
       const c = ep.practice && ep.practice.concept ? [ep.practice.concept] : [];
       if(!journalReflectionHas(rkey)){ if(b) add("note", b.id, b.when, { room:"classroom", type:"slide", open:true, slot, u, title:T(b.card && b.card.line) || T(lv.dish), c }); return; }
-      const o = reflGet(ch, li), n = jrLinkedNote("refl", rkey), dish = T(n && n.dish) || T(o.dish) || T(lv.dish), rate = o.mode !== "free" && RATES[rkey];
+      const o = reflAt(rkey), n = jrLinkedNote("refl", rkey), dish = T(n && n.dish) || T(o.dish) || T(lv.dish), rate = o.mode !== "free" && RATES[rkey];
       const pk = photo(n, rkey);
       add("refl", rkey, b ? jrFirst(b.when, o._t) : o._t, { room:"classroom", type:"slide", slot, u, dish, title: lv.test ? T((CHALLENGES[ch] || {}).q) || dish : dish,
         c: n && (n.concepts || []).length ? n.concepts.slice(0, 2) : c, p: ph(pk, n), link:T(n && n.link), act:Math.max(+o._t || 0, n ? +n.edited || 0 : 0), brief:!!b,
         rows: rows([story({ story: T(n && n.story) || o.story })].concat(o.mode === "free" ? [["Free write", o.free]] : [["Achievements", o.achieve], ["Targets", o.target]])), rate: rate ? RATE_LABEL[rate] : "" });
-    });
+    }));
   });
   // a Classroom season cook or unit test, or a Competition episode: one entry for each cook
   Object.keys(JOURNAL).forEach(k=>{
@@ -9702,8 +9749,11 @@ function pjPages(model, o){
       ps = ps.concat(chunk(loose));
     } else {
       const groups = new Map();
-      ms.forEach(m=>{ if(!m.slot){ loose.push(m); return; } const g = groups.get(m.slot.g) || groups.set(m.slot.g, { t:m.t, s:[] }).get(m.slot.g); if(g.s[m.slot.i]) loose.push(m); else g.s[m.slot.i] = m; });
-      groups.forEach((g, k)=>ps.push({ t:g.t, items:[0, 1, 2].map(i=>g.s[i] ? { m:g.s[i] } : Object.assign({ blank: room === "classroom" ? "slide" : "plate" }, room === "classroom" ? pjUnitPlace(k, i) : pjEpPlace(g.s, i))) }));
+      ms.forEach(m=>{ if(!m.slot){ loose.push(m); return; }
+        let k = m.slot.g;                                       // a Classroom lesson cooked again goes on the unit's next page, as Kitchen's second set of six does
+        if(room === "classroom") for(let n = 2; groups.has(k) && groups.get(k).s[m.slot.i]; n++) k = m.slot.g + "#" + n;
+        const g = groups.get(k) || groups.set(k, { t:m.t, s:[] }).get(k); if(g.s[m.slot.i]) loose.push(m); else g.s[m.slot.i] = m; });
+      groups.forEach((g, k)=>ps.push({ t:g.t, items:[0, 1, 2].map(i=>g.s[i] ? { m:g.s[i] } : Object.assign({ blank: room === "classroom" ? "slide" : "plate" }, room === "classroom" ? pjUnitPlace(k.split("#")[0], i) : pjEpPlace(g.s, i))) }));
       ps = ps.concat(chunk(loose)).sort((a, b)=>a.t - b.t);
     }
     if(ps.length % 2) ps.push({ items:[] });
@@ -10062,7 +10112,7 @@ function pjToolDate(inp){ const o = PJ_OPEN; if(!o || !pjDayMs(inp.value)) retur
 function pjToolEdit(){
   const o = PJ_OPEN; if(!o) return; const m = o.m; pjPutBack(true);
   if(m.kind === "note"){ jbOpen(m.key); return; }
-  if(m.kind === "refl"){ const [i, li] = m.key.split("-").map(Number); if(!jrLinkedNote("refl", m.key) && cscUnitHas(i, li)){ goLesson(i, li); return; } }   // a lesson's own page holds its dish, story, achievements and targets
+  if(m.kind === "refl"){ const [i, li] = m.key.split("-").map(Number); if(!jrLinkedNote("refl", m.key) && cscUnitHas(i, li)){ goLesson(i, li, m.key); return; } }   // a lesson's own page holds its dish, story, achievements and targets
   const n = jrLinkedNote(m.kind, m.key, m.kind === "score" ? m.pi || 0 : null);
   if(n){ jbOpen(n.id); return; }
   const pd = jrPostData(m.kind, m.key); if(!pd) return; const d = pd.d;
@@ -10357,7 +10407,7 @@ function jrAddBrief(room, src, card, extra){
 // the Potluck or Kitchen post saved
 function jrServed(b){
   const s = b.src || {};
-  if(s.kind === "refl"){ const [i, li] = String(s.key).split("-").map(Number), o = reflGet(i, li);
+  if(s.kind === "refl"){ const o = reflAt(s.key);
     return !!(RATES[s.key] || (o.achieve||"").trim() || (o.target||"").trim() || (o.free||"").trim() || jrLinkedNote("refl", s.key)); }
   if(s.kind === "score") return !!JOURNAL[s.key];
   return jrThreadNotes(b.id, "final").some(n=>n.status && n.status !== "draft");
@@ -10394,7 +10444,7 @@ function jrLessonCard(i, li){
   return { kicker:`Unit ${Number(ep.ep)} \u00b7 ${lv.name}`, title:(CHALLENGES[i] || {}).theme || "", line:lv.dish || "", concepts, q, brief:jrClassBrief(q, concepts) };
 }
 function addLessonBrief(i, li, btn){
-  const key = i + "-" + li; if(jrBriefFor("refl", key)){ goJournal(); return; }
+  const key = reflCur(i, li); if(jrBriefFor("refl", key)){ goJournal(); return; }
   jrAddBrief("classroom", { kind:"refl", key }, jrLessonCard(i, li)); jrBriefAdded(btn);
 }
 // A challenge, a unit test or a Competition episode, once its cards are dealt (the "Now cooking" screen)
@@ -10541,7 +10591,7 @@ function jrThreadCards(){
   });
   return out;
 }
-function journalReflectionHas(rkey){ const [ch, li] = String(rkey).split("-").map(Number); return !!(reflHasContent(ch, li) || RATES[rkey] || MEDIA[rkey]); }
+function journalReflectionHas(rkey){ return reflStarted(rkey); }   // this cook of the lesson ("ch-li", or "ch-li-2" for the second…)
 
 /* ---- free writes and the cook, from a thread ---- */
 function jrAddFreeWrite(bid){
@@ -10923,7 +10973,7 @@ function jrPostData(kind, key){
   if(kind === "refl"){                      // as cscMakePost: a lesson's reflection
     const [i, li] = String(key).split("-").map(Number);
     const ep = CSC_EPISODES[i], lv = ep && ep.levels && ep.levels[li]; if(!lv) return null;
-    const o = reflGet(i, li), unit = (CHALLENGES[i] || {}).theme, cid = (ep.practice || {}).concept;
+    const o = reflAt(key), unit = (CHALLENGES[i] || {}).theme, cid = (ep.practice || {}).concept;
     return { d:{ room:"classroom", dish:(o.dish || "").trim() || lv.dish, story:(o.story || "").trim(),
                  brief: unit ? `Unit ${i+1} \u2014 ${unit}` : "", concepts: cid ? [concept(cid)].filter(Boolean) : [],
                  challenge: unit || null },
@@ -12062,10 +12112,10 @@ document.addEventListener("keydown", e=>{ if(e.key === "Escape") ckwClose(); });
 
 /* Classroom: after a lesson's (or the unit test's) reflection — their dish, story, unit, concept and photo */
 async function cscMakePost(i, li){
-  const pd = jrPostData("refl", i + "-" + li); if(!pd) return;
+  const key = reflCur(i, li), pd = jrPostData("refl", key); if(!pd) return;   // this cook of the lesson
   const d = pd.d;
   jbStart({ room:"classroom", dish:d.dish, story:d.story, brief:d.brief, concepts:(d.concepts || []).map(c=>c.id), challenge:d.challenge || null },
-          { kind:"refl", key:i + "-" + li });
+          { kind:"refl", key });
 }
 /* Competition: one post per cook, from the episode's results (no stars: the post is about the food) */
 async function compMakePost(pi){ jbFromResult(pi); }
