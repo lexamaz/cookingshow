@@ -1608,7 +1608,7 @@ h2.title .story-line{ margin:6px 0 0; display:block; }
 .kp-w.f-flavors{ font-family:'Bungee', sans-serif; font-weight:400; font-size:calc(var(--ws,1) * 1.18em); }
 .kp-card{ position:relative; display:block; margin:0; border:0; border-radius:5px; background:#FFFFFF; padding:13px; font:inherit; color:inherit; text-align:left;
   box-shadow:0 1px 2px rgba(0,0,0,.08), 0 14px 32px rgba(40,30,10,.13); }
-.kp-photos{ display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:10px; }
+.kp-photos{ display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:10px; } .kp-photos.is-one{ grid-template-columns:minmax(0,1fr); }
 .kp-ph{ display:block; aspect-ratio:4 / 5; border-radius:3px; overflow:hidden; background:#ECE9E1; }
 .kp-ph img{ display:block; width:100%; height:100%; object-fit:cover; }
 .kp-cap{ text-align:center; padding:13px 0 3px; font-family:var(--font-display); font-weight:500; font-size:14px; letter-spacing:.22em; text-transform:uppercase; }
@@ -2171,6 +2171,7 @@ body.csm footer .big .serif-accent{ color:var(--red-dk); }
 .kg-brief-top{ display:flex; justify-content:space-between; align-items:baseline; gap:12px; }
 .kg-reset{ background:none; border:0; padding:4px 0; font:600 13px/1.2 "Hanken Grotesk",sans-serif; color:var(--ink-soft); cursor:pointer; white-space:nowrap; }
 .kg-reset:hover, .kg-reset:focus-visible{ color:var(--ink); text-decoration:underline; }
+.kg-quiet{ display:flex; flex-wrap:wrap; align-items:center; gap:6px 22px; margin-top:4px; }
 .kg-steps{ list-style:none; margin:14px 0 0; padding:0; }
 .kg-step{ position:relative; padding:0 0 18px 28px; display:flex; flex-direction:column; align-items:flex-start; gap:7px; }
 .kg-step::before{ content:""; position:absolute; left:4px; top:3px; width:10px; height:10px; border-radius:50%; border:2px solid var(--red); background:#F7F5EF; box-sizing:border-box; }
@@ -2234,6 +2235,7 @@ body.csm footer .big .serif-accent{ color:var(--red-dk); }
 .ck-movable{ cursor:grab; touch-action:none; -webkit-user-select:none; user-select:none; -webkit-touch-callout:none; }
 .ck-movable.is-moving{ cursor:grabbing; }
 .ck-post-img{ display:block; width:100%; max-width:360px; aspect-ratio:4/5; height:auto; border-radius:12px; border:1px solid var(--line); background:var(--cream); }
+.ck-post-img.is-card{ border-radius:2px; border:0; box-shadow:0 1px 4px rgba(31,30,27,.16); max-width:420px; }
 .btn.ck-red{ background:var(--white); color:var(--red); border-color:var(--red); }
 .btn.ck-red.primary{ background:var(--red); color:var(--cream); }
 .btn.ck-fc{ background:var(--white); color:var(--fc, var(--red)); border-color:var(--fc, var(--red)); }
@@ -2374,6 +2376,47 @@ body.csc .csc-only{ display:block; }
 
 /* ---------- Misc ---------- */
 .topbar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:22px;flex-wrap:wrap}
+/* Navigation (Dec 23): 2 · Go back, top left; 3 · Start over, top right in grey; the page's name between them */
+.topbar.nv-top{ display:flex; align-items:center; justify-content:space-between; column-gap:12px; min-height:48px; margin:0 0 22px; padding:2px 0; border-top:1px solid var(--line); border-bottom:1px solid var(--line); flex-wrap:wrap; }
+.nv-top .nv-l, .nv-top .nv-r{ flex:1 1 0; min-width:0; display:flex; }
+.nv-top .nv-r{ justify-content:flex-end; }
+.nv-top .crumb{ flex:0 1 auto; text-align:center; }
+.nv-txt, .nv-back, .nv-again{ font-family:"Hanken Grotesk",sans-serif; font-weight:800; font-size:12.5px; letter-spacing:.12em; text-transform:uppercase; background:transparent; border:0; min-height:44px; padding:0 4px; display:inline-flex; align-items:center; gap:6px; cursor:pointer; color:var(--ink); }
+.nv-again{ color:var(--ink-soft); }
+.nv-back:hover, .nv-again:hover, .nv-txt:hover{ text-decoration:underline; text-underline-offset:4px; }
+@media(max-width:640px){ .nv-top .crumb{ flex:1 0 100%; order:3; font-size:10px; padding-bottom:6px; } .nv-txt, .nv-back, .nv-again{ font-size:11px; letter-spacing:.1em; } }
+/* 4 · Save (left, outlined in the room's colour) and 5 · Go further (right, filled, with →) */
+.nv-bar{ --nv-c:#3E8C5C; --nv-ink:#2E6E48; --nv-fg:#FFFFFF; position:fixed; left:0; right:0; bottom:0; z-index:800; background:#FFFFFF; border-top:1px solid var(--line); box-shadow:0 -8px 22px rgba(31,30,27,.07); padding-bottom:env(safe-area-inset-bottom); }
+.nv-bar[hidden]{ display:none; }
+.nv-bar-in{ max-width:1020px; margin:0 auto; padding:12px 20px; display:flex; align-items:center; justify-content:space-between; gap:10px; }
+.nv-slot{ display:flex; flex:1 1 0; min-width:0; } .nv-slot-r{ justify-content:flex-end; }
+.nv-pillbtn, .nv-savebtn, .nv-nextbtn{ font-family:"Hanken Grotesk",sans-serif; font-weight:800; font-size:12.5px; letter-spacing:.13em; text-transform:uppercase; min-height:44px; border-radius:999px; padding:0 20px; display:inline-flex; align-items:center; justify-content:center; gap:8px; cursor:pointer; white-space:nowrap; }
+.nv-savebtn{ background:#FFFFFF; color:var(--nv-ink); border:1.5px solid var(--nv-c); }
+.nv-nextbtn{ background:var(--nv-c); color:var(--nv-fg); border:1px solid var(--nv-c); }
+.nv-savebtn:hover{ background:rgba(31,30,27,.04); } .nv-nextbtn:hover{ filter:brightness(.93); }
+.nv-nextbtn:disabled, .nv-savebtn:disabled{ opacity:.42; cursor:not-allowed; filter:none; }
+.nv-done{ min-height:44px; display:inline-flex; align-items:center; font:800 12.5px/1 "Hanken Grotesk",sans-serif; letter-spacing:.13em; text-transform:uppercase; color:var(--nv-ink); padding:0 6px; }
+body.has-nv-bar{ padding-bottom:84px; }
+body.csc .nv-bar{ --nv-c:#EABF2F; --nv-ink:#9C6F12; --nv-fg:#1F1E1B; }
+body.comp .nv-bar{ --nv-c:#3F66B0; --nv-ink:#2E4E8C; --nv-fg:#FFFFFF; }
+body.csm .nv-bar{ --nv-c:#C73E63; --nv-ink:#9E2E4D; --nv-fg:#FFFFFF; }
+body.journal .nv-bar{ --nv-c:#3A3834; --nv-ink:#1F1E1B; --nv-fg:#F4F4F2; }
+@media(max-width:640px){ .nv-bar-in{ padding:10px 12px; } .nv-savebtn, .nv-nextbtn, .nv-pillbtn{ font-size:11px; letter-spacing:.08em; padding:0 14px; white-space:normal; text-align:center; line-height:1.2; } .nv-slot{ flex:1 1 50%; } .nv-slot > *{ width:100%; } }
+/* 3 · Start over asks first, on the page */
+.nv-ask{ position:fixed; inset:0; z-index:1000; background:rgba(31,30,27,.38); display:flex; align-items:center; justify-content:center; padding:20px; }
+.nv-ask[hidden]{ display:none; }
+.nv-ask-box{ background:#FFFFFF; border-radius:18px; padding:14px 20px 20px; width:100%; max-width:420px; box-sizing:border-box; display:flex; flex-direction:column; gap:12px; }
+.nv-ask-x{ display:flex; justify-content:flex-end; } .nv-ask-x .nv-txt{ color:var(--ink-soft); font-size:12px; }
+.nv-ask-box h3{ margin:0; font-family:var(--font-label); font-weight:400; font-size:24px; }
+.nv-ask-box p{ margin:0; font-size:14.5px; line-height:1.5; }
+.nv-ask-acts{ display:flex; gap:10px; flex-wrap:wrap; justify-content:flex-end; }
+.nv-keep{ background:#FFFFFF; color:var(--ink); border:1px solid var(--line); }
+.nv-go{ background:var(--ink); color:#F4F4F2; border:1px solid var(--ink); }
+/* 1 · Get out: on a phone the menu fits in two rows */
+@media(max-width:640px){ .brand-nav{ gap:6px; } .bn{ font-size:11px; padding:6px 11px; } }
+/* + a lifted PJ entry closes from the top right */
+.pj-x{ position:absolute; top:12px; right:14px; z-index:2; font:800 12.5px/1 "Hanken Grotesk",sans-serif; letter-spacing:.12em; text-transform:uppercase; background:transparent; border:0; min-height:44px; padding:0 8px; cursor:pointer; color:var(--ink); display:none; }
+#pj-lift.on .pj-x{ display:inline-flex; align-items:center; gap:6px; }
 .crumb{
   font-family:var(--font-label);font-size:12px;letter-spacing:.26em;text-transform:uppercase;color:var(--ink-soft);
 }
@@ -3086,6 +3129,10 @@ button.p-it{ cursor:pointer; } button.p-it:hover{ transform:rotate(0deg) transla
 .jr-bk-tip{ margin:10px 0 0; font-size:13px; line-height:1.5; color:var(--ink-soft); }
 .jr-bk-link{ margin-left:6px; padding:0; border:0; background:none; font:inherit; color:var(--ink); text-decoration:underline; text-underline-offset:3px; cursor:pointer; }
 #jr-builder-slot:empty{ display:none; }
+/* the cook page, on its own (Dec 23): the PJ around it steps aside until it closes */
+#screen-journal.is-building #journal-body > :not(.jr-panel), #screen-journal.is-building .jr-panel > :not(#jr-builder-slot){ display:none !important; }
+#screen-journal.is-building .jr-panel{ padding-top:8px; }
+#screen-journal.is-building #jr-builder-slot{ margin-top:0; }
 #jr-builder-slot{ margin-top:18px; }
 .jr-build{ border-color:var(--ink); }
 .jr-build .jr-topline{ align-items:center; }
@@ -3097,6 +3144,9 @@ button.p-it{ cursor:pointer; } button.p-it:hover{ transform:rotate(0deg) transla
 .jr-post-live{ transform:none; cursor:default; }
 .jr-post-live:hover{ transform:none; }
 .jr-post-live img.ck-movable{ cursor:grab; }
+/* the builder's card (Dec 23): its own shape, not the old 4:5 post */
+.jr-post-live:has(> img.is-card){ aspect-ratio:auto; max-width:420px; box-shadow:none; background:none; }
+.jr-post-live > img.is-card{ height:auto; object-fit:contain; box-shadow:0 1px 4px rgba(31,30,27,.16); }
 .jr-build{ overflow:visible; }                                    /* so the post can stay in view while the fields scroll */
 .jr-build .jr-spread{ border-radius:0 0 14px 14px; }
 .jr-build .jr-page-post .ck-note{ max-width:360px; text-align:center; margin:0; }
@@ -3171,10 +3221,7 @@ button.p-it{ cursor:pointer; } button.p-it:hover{ transform:rotate(0deg) transla
 
 <!-- ============ KITCHEN DIY BUILDER ============ -->
 <section class="screen" id="screen-kitchenbuild">
-  <div class="topbar">
-    <span class="crumb">Cooking Show Classroom · Build your own</span>
-    <button class="btn ghost small" onclick="goClassroom()">&larr; Back</button>
-  </div>
+  <div class="topbar nv-top"><span class="nv-l"></span><span class="crumb">Cooking Show Classroom · Build your own</span><span class="nv-r"></span></div>
   <div class="panel">
     <span class="kicker">Make it your own</span>
     <h2 class="title">Build your own <span class="serif-accent">season</span></h2>
@@ -3191,7 +3238,6 @@ button.p-it{ cursor:pointer; } button.p-it:hover{ transform:rotate(0deg) transla
     <p class="field-hint">Keep the classic twelve or rename them to your own dozen. Each keeps its card color.</p>
     <div class="comp-toolbar">
       <button class="btn ghost small" onclick="kbFillClassic()">Start from the classic twelve</button>
-      <button class="btn ghost small" onclick="kbClear()">Clear all</button>
     </div>
     <div class="comp-concepts" id="kb-concepts"></div>
 
@@ -3199,18 +3245,12 @@ button.p-it{ cursor:pointer; } button.p-it:hover{ transform:rotate(0deg) transla
     <p class="field-hint">Give each unit its own theme and an optional one-liner brief. The unit mechanics stay the same, so the season still builds as it goes.</p>
     <div class="comp-challenges" id="kb-units"></div>
 
-    <div class="setup-actions" style="margin-top:22px">
-      <button class="btn primary" onclick="kitchenBuildContinue()">Choose your setup <span class="arr">→</span></button>
-    </div>
   </div>
 </section>
 
 <!-- ============ COMPETITION LANDING (two-mode) ============ -->
 <section class="screen" id="screen-complanding">
-  <div class="topbar">
-    <span class="crumb">Cooking Show Competition</span>
-    <button class="btn ghost small" onclick="show('home')">← Back</button>
-  </div>
+  <div class="topbar nv-top"><span class="nv-l"></span><span class="crumb">Cooking Show Competition</span><span class="nv-r"></span></div>
   <!-- THE GAME, FRONT AND CENTER: the season builder plays right here, like Potluck on Community -->
   <div class="panel cv2-builder" id="cv2-builder">
     <span class="kicker">Roll your season</span>
@@ -3286,7 +3326,6 @@ button.p-it{ cursor:pointer; } button.p-it:hover{ transform:rotate(0deg) transla
             <p class="cv2-theme-line" id="cv2-ep-pline-2" style="display:none"></p>
           </div>
         </div>
-        <p class="field-hint" id="cv2-chal-locked" style="display:none"><button type="button" class="cv2-tool" onclick="cv2StartOver()">Start over</button></p>
       </div>
 
       <div class="cv2-chance">
@@ -3385,8 +3424,6 @@ button.p-it{ cursor:pointer; } button.p-it:hover{ transform:rotate(0deg) transla
       </div>
 
       <div class="setup-actions">
-        <button class="btn primary" id="cv2-continue" style="background:var(--cobalt);border-color:var(--cobalt);opacity:.5;cursor:default" disabled onclick="cv2Continue()">Choose your cooks <span class="arr">→</span></button>
-        <button class="btn cv2-copy" id="cv2-copy" style="opacity:.5;cursor:default" disabled onclick="cv2CreateBrief(this)">Create the brief</button>
         <button class="btn outline cv2-share" id="cv2-share" style="opacity:.5;cursor:default" disabled onclick="cv2ShareBrief(this)">Share the brief</button>
         <p class="field-hint" id="cv2-gate-hint">Lift the cloches, roll the die, and flip the coin to continue.  Override anytime to set your own fate.</p>
       </div>
@@ -3466,26 +3503,20 @@ button.p-it{ cursor:pointer; } button.p-it:hover{ transform:rotate(0deg) transla
 
 <!-- ============ COMPETITION v2 BOARD (3-episode arc) ============ -->
 <section class="screen" id="screen-cv2board">
-  <div class="topbar">
-    <span class="crumb" id="cv2b-crumb">Cooking Show Competition</span>
-    <button class="btn ghost small" onclick="cv2ConfirmExit()">New season</button>
-  </div>
+  <div class="topbar nv-top"><span class="nv-l"></span><span class="crumb" id="cv2b-crumb">Cooking Show Competition</span><span class="nv-r"></span></div>
   <div class="panel">
     <span class="kicker" id="cv2b-kick">The season</span>
     <h2 class="title" id="cv2b-title">Your <span class="serif-accent comp-accent">three episodes</span></h2>
     <p class="lede" id="cv2b-lede"></p>
     <div class="cv2-board-eps" id="cv2b-eps"></div>
-    <div class="cv2b-actions"><button class="btn cv2-copy" id="cv2b-create" onclick="cv2CreateBrief(this)">Create the brief</button><button class="btn outline cv2-share" onclick="cv2ShareBrief(this)">Share the brief</button></div>
+    <div class="cv2b-actions"><button class="btn outline cv2-share" onclick="cv2ShareBrief(this)">Share the brief</button></div>
     <div id="cv2b-scores"></div>
   </div>
 </section>
 
 <!-- ============ SETUP ============ -->
 <section class="screen" id="screen-competition">
-  <div class="topbar">
-    <span class="crumb">Cooking Show Competition</span>
-    <button class="btn ghost small" onclick="show('home')">&larr; Back</button>
-  </div>
+  <div class="topbar nv-top"><span class="nv-l"></span><span class="crumb">Cooking Show Competition</span><span class="nv-r"></span></div>
   <div class="panel">
     <span class="kicker">Become the showrunner</span>
     <h2 class="title">Build your own <span class="serif-accent comp-accent">season</span></h2>
@@ -3553,10 +3584,7 @@ button.p-it{ cursor:pointer; } button.p-it:hover{ transform:rotate(0deg) transla
 </section>
 
 <section class="screen" id="screen-setup">
-  <div class="topbar">
-    <span class="crumb">Season setup</span>
-    <button class="btn ghost small" onclick="setupBack()">← Back</button>
-  </div>
+  <div class="topbar nv-top"><span class="nv-l"></span><span class="crumb">Season setup</span><span class="nv-r"></span></div>
   <div class="panel">
     <h2 class="title">Set the <span class="serif-accent">table</span></h2>
     <p class="hint comp-note" id="setup-custom-note" style="display:none"></p>
@@ -3576,19 +3604,12 @@ button.p-it{ cursor:pointer; } button.p-it:hover{ transform:rotate(0deg) transla
         <span style="font-size:15px;font-weight:600">Cook against the clock <span style="color:var(--ink-soft);font-weight:500">(adjust or skip the timer in any challenge)</span></span>
       </div>
     </div>
-    <button class="btn primary" onclick="startSeason()">Start season 1 <span class="arr">→</span></button>
   </div>
 </section>
 
 <!-- ============ SEASON BOARD ============ -->
 <section class="screen" id="screen-board">
-  <div class="topbar">
-    <span class="crumb" id="board-crumb">Debut Season</span>
-    <span>
-      <button class="btn ghost small btn-csc-ghost" onclick="goClassroom()">📺 Classroom</button>
-      <button class="btn ghost small" onclick="confirmReset()">New season</button>
-    </span>
-  </div>
+  <div class="topbar nv-top"><span class="nv-l"></span><span class="crumb" id="board-crumb">Debut Season</span><span class="nv-r"></span></div>
 
   <div class="panel">
     <div class="board-head">
@@ -3611,68 +3632,48 @@ button.p-it{ cursor:pointer; } button.p-it:hover{ transform:rotate(0deg) transla
 
 <!-- ============ CHALLENGE ============ -->
 <section class="screen" id="screen-challenge">
-  <div class="topbar">
-    <span class="crumb" id="ch-crumb"></span>
-    <button class="btn ghost small" id="ch-back-btn" onclick="leaveChallenge()">← Season board</button>
-  </div>
+  <div class="topbar nv-top"><span class="nv-l"></span><span class="crumb" id="ch-crumb"></span><span class="nv-r"></span></div>
   <div id="challenge-body"></div>
 </section>
 
 <!-- ============ RECAP ============ -->
 <section class="screen" id="screen-recap">
-  <div class="topbar">
-    <span class="crumb">Season recap</span>
-    <button class="btn ghost small" onclick="show('board')">← Season board</button>
-  </div>
+  <div class="topbar nv-top"><span class="nv-l"></span><span class="crumb">Season recap</span><span class="nv-r"></span></div>
   <div id="recap-body"></div>
 </section>
 
 <!-- ============ COMMUNITY (CSM) ============ -->
 <section class="screen" id="screen-community">
-  <div class="topbar">
-    <span class="crumb">Cooking Show Community</span>
-    <button class="btn ghost small" onclick="show('home')">&larr; Back</button>
-  </div>
+  <div class="topbar nv-top"><span class="nv-l"></span><span class="crumb">Cooking Show Community</span><span class="nv-r"></span></div>
   <div id="community-body"></div>
 </section>
 
 <!-- ============ KITCHEN (the org's voice · the cook's home) ============ -->
 <section class="screen" id="screen-kitchen">
+  <div class="topbar nv-top"><span class="nv-l"></span><span class="crumb">Cooking Show Kitchen</span><span class="nv-r"></span></div>
   <div id="kitchen-body"></div>
 </section>
 
 <!-- ============ BLOG ============ -->
 <section class="screen" id="screen-blog">
-  <div class="topbar">
-    <span class="crumb">Cooking Show Blog</span>
-    <button class="btn ghost small" onclick="show('home')">&larr; Back</button>
-  </div>
+  <div class="topbar nv-top"><span class="nv-l"></span><span class="crumb">Cooking Show Blog</span><span class="nv-r"></span></div>
   <div id="blog-body"></div>
 </section>
 
 <!-- ============ ABOUT / EDUCATOR ============ -->
 <section class="screen" id="screen-about">
-  <div class="topbar">
-    <span class="crumb">Cooking Show · About</span>
-    <button class="btn ghost small" onclick="show('home')">&larr; Back</button>
-  </div>
+  <div class="topbar nv-top"><span class="nv-l"></span><span class="crumb">Cooking Show · About</span><span class="nv-r"></span></div>
   <div id="about-body"></div>
 </section>
 
 <!-- ============ CLASSROOM (CSC) ============ -->
 <section class="screen" id="screen-journal">
-  <div class="topbar">
-    <span class="crumb">Cooking Show · Process Journal</span>
-    <button class="btn ghost small" onclick="show('home')">← Back</button>
-  </div>
+  <div class="topbar nv-top"><span class="nv-l"></span><span class="crumb">Cooking Show · Process Journal</span><span class="nv-r"></span></div>
   <div id="journal-body"></div>
 </section>
 
 <section class="screen" id="screen-classroom">
-  <div class="topbar">
-    <span class="crumb">Cooking Show Classroom</span>
-    <button class="btn ghost small" onclick="leaveClassroom()">← Back</button>
-  </div>
+  <div class="topbar nv-top"><span class="nv-l"></span><span class="crumb">Cooking Show Classroom</span><span class="nv-r"></span></div>
   <div id="classroom-intro-wrap">
   <div class="classroom-intro">
     <span class="kicker">Culinary Student</span>
@@ -3697,6 +3698,18 @@ button.p-it{ cursor:pointer; } button.p-it:hover{ transform:rotate(0deg) transla
 </section>
 
 </main>
+
+<!-- Navigation (Ms. Maz approved it Dec 23: "five jobs, five places"). 4 · Save and 5 · Go further sit in this bar,
+     which stays at the bottom of the screen; 3 · Start over asks here first. Drawn by navPaint() for the page you're on. -->
+<div class="nv-bar no-print" id="nv-bar" hidden><div class="nv-bar-in"><span class="nv-slot" id="nv-save"></span><span class="nv-slot nv-slot-r" id="nv-next"></span></div></div>
+<div class="nv-ask no-print" id="nv-ask" hidden onclick="if(event.target === this) navAskClose()">
+  <div class="nv-ask-box" role="dialog" aria-modal="true" aria-labelledby="nv-ask-t">
+    <div class="nv-ask-x"><button type="button" class="nv-txt" onclick="navAskClose()"><span aria-hidden="true">✕</span> Close</button></div>
+    <h3 id="nv-ask-t"></h3>
+    <p id="nv-ask-m"></p>
+    <div class="nv-ask-acts"><button type="button" class="nv-pillbtn nv-keep" onclick="navAskClose()">Keep going</button><button type="button" class="nv-pillbtn nv-go" id="nv-ask-go" onclick="navAskGo()"></button></div>
+  </div>
+</div>
 
 <footer>
   <span class="big" id="foot-big">12 Concepts. <span class="serif-accent">Infinite ways to inspire your kitchen.</span></span>
@@ -4449,10 +4462,6 @@ function renderClassroomUnit(i){
   };
 
   $("classroom-body").innerHTML = `
-    <div class="unit-topnav">
-      <button class="btn ghost small" onclick="renderClassroom()">← All units</button>
-      <span class="unit-topnav-label">Unit ${Number(ep.ep)} of the season</span>
-    </div>
     <div class="episode">
       <div class="ep-head"><div>
         <span class="ep-num">Unit ${Number(ep.ep)} · ${esc(c.label)}</span>
@@ -4620,9 +4629,7 @@ function lessonPhases(i, li, isTest){
               </div>
             </div>
             <div class="rf-actions rf-print">
-              <button class="btn primary go-csc" onclick="cscMakePost(${i},${li})">Journal your cook <span class="arr">&rarr;</span></button>
               <button class="btn outline" onclick="printReflection(${i},${li})">⎙ Print / Save as PDF</button>
-              <button class="btn ghost rf-again" onclick="reflAgain(${i},${li})"${reflStarted(reflCur(i, li)) ? "" : " hidden"}>Cook it again</button>
             </div>
             <span class="rf-hint">${isTest ? "Saves automatically on this device." : "Saves automatically on this device. Text and media will be waiting when you take the unit test."}</span>
           </div>
@@ -4649,6 +4656,7 @@ function refreshRfMedia(ch, li){
 // "Cook it again" shows once this cook of the lesson has been started
 function rfAgainSync(ch, li){
   const b = document.querySelector(`.reflect[data-refl="${ch}-${li}"] .rf-again`); if(b) b.hidden = !reflStarted(reflCur(ch, li));
+  navSoon();                                   // Cook it again sits on the top line now (Dec 23)
 }
 /* Redraw whichever lesson or unit-test page is open (used by the clock controls). */
 function redrawLessonView(){
@@ -4738,10 +4746,6 @@ function renderLesson(i, li){
   const overviewBtn = `<button class="unit-pager prev nav-overview" onclick="goClassroomUnit(${i})"><span class="up-dir">↑ Unit overview</span><span class="up-name">${esc(c.theme)}</span></button>`;
 
   $("classroom-body").innerHTML = `
-    <div class="unit-topnav-label-row">
-      <span class="unit-topnav-label">Lesson ${here+1} of ${order.length} · Unit ${Number(ep.ep)}${(()=>{ const a = reflAttempts(i, li); return a.length > 1 ? ` · Cook ${a.indexOf(reflCur(i, li)) + 1} of ${a.length}` : ""; })()}</span>
-    </div>
-    <div class="unit-pager-row top">${overviewBtn}${prevBtn}</div>
     <div class="episode lesson-page">
       <div class="ep-head"><div>
         <span class="lv-badge l${li+1}" style="display:inline-block;margin-bottom:18px">${lv.name} · ${lv.brigade}</span>
@@ -4751,8 +4755,8 @@ function renderLesson(i, li){
       </div></div>
       <div class="story-box"><span class="sb-k">💬 Tell your story</span><p>${esc(ep.practice.story)}</p></div>
       ${lessonPhases(i, li)}
-    </div>
-    <div class="unit-pager-row">${prevBtn}${nextBtn}</div>`;
+    </div>`;
+  navSoon();
 }
 
 function goLesson(i, li, key){
@@ -4795,10 +4799,6 @@ function renderClassroomTest(i){
     : `<span></span>`;
 
   $("classroom-body").innerHTML = `
-    <div class="unit-topnav-label-row">
-      <span class="unit-topnav-label">Unit test · Unit ${Number(ep.ep)}</span>
-    </div>
-    <div class="unit-pager-row top">${overviewBtn}${prevBtn}</div>
     <div class="episode lesson-page test-lesson">
       <div class="ep-head"><div>
         <span class="lv-badge l3" style="display:inline-block;margin-bottom:18px">${tlv.name || "Unit Test"} · ${tlv.brigade || "Chef de Cuisine"}</span>
@@ -4810,12 +4810,11 @@ function renderClassroomTest(i){
       <div class="test-box">
         <span class="tp-kicker">Summative · Test Your Skills</span>
         <p class="tp-lede">Once you've practiced, it’s time to perform. The unit test can be done under cooking-show conditions by cooking to the clock and evaluating your dish on concept, taste, and presentation.</p>
-        <button class="btn" onclick="takeTest(${i})">Take the Unit Test&nbsp;→</button>
         ${tested ? `<p class="rf-hint" style="font-weight:700;margin-top:12px">Latest test run (${tested.when}): ${testRunLine(tested.line)}</p>` : ""}
       </div>
       ${hasModel ? lessonPhases(i, testIdx, true) : `<p class="tp-note" style="margin-top:18px">No model plate is filmed for this unit yet, but the test is open.</p>`}
-    </div>
-    <div class="unit-pager-row">${prevBtn}<span></span></div>`;
+    </div>`;
+  navSoon();
 }
 function goClassroomTest(i){
   if(!cscUnitOpen(i)){ goClassroom(); return; }
@@ -5307,7 +5306,6 @@ function bkRenderStrip(){
     <div class="jr-bk-row">
       <p class="jr-bk-status">${status}</p>
       <div class="jr-bk-actions">
-        ${has ? `<button type="button" class="btn outline small" onclick="exportBackup('journal')">⤓ Download a backup</button>` : ""}
         <button type="button" class="btn ghost small" onclick="importBackupPrompt('journal')">[Ms. Maz: Restore from a file]</button>
         <button type="button" class="btn ghost small" id="jr-bk-undo" onclick="bkToggleSnaps()"${BK_SNAPS.length ? "" : " hidden"}>[Ms. Maz: Undo recent changes]</button>
       </div>
@@ -6906,6 +6904,7 @@ function cv2UpdateGate(){
   [$("cv2-copy"), $("cv2-share")].forEach(cp=>{ if(cp){ cp.disabled=!ready; cp.style.opacity=ready?"1":".5"; cp.style.cursor=ready?"pointer":"default"; } });
   cv2PjSync(ready);
   if(hint) hint.style.display=ready?"none":"";
+  navSoon();
 }
 function cv2Flash(msg){ const hint=$("cv2-gate-hint"); if(hint){ hint.textContent=msg; hint.style.display=""; setTimeout(()=>{ hint.textContent="Lift the cloches, roll the die, and flip the coin to continue.  Override anytime to set your own fate."; cv2UpdateGate(); },3200); } }
 
@@ -7001,7 +7000,7 @@ function renderCompV2Board(){
       ${state}
     </div>`;
   }).join("");
-  renderCv2Scores();
+  renderCv2Scores(); navSoon();
 }
 /* ---- Copy brief to share: the season as plain text, ready to paste into a group chat ----
    Uses the board's own labels (Episode 1 / Episode 2 / Finale, the roles, "X leads; Y answers."). */
@@ -7061,8 +7060,8 @@ function jrCompEpCard(sea, i){
            concepts, dice, q:"", brief:e.brief || "" };
 }
 function cv2BoardBriefIds(){ const sid = (S && S.seasonId) || "s0"; return [0,1,2].map(i=>{ const b = jrBriefFor("score", sid + "-ch" + i); return b ? b.id : null; }); }
-function cv2CreateBrief(btn){
-  const onBoard = !!(btn && btn.closest && btn.closest("#screen-cv2board"));
+function cv2CreateBrief(btn, where){
+  const onBoard = where ? where === "board" : !!(btn && btn.closest && btn.closest("#screen-cv2board"));
   if(onBoard){
     if(!S || !S.v2) return;
     if(cv2BoardBriefIds().every(Boolean)){ goJournal(); return; }
@@ -7077,9 +7076,9 @@ function cv2CreateBrief(btn){
   jrBriefAdded(btn);
 }
 function cv2PjSync(ready){
-  const cp = $("cv2-copy"); if(!cp) return;
+  const cp = $("cv2-copy");              // Create the brief lives in the bar now (Dec 23); the briefs still keep up with the dice
   const had = !!(CV2 && CV2.pj && CV2.pj.every(id=>NOTES[id]));
-  cp.classList.toggle("is-added", had); cp.textContent = had ? "Added to my PJ \u2713" : "Create the brief";
+  if(cp){ cp.classList.toggle("is-added", had); cp.textContent = had ? "Added to my PJ \u2713" : "Create the brief"; }
   if(had && ready){                                   // the dice moved after the briefs went in: the briefs keep up
     const sea = cv2SeasonFromBuilder(); let changed = false;
     CV2.pj.forEach((id,i)=>{ const c = jrCompEpCard(sea, i); if(JSON.stringify(NOTES[id].card) !== JSON.stringify(c)){ NOTES[id].card = c; changed = true; } });
@@ -7442,7 +7441,6 @@ function renderCv2Brief(){
             </div>`).join("")}
           </div>
         </div>
-        <button class="btn primary" onclick="startCv2Cook()">Start the cook <span class="arr">→</span></button>
       </div>
     </div>`;
 }
@@ -7456,9 +7454,6 @@ function renderCv2Scores(){
   host.innerHTML = `<div class="scorebar"><h3>Season scores</h3>` +
     S.players.map((p,i)=>`<div class="scorerow"><span class="pname">${esc(p.name)}</span><span class="pts">${totals[i]} pts</span></div>`).join("") +
     `<div style="margin-top:14px;text-align:center"><button class="btn ghost small" onclick="viewScorecard()">View running scorecard <span class="arr">→</span></button></div>` +
-    `<div style="margin-top:8px;text-align:center"><button class="btn ghost small" onclick="goJournal()">📔 Process Journal</button></div>` +
-    `<div style="margin-top:8px;text-align:center"><button class="btn ghost small" onclick="exportBackup()">⤓ Download a backup</button></div>` +
-    (complete ? `<div style="margin-top:10px;text-align:center"><button class="btn green" onclick="renderRecap();show('recap')">See the season recap <span class="arr">→</span></button></div>` : "") +
     `</div>`;
 }
 
@@ -7692,6 +7687,186 @@ function setMasthead(mode){
   if($("foot-sub")) $("foot-sub").textContent = f.sub;
 }
 setMasthead("home");
+/* ---- Navigation (Ms. Maz approved it Dec 23: "five jobs, five places") ----
+   Every page has the same five jobs in the same five places: 1 · Get out (the menu), 2 · Go back (top left, naming the
+   page above), 3 · Start over (top right, grey, naming what starts over, and asking first), 4 · Save (the bottom bar,
+   left, outlined in the room's colour) and 5 · Go further (the bottom bar, right, filled, with →). Each screen says what
+   it has in NAV[screen]: an object, or a function that returns one, read whenever navPaint draws the page you're on:
+     { back:[label, fn], again:{ label, msg, fn }, save:{ label, done, isDone, fn }, next:{ label, fn } } */
+const NAV = {};
+function navActive(){ const a = document.querySelector(".screen.active"); return a ? a.id.replace(/^screen-/, "") : ""; }
+function navCfg(){ const c = NAV[navActive()]; try{ return (typeof c === "function" ? c() : c) || null; }catch(e){ return null; } }
+function navPaint(){
+  const scr = navActive(), el = $("screen-" + scr), cfg = navCfg(), bar = $("nv-bar"); if(!bar) return;
+  const top = el && el.querySelector(".nv-top");
+  if(top){
+    const l = top.querySelector(".nv-l"), r = top.querySelector(".nv-r"), cr = top.querySelector(".crumb");
+    if(cr && cfg && cfg.crumb) cr.textContent = cfg.crumb;
+    if(l) l.innerHTML = cfg && cfg.back ? `<button type="button" class="nv-back" onclick="navDo('back')"><span aria-hidden="true">\u2190</span> ${esc(cfg.back[0])}</button>` : "";
+    if(r) r.innerHTML = cfg && cfg.again ? `<button type="button" class="nv-again" onclick="navAsk()"><span aria-hidden="true">\u21ba</span> ${esc(cfg.again.label)}</button>` : "";
+  }
+  const sv = cfg && cfg.save, nx = cfg && cfg.next, has = !!(sv || nx);
+  bar.hidden = !has; document.body.classList.toggle("has-nv-bar", has);
+  if(!has) return;
+  const done = sv && typeof sv.isDone === "function" && sv.isDone();
+  $("nv-save").innerHTML = !sv ? "" : done ? `<span class="nv-done">${esc(sv.done || "Added to my PJ \u2713")}</span>`
+    : `<button type="button" class="nv-savebtn" onclick="navDo('save')"${sv.off ? " disabled" : ""}>${esc(sv.label)}</button>`;
+  $("nv-next").innerHTML = nx ? `<button type="button" class="nv-nextbtn" onclick="navDo('next')"${nx.off ? " disabled" : ""}>${esc(nx.label)} <span aria-hidden="true">\u2192</span></button>` : "";
+}
+function navDo(k){
+  const cfg = navCfg(); if(!cfg) return;
+  if(k === "back" && cfg.backAsk){ navAsk("back"); return; }     // leaving loses something: ask first, on the page
+  if((k === "next" || k === "save") && cfg[k] && cfg[k].off) return;
+  const fn = k === "back" ? cfg.back && cfg.back[1] : cfg[k] && cfg[k].fn;
+  if(typeof fn === "function"){ const r = fn(); if(r && typeof r.then === "function") r.then(()=>navPaint(), ()=>navPaint()); }
+  navPaint();
+}
+let NAV_ASK = "again";
+function navAsk(kind){
+  NAV_ASK = kind === "back" ? "back" : "again";
+  const cfg = navCfg() || {}, a = NAV_ASK === "back" ? cfg.backAsk : cfg.again; if(!a) return;
+  $("nv-ask-t").textContent = a.label + "?"; $("nv-ask-m").textContent = a.msg || ""; $("nv-ask-go").textContent = a.label;
+  $("nv-ask").hidden = false; $("nv-ask-go").focus();
+}
+function navAskClose(){ const d = $("nv-ask"); if(d) d.hidden = true; }
+function navAskGo(){ const cfg = navCfg() || {}, a = NAV_ASK === "back" ? cfg.backAsk : cfg.again; navAskClose(); if(a && typeof a.fn === "function") a.fn(); navPaint(); }
+function navSoon(){ setTimeout(()=>{ try{ navPaint(); }catch(e){} }, 0); }
+document.addEventListener("keydown", e=>{ if(e.key === "Escape" && $("nv-ask") && !$("nv-ask").hidden) navAskClose(); });
+const NAV_HOME = ["Cooking Show", ()=>show("home")];
+NAV.about = { back:NAV_HOME };
+NAV.blog = { back:NAV_HOME };
+// Kitchen: back to the Hub; Journal your cook goes further
+NAV.kitchen = ()=>({ back:NAV_HOME, next:{ label:"Journal your cook", fn:()=>jbKitchen() } });
+// Community: back to the Hub; once there's a brief, Reset the table and Add this to my PJ; Journal your cook goes further
+NAV.community = ()=>{
+  const ready = !!(KG.insp && KG.card && KG.shown), rolled = !!(KG.insp || KG.card || KG.pick != null || KG.own);
+  return { back:NAV_HOME,
+    again: rolled ? { label:"Reset the table", msg:"The die and the card go back. Nothing in your PJ changes.", fn:()=>kgReset() } : null,
+    save: ready ? { label:"Add this to my PJ", done:"Added to my PJ \u2713", isDone:()=>!!(KG.briefId && NOTES[KG.briefId]), fn:()=>addPotluckBrief(null) } : null,
+    next: { label:"Journal your cook", fn:()=>ready ? kgShare() : jbCommunity() } };
+};
+// The PJ: back to the Hub; Download a backup; Journal your cook. A cook page open in it: back to where it began,
+// Save to my PJ, Share to social media. Ms. Maz's journal: back to your own.
+NAV.journal = ()=>{
+  if(JB_OPEN){
+    const b = JB_BACK && JB_BACK.name && JB_BACK.name !== "journal" ? JB_BACK : null;
+    const nm = b ? ({ home:"Cooking Show", community:"Community", kitchen:"Kitchen", classroom:"Classroom", complanding:"Competition", competition:"Competition", cv2board:"Season board", board:"Season board", challenge:"Season board", recap:"Season recap" })[b.name] || "Back" : "Process Journal";
+    return { back:[nm, ()=>jbLeave()], save:{ label:"Save to my PJ", fn:()=>ckSaveToJournal() }, next:{ label:"Share to social media", fn:()=>jbShare() } };
+  }
+  if(PUB.view === "maz") return { back:["Process Journal", ()=>pubView("mine")] };
+  return { back:NAV_HOME,
+    save: bkHasData() ? { label:"Download a backup", done:"Downloaded \u2713", isDone:()=>!bkNeedsBackup(), fn:()=>exportBackup("journal") } : null,
+    next: { label:"Journal your cook", fn:()=>jbCook() } };
+};
+/* ---- the Classroom (Dec 23): home, units, lessons, the unit test, Build your own, and a season ---- */
+function navLessonOrder(i){ const ep = CSC_EPISODES[i]; return ep ? ep.levels.map((l,idx)=>({l,idx})).filter(o=>!o.l.test && !o.l.placeholder).map(o=>o.idx) : []; }
+function navAgainLesson(i, li){
+  if(!reflStarted(reflCur(i, li))) return null;
+  const many = reflAttempts(i, li).length > 1;
+  return { label:"Cook it again", msg: many ? "This lesson starts blank for your next cook. Your earlier cooks stay in your PJ, as they are."
+                                             : "This lesson starts blank for your next cook. Your first cook stays in your PJ, as it is.", fn:()=>reflAgain(i, li) };
+}
+NAV.classroom = ()=>{
+  const i = CLASSROOM_UNIT, ep = i != null ? CSC_EPISODES[i] : null;
+  if(!ep) return { crumb:"Cooking Show Classroom", back:NAV_HOME, next:{ label:"Play the debut season", fn:()=>startClassicSetup() } };
+  const U = "Unit " + Number(ep.ep), order = navLessonOrder(i), t = ep.levels.findIndex(l=>l.test), tlv = ep.levels[t] || {};
+  const lessonGo = li=>({ label:"Lesson " + (order.indexOf(li) + 1), fn:()=>goLesson(i, li) });
+  const testGo = t >= 0 ? { label:"Unit test", fn:()=>goClassroomTest(i) } : null;
+  const toUnit = [U, ()=>goClassroomUnit(i)];
+  if(CLASSROOM_LESSON == null){
+    const first = order.find(li=>!reflStarted(reflCur(i, li)));
+    return { crumb:U + " \u00b7 " + ((CHALLENGES[i] || {}).theme || ""), back:["Classroom", ()=>goClassroom()],
+      next: first != null ? lessonGo(first) : (testGo || (order.length ? lessonGo(order[0]) : null)) };
+  }
+  if(CLASSROOM_LESSON === "test"){
+    const model = !!(tlv.dish && !tlv.placeholder);
+    return { crumb:U + " \u00b7 Unit test", back:toUnit, again: model ? navAgainLesson(i, t) : null,
+      save: model ? { label:"Journal your cook", fn:()=>cscMakePost(i, t) } : null, next:{ label:"Take the unit test", fn:()=>takeTest(i) } };
+  }
+  const li = CLASSROOM_LESSON, here = order.indexOf(li), nx = here >= 0 && here < order.length - 1 ? order[here + 1] : null, a = reflAttempts(i, li);
+  return { crumb:U + " \u00b7 Lesson " + (here + 1) + " of " + order.length + (a.length > 1 ? " \u00b7 Cook " + (a.indexOf(reflCur(i, li)) + 1) + " of " + a.length : ""),
+    back:toUnit, again:navAgainLesson(i, li), save:{ label:"Journal your cook", fn:()=>cscMakePost(i, li) }, next: nx != null ? lessonGo(nx) : testGo };
+};
+NAV.kitchenbuild = { back:["Classroom", ()=>goClassroom()],
+  again:{ label:"Clear the concepts", msg:"Your twelve concept names go blank. The season name, story and units stay as they are.", fn:()=>kbClear() },
+  next:{ label:"Choose your setup", fn:()=>kitchenBuildContinue() } };
+NAV.setup = ()=>{
+  const comp = !!PENDING_COMPV2 || !!(PENDING_CUSTOM && (PENDING_CUSTOM.product || "competition") === "competition");
+  return { back:[comp ? "Build the season" : PENDING_CUSTOM ? "Build your own" : "Classroom", ()=>setupBack()], next:{ label:"Start season 1", fn:()=>startSeason() } };
+};
+// New season: the same cooks and the same season, back at Challenge 1 (no browser pop-up, and no trip to the Hub)
+function navNewSeason(){
+  if(!S) return;
+  if(typeof timer !== "undefined" && timer.running) stopTimer();
+  const o = S; S = freshSeason(o.players.map(p=>p.name), o.timed, o.custom); save();
+  renderBoard(); show("board");
+}
+const NAV_NEW_SEASON = { label:"New season", msg:"Your season starts again at Challenge 1. Everything you've journaled stays in your PJ.", fn:()=>navNewSeason() };
+const NAV_SEASON_DL = { label:"Download your season", done:"Downloaded \u2713", isDone:()=>!bkNeedsBackup(), fn:()=>exportBackup() };
+const NAV_RECAP = { label:"See the season recap", fn:()=>{ renderRecap(); show("recap"); } };
+NAV.board = ()=>{
+  if(!S) return { back:NAV_HOME };
+  const chs = CHALS(), nx = chs.findIndex((c, i)=>!S.results[i] && challengeUnlocked(i));
+  return { back: isComp() ? ["Competition", ()=>goCompetition()] : ["Classroom", ()=>goClassroom()], again:NAV_NEW_SEASON, save:NAV_SEASON_DL,
+    next: S.completedCount >= chs.length ? NAV_RECAP : nx >= 0 ? { label: chs[nx].finale ? "Finale" : "Challenge " + (nx + 1), fn:()=>openChallenge(nx) } : null };
+};
+// a unit test run ends back on its unit test page
+function navEndTest(log){
+  const i = S ? S.testRun : null, from = TEST_ORIGIN;
+  if(typeof timer !== "undefined" && timer.running) stopTimer();
+  endTestRun(log);
+  if(from !== "kitchen" && i != null && cscUnitOpen(i)) goClassroomTest(i);
+}
+NAV.challenge = ()=>{
+  if(!S || chIdx == null) return { back:NAV_HOME };
+  const test = S.testRun != null;
+  const base = test ? { back:["Unit test", null], backAsk:{ label:"Leave the test run", msg:"Nothing will be recorded.", fn:()=>navEndTest(false) } }
+                    : { back:["Season board", ()=>leaveChallenge()] };
+  if(CH_VIEW === "write") return base;
+  if(CH_VIEW === "review"){
+    const last = chIdx === CHALS().length - 1;
+    return { back:["Tasting notes", ()=>backToScoring()],
+      save: S.players.length === 1 ? { label:"Journal your cook", fn:()=>jbFromResult(0) } : null,
+      next: test ? { label:"Done", fn:()=>navEndTest(true) } : last ? NAV_RECAP
+        : { label: S.v2 ? "Next episode" : "Next challenge", fn:()=>S.v2 ? openCompV2Episode(chIdx + 1) : openChallenge(chIdx + 1) } };
+  }
+  if(phase === "brief" && S.v2) return Object.assign(base, {
+    save:{ label:"Add this to my PJ", done:"Added to my PJ ✓", isDone:()=>!!jrBriefFor("score", jrScoreKey()), fn:()=>addChallengeBrief(null) },
+    next:{ label:"Start the cook", fn:()=>startCv2Cook() } });
+  if(phase === "brief") return Object.assign(base, { next: test && S.unitConcept ? { label:"Start the cook", fn:()=>startUnitTestCook() } : { label:"To the card table", fn:()=>startTable() } });
+  if(phase === "table"){
+    const locked = !!(table && table.modelLocked), down = (ch() || {}).layout === "facedown";
+    return Object.assign(base, {
+      again: locked ? null : { label:"Reset the table", msg:"Every card goes back face " + (down ? "down" : "up") + ", and nothing is cooked or frozen yet.", fn:()=>startTable() },
+      next:{ label: locked ? "Start the cook" : "Lock it in", off: !tableReady(), fn:()=>lockTable() } });
+  }
+  if(phase === "handoff") return Object.assign(base, { next:{ label:"Start the cook", fn:()=>startDistributedCook() } });
+  if(phase === "cook") return Object.assign(base, {
+    save:{ label:"Add this to my PJ", done:"Added to my PJ \u2713", isDone:()=>!!jrBriefFor("score", jrScoreKey()), fn:()=>addChallengeBrief(null) },
+    next:{ label:"Plates up. Time to taste", fn:()=>finishCooking() } });
+  if(phase === "taste") return Object.assign(base, { next:{ label: S.v2 ? "Save & finish episode" : "Save & finish challenge", fn:()=>submitEval() } });
+  return base;
+};
+NAV.recap = ()=>S ? { back:["Season board", ()=>{ renderBoard(); show("board"); }], again: S.v2 ? NAV_NEW_COMP : NAV_NEW_SEASON, save:NAV_SEASON_DL,
+  next:{ label:"Host your own Competition", fn:()=>goCompetition() } } : { back:NAV_HOME };
+/* ---- the Competition (Dec 23): build a season, choose your cooks, the season board, each episode ---- */
+NAV.complanding = ()=>{
+  const ready = !!cv2Ready(), had = !!(CV2 && CV2.pj && CV2.pj.length && CV2.pj.every(id=>NOTES[id]));
+  return { back:NAV_HOME,
+    again: (cv2ChallengesSet() || cv2ChanceStarted()) ? { label:"Clear the season", msg:"The challenges, the concept die and the coin all clear.", fn:()=>cv2StartOver() } : null,
+    save:{ label:"Create the brief", done:"Added to my PJ \u2713", isDone:()=>ready && had, off:!ready, fn:()=>cv2CreateBrief(null, "builder") },
+    next:{ label:"Choose your cooks", off:!ready, fn:()=>cv2Continue() } };
+};
+NAV.competition = { back:["Competition", ()=>goCompetition()] };      // the older builder, kept for seasons saved before the dice
+function navNewComp(){ if(typeof timer !== "undefined" && timer.running) stopTimer(); clearSave(); S = null; goCompetition(); }
+const NAV_NEW_COMP = { label:"New season", msg:"This season clears, and you build a new one. Everything you've journaled stays in your PJ.", fn:()=>navNewComp() };
+NAV.cv2board = ()=>{
+  if(!S || !S.v2) return { back:["Competition", ()=>goCompetition()] };
+  const briefs = cv2BoardBriefIds().every(Boolean), nx = [0,1,2].find(i=>!(S.results[i] && S.results[i].done) && cv2EpUnlocked(i));
+  return { back:["Competition", ()=>goCompetition()], again:NAV_NEW_COMP,
+    save: briefs ? NAV_SEASON_DL : { label:"Create the brief", fn:()=>cv2CreateBrief(null, "board") },
+    next: [0,1,2].every(i=>S.results[i] && S.results[i].done) ? NAV_RECAP : nx != null ? { label: nx === 2 ? "Finale" : "Episode " + (nx + 1), fn:()=>openCompV2Episode(nx) } : null };
+};
 function show(name){
   closeVideoBox(); if(typeof mcClose==="function") mcClose(); if(typeof ckwClose==="function") ckwClose();                                   // a popped-out video never outlives its screen
   if(name==="board" && S && S.v2){ renderCompV2Board(); name = "cv2board"; }   // dice-built seasons have their own board
@@ -7725,6 +7900,7 @@ function show(name){
   else if(["board","challenge","recap"].includes(name)) mode = (S && S.custom && isComp()) ? "comp" : "csc";
   else mode = "csk";
   pjCameFrom(name, mode);
+  setTimeout(navPaint, 0);
   document.body.classList.toggle("csc", mode==="csc");
   document.body.classList.toggle("comp", mode==="comp");
   document.body.classList.toggle("csm", mode==="csm");
@@ -7957,16 +8133,13 @@ function renderBoard(){
     // own buttons (recap, journal, backup) — it just never shows points.
     const scored = isComp();
     $("scorebar").classList.toggle("no-scores", !scored);
-    $("scorebar").innerHTML = (scored ? `<h3>Season scores</h3>` +
+    $("scorebar").innerHTML = scored ? `<h3>Season scores</h3>` +
       S.players.map((p,i)=>`<div class="scorerow"><span class="pname">${esc(p.name)}</span><span class="pts">${totals[i]} pts</span></div>`).join("") +
-      `<div style="margin-top:14px;text-align:center"><button class="btn ghost small" onclick="viewScorecard()">View running scorecard <span class="arr">→</span></button></div>` : "") +
-      `<div style="margin-top:8px;text-align:center"><button class="btn ghost small" onclick="goJournal()">📔 Process Journal</button></div>` +
-      `<div style="margin-top:8px;text-align:center"><button class="btn ghost small" onclick="exportBackup()">⤓ Download a backup</button></div>` +
-      (S.completedCount>=CHALS().length ? `<div style="margin-top:10px;text-align:center"><button class="btn green" onclick="renderRecap();show('recap')">See the season recap <span class="arr">→</span></button></div>` : "");
+      `<div style="margin-top:14px;text-align:center"><button class="btn ghost small" onclick="viewScorecard()">View running scorecard <span class="arr">→</span></button></div>` : "";
   } else {
     $("scorebar").innerHTML = "";
   }
-  save();
+  save(); navSoon();
 }
 
 /* ---------- Classroom: the explainers, woven into the game where each choice is made ----------
@@ -8011,7 +8184,9 @@ function leaveChallenge(){
 function ch(){ return CHALS()[chIdx]; }
 function chThemeShown(){ return ch().theme; }
 
+let CH_VIEW = "brief";   // what the challenge screen shows: a phase, "write" (the brief desk) or "review" (the reflection / scorecard)
 function renderChallenge(){
+  CH_VIEW = phase;
   const chEl = $("screen-challenge");
   if(chEl && chEl.classList) chEl.classList.toggle("comp-board", !!(S && S.custom && isComp()));
   $("ch-crumb").textContent = (S.testRun != null ? "Unit Test Run" : (S.custom ? S.custom.name : "Debut Season")) + " · " + ch().label;
@@ -8022,6 +8197,7 @@ function renderChallenge(){
   else if(phase==="handoff") renderHandoff();
   else if(phase==="cook") renderCook();
   else if(phase==="taste") renderTaste();
+  navSoon();
 }
 
 /* ---------- 1) Brief ---------- */
@@ -8036,6 +8212,7 @@ function briefWriter(){
 }
 
 function renderBriefWrite(){
+  CH_VIEW = "write";
   const c = ch();
   const w = briefWriter();
   const voice = S.rule==="host"
@@ -8057,7 +8234,6 @@ function renderBriefWrite(){
           ${S.rule==="host"
             ? `<button class="btn primary" onclick="sealBrief()">Seal the brief</button>`
             : `<button class="btn primary" onclick="lockBrief()">Set the brief <span class="arr">→</span></button>`}
-          <button class="btn ghost" onclick="renderBoard();show('board')">Back to the board</button>
         </div>
         <p class="hint">Leave the title blank to cook the classic: &ldquo;${esc(c.theme)}&rdquo;.</p>
       </div>
@@ -8178,8 +8354,7 @@ ${isUnitTest ? `
             </div>
           </div>` : ""}
 
-          <button class="btn primary" onclick="startUnitTestCook()">Start the cook <span class="arr">→</span></button>
-        ` : `<button class="btn primary" onclick="startTable()">To the card table <span class="arr">→</span></button>`}
+        ` : ""}
       </div>
     </div>`;  hydrateMedia();
 }
@@ -8337,10 +8512,6 @@ function renderTable(){
       <div class="card-grid ${pickedCardId && !c.autocook ? "deciding" : ""}">
         ${table.cards.map(id=>cardHTML(id)).join("")}
       </div>
-      <div class="table-actions">
-        ${table.modelLocked ? "" : `<button class="btn ghost small" onclick="startTable()">Reset table</button>`}
-        <button class="btn primary" ${tableReady()?"":"disabled"} onclick="lockTable()">${table.modelLocked ? "Start the cook" : "Lock it in"}</button>
-      </div>
     </div>
     ${!isComp() ? clStepBlock(0) + CL_DEAL : ""}`;
   // keep the open fate picker on screen
@@ -8351,6 +8522,7 @@ function renderTable(){
     else if(r.right > window.innerWidth - pad) pop.style.transform = `translateX(calc(-50% - ${r.right - window.innerWidth + pad}px))`;
     pop.scrollIntoView && pop.scrollIntoView({block:"nearest", behavior:"smooth"});
   }
+  navSoon();
 }
 
 // The tapped card's fates, shown at the card. A face-up card can be put back (Cancel);
@@ -8592,7 +8764,6 @@ function renderHandoff(){
       </div>
       <div class="handoff-actions">
         <button class="btn outline" id="copy-brief-btn" onclick="copyBrief()">Copy the brief</button>
-        <button class="btn primary" onclick="startDistributedCook()">Start the cook <span class="arr">→</span></button>
       </div>
       <p class="hint" style="margin-top:10px">Everyone cooks the same pull and runs their own clock in their own kitchen, so the only difference is what each cook does with it.</p>
     </div>`;
@@ -8626,7 +8797,6 @@ function renderCook(){
       <p class="lede" style="margin:10px auto 0">${cooks.length>1
         ? "Weave both concepts into a single dish. The tension between them is where the interesting cooking happens."
         : "Let the concept lead every decision you make, from ingredients to technique to plating."}</p>
-      <div class="cook-addbrief">${jrBriefBtn(!!jrBriefFor("score", jrScoreKey()), "addChallengeBrief(this)")}</div>
 
 
 
@@ -8642,9 +8812,6 @@ function renderCook(){
         ` : `
           <p class="untimed-note">${timer.noClock ? "No clock this round. Plate whenever you're ready." : "You're cooking untimed this season. Take the time the dish needs."}</p>
         `}
-      </div>
-      <div style="margin-top:30px">
-        <button class="btn primary" onclick="finishCooking()">Plates up. Time to taste <span class="arr">→</span></button>
       </div>
     </div>
     ${!isComp() ? clStepBlock(1) : ""}`;
@@ -8786,9 +8953,6 @@ function renderTaste(){
         </select>
         <p class="hint">The lessons were the formative work; this plate is the summative one. If a test plate is filmed for this unit, racing it is fair game.</p>
       </div>` : ""}
-      <div style="margin-top:26px;text-align:center">
-        <button class="btn primary" onclick="submitEval()">Save &amp; finish challenge</button>
-      </div>
     </div>`;
   hydrateMedia();
 }
@@ -8902,6 +9066,7 @@ function submitEval(){
 function stars(n){ n=n||0; return "★".repeat(n)+`<span class="star-empty">${"★".repeat(5-n)}</span>`; }
 
 function renderReview(){
+  CH_VIEW = "review";
   const c = CHALS()[chIdx];
   const r = S.results[chIdx];
   const isTest = (S.testRun != null);
@@ -8942,13 +9107,12 @@ function renderReview(){
           <span class="rc-notes-k">Tasting Notes</span>
           ${ssc.map(s=>`<div class="rc-note rc-${s.cls}"><span class="rc-note-label">${s.icon} ${s.k}</span><p>${esc(s.txt)}</p></div>`).join("")}
         </div>` : ""}
-        <div class="rc-post no-print"><button class="btn primary ${cls ? "go-csc" : "go-comp"} small" onclick="jbFromResult(${pi})">Journal your cook <span class="arr">&rarr;</span></button></div>
+        ${S.players.length > 1 ? `<div class="rc-post no-print"><button class="btn primary ${cls ? "go-csc" : "go-comp"} small" onclick="jbFromResult(${pi})">Journal your cook <span class="arr">&rarr;</span></button></div>` : ""}
       </div>`;
   }).join("");
 
   $("challenge-body").innerHTML = `
     <div class="no-print" style="margin-bottom:14px;display:flex;gap:10px;flex-wrap:wrap">
-      <button class="btn ghost small" onclick="backToScoring()">← Back to editing ${cls ? "your reflection" : "the scorecard"}</button>
       <button class="btn ghost small" onclick="printScorecard()">⎙ Print / Save as PDF</button>
     </div>
     <div class="panel scorecard report-card" id="scorecard">
@@ -8971,11 +9135,8 @@ function renderReview(){
       ${isTest ? unitTestScorecard() : cumulativeScorecard()}
       <p class="scorecard-foot">Cooking Show ${footLabel} · ${esc(c.label)}</p>
     </div>
-    ${isTest
-      ? `<div class="no-print" style="margin-top:20px"><button class="btn primary" onclick="endTestRun(true)">Done <span class="arr">→</span></button></div>`
-      : (chIdx===CHALS().length-1
-          ? `<div class="no-print" style="margin-top:20px"><button class="btn green" onclick="renderRecap();show('recap')">See the season recap <span class="arr">→</span></button></div>`
-          : `<div class="no-print" style="margin-top:20px;display:flex;gap:12px;align-items:center;flex-wrap:wrap"><button class="btn primary" onclick="${S.v2 ? `openCompV2Episode(${chIdx+1})` : `openChallenge(${chIdx+1})`}">Next ${S.v2 ? "episode" : "challenge"} <span class="arr">→</span></button><button class="btn ghost small" onclick="renderBoard();show('board')">Season board</button></div>`)}`;
+  `;
+  navSoon();
   hydrateMedia();
 }
 
@@ -9790,7 +9951,7 @@ function pjPages(model, o){
     if(o.flat || room === "community" || room === "free") ps = chunk(ms);
     else if(room === "kitchen"){
       const sets = [];                                          // the first cook of each inspiration makes the first set of six, the second the next…
-      ms.forEach(m=>{ const at = m.bite ? -1 : CV2_TYPES.findIndex(t=>t.id === m.insp); if(at < 0){ loose.push(m); return; }   /* a Small Bite isn't one of the six */ let s = sets.find(x=>!x[at]); if(!s) sets.push(s = Array(6).fill(null)); s[at] = m; });
+      ms.forEach(m=>{ const at = CV2_TYPES.findIndex(t=>t.id === m.insp); if(at < 0){ loose.push(m); return; }   /* a Small Bite counts toward the six too (Ms. Maz, Dec 23) */ let s = sets.find(x=>!x[at]); if(!s) sets.push(s = Array(6).fill(null)); s[at] = m; });
       sets.forEach(s=>[0, 3].forEach(k=>ps.push({ items:s.slice(k, k + 3).map((m, j)=>m ? { m } : { blank:"postcard", w:CV2_TYPES[k + j].id }) })));
       ps = ps.concat(chunk(loose));
     } else {
@@ -10124,7 +10285,7 @@ function pjTap(src){
   const m = BK.model.find(x=>x.id === src.dataset.id); if(!m) return;
   if(m.open && !BK.pub){ const n = NOTES[m.key]; if(n && n.kind === "brief") pjSheet(m.ref); else jbOpen(m.key); return; }   // a dish in progress: its thread, or the cook page
   const lift = pjLiftEl(); lift.setAttribute("aria-label", m.title || m.dish || "");
-  lift.innerHTML = `<button type="button" id="pj-card" class="${pjCls(m, src.classList.contains("p-alt"))} is-${PJ_SIZE[m.type]}" aria-label="Put it back">${pjSide(m, "front")}${pjSide(m, "back")}</button>${pjTools(m, BK.pub)}`;
+  lift.innerHTML = `<button type="button" class="pj-x" aria-label="Close"><span aria-hidden="true">\u2715</span> Close</button><button type="button" id="pj-card" class="${pjCls(m, src.classList.contains("p-alt"))} is-${PJ_SIZE[m.type]}" aria-label="Put it back">${pjSide(m, "front")}${pjSide(m, "back")}</button>${pjTools(m, BK.pub)}`;
   lift.classList.add("on"); lift.scrollTop = 0; pjHydrate(lift);
   const card = $("pj-card"); card.style.transform = "none"; const f = pjFrom(src, card);
   pjFit(card, m, lift);
@@ -10150,9 +10311,9 @@ function pjPutBack(now){
 /* under the lifted card: its date, and what can be done with it */
 function pjTools(m, pub){
   const link = /^https?:\/\//i.test(m.link || "") ? `<a href="${esc(m.link)}" target="_blank" rel="noopener noreferrer">Photo or video link</a>` : "";
-  if(pub) return `<div class="pj-tools">${link}<button type="button" onclick="pjPutBack()">Close</button></div>`;
+  if(pub) return link ? `<div class="pj-tools">${link}</div>` : "";            // ✕ Close is at the top right (Dec 23)
   return `<div class="pj-tools"><label>Date <input type="date" value="${esc(m.day)}" max="${pjDayOf(Date.now())}" onchange="pjToolDate(this)"></label>
-    <button type="button" onclick="pjToolEdit()">Edit</button>${SOC_H[m.type] ? `<button type="button" onclick="pjSave(this)">Save the card</button>` : ""}${m.brief ? `<button type="button" onclick="pjToolThread()">Brief and free writes</button>` : ""}${link}${PUB.owner ? pubBtn(m) : ""}${jrDeleteBtn(m.kind, m.key)}<button type="button" onclick="pjPutBack()">Close</button></div>`;
+    <button type="button" onclick="pjToolEdit()">Edit</button>${SOC_H[m.type] ? `<button type="button" onclick="pjSave(this)">Save the card</button>` : ""}${m.brief ? `<button type="button" onclick="pjToolThread()">Brief and free writes</button>` : ""}${link}${PUB.owner ? pubBtn(m) : ""}${jrDeleteBtn(m.kind, m.key)}</div>`;
 }
 function pjToolDate(inp){ const o = PJ_OPEN; if(!o || !pjDayMs(inp.value)) return; pjDateSet(o.m.ref, inp.value, o.m.when); o.dirty = true; if(typeof bkRenderStrip === "function") bkRenderStrip(); }
 function pjToolEdit(){
@@ -10847,6 +11008,7 @@ function socStar(ctx, cx, cy, r, filled){
 }
 async function socImg(p){                        // an entry's photo: on this device, or from her public journal
   if(!p) return null;
+  if(p.img) return p.img;                         // the builder's photo, not saved yet
   try{
     if(p.k) return await ckMediaImage(p.k);
     if(p.id){ const u = await pubPhoto(p.id); if(!u) return null; return await new Promise(r=>{ const im = new Image(); im.onload = ()=>r(im); im.onerror = ()=>r(null); im.src = u; }); }
@@ -10979,26 +11141,29 @@ async function socCanvas(m, side, scale, voice){
   if(side === "back") await socBack(ctx, m, v, b, H); else await socFront(ctx, m, v, b, H);
   return cv;
 }
-// Save the card: its front and its back, always both (Ms. Maz, Dec 23); a phone's share sheet, or two downloads on a computer
+// A card's front and back, always both (Ms. Maz, Dec 23): a phone's share sheet, or two downloads on a computer
+async function socDeliver(m){
+  const sides = [];
+  for(const side of ["front", "back"]){
+    const cv = await socCanvas(m, side, 1); if(!cv) return "none";
+    const blob = await new Promise(r=>{ try{ cv.toBlob(r, "image/jpeg", .92); }catch(e){ r(null); } }); if(!blob) return "none";
+    sides.push([side, blob]);
+  }
+  const base = ["Cooking Show", JR_ROOMNAME[m.room] || "", socBits(m).dish].filter(Boolean).join(" - ").replace(/[^\p{L}\p{N} ._-]+/gu, "").replace(/\s+/g, " ").trim().slice(0, 80);
+  const name = side=>`${base} - ${side}.jpg`;
+  const files = typeof File === "function" ? sides.map(([side, b])=>new File([b], name(side), { type:"image/jpeg" })) : null;
+  const phone = !!(window.matchMedia && matchMedia("(pointer: coarse)").matches);
+  if(phone && files && navigator.canShare && navigator.canShare({ files })){
+    try{ await navigator.share({ files }); return "shared"; }catch(e){ if(e && e.name === "AbortError") return "cancelled"; }
+  }
+  sides.forEach(([side, b], k)=>setTimeout(()=>{ const a = document.createElement("a"); a.href = URL.createObjectURL(b); a.download = name(side); document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href), 4000); }, k * 300));
+  return "download";
+}
+// Save the card, on a lifted card in the PJ
 async function pjSave(btn){
-  const o = PJ_OPEN; if(!o || (btn && btn.disabled)) return; const m = o.m;
+  const o = PJ_OPEN; if(!o || (btn && btn.disabled)) return;
   if(btn) btn.disabled = true;
-  try{
-    const sides = [];
-    for(const side of ["front", "back"]){
-      const cv = await socCanvas(m, side, 1); if(!cv) return;
-      const blob = await new Promise(r=>{ try{ cv.toBlob(r, "image/jpeg", .92); }catch(e){ r(null); } }); if(!blob) return;
-      sides.push([side, blob]);
-    }
-    const base = ["Cooking Show", JR_ROOMNAME[m.room] || "", socBits(m).dish].filter(Boolean).join(" - ").replace(/[^\p{L}\p{N} ._-]+/gu, "").replace(/\s+/g, " ").trim().slice(0, 80);
-    const name = side=>`${base} - ${side}.jpg`;
-    const files = typeof File === "function" ? sides.map(([side, b])=>new File([b], name(side), { type:"image/jpeg" })) : null;
-    const phone = !!(window.matchMedia && matchMedia("(pointer: coarse)").matches);
-    if(phone && files && navigator.canShare && navigator.canShare({ files })){
-      try{ await navigator.share({ files }); return; }catch(e){ if(e && e.name === "AbortError") return; }
-    }
-    sides.forEach(([side, b], k)=>setTimeout(()=>{ const a = document.createElement("a"); a.href = URL.createObjectURL(b); a.download = name(side); document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href), 4000); }, k * 300));
-  } finally { if(btn) btn.disabled = false; }
+  try{ await socDeliver(o.m); } finally { if(btn) btn.disabled = false; }
 }
 
 /* From the table (Community): the newest card from each franchise in her public journal, as its front; an outline
@@ -11078,7 +11243,6 @@ function renderJournal(){
       ${empty ? "" : jrFindHTML()}
       <p class="lede">${journalBlurb()}</p>
       <div class="jr-tools no-print">
-        <button class="btn primary" onclick="jbCook()">Journal your cook <span class="arr">&rarr;</span></button>
         <button class="btn outline" onclick="jbFreeWrite()">Free write</button>
         ${empty ? "" : `<button class="btn outline" onclick="printJournal()">⎙ Print / Save as PDF</button>`}
       </div>
@@ -11138,6 +11302,7 @@ function renderJournal(){
   syncPaint(); syncStart();                         // the account row, and Firebase loading in the background
   pubStart();                                       // Ms. Maz's public journal
   snapDaily().catch(()=>{});
+  if(typeof navPaint === "function") setTimeout(navPaint, 0);
 }
 
 /* =================== THE BUILDER, inside the Process Journal ===================
@@ -11150,7 +11315,6 @@ function ckBuilderHTML(){
   return `<div class="jr-card jr-build" id="jr-build">
     <div class="jr-topline">
       <span class="jr-ctx jr-ctx-main">Free write</span>
-      <button type="button" class="jr-close jb-close" onclick="jbLeave()">\u2715 Close</button>
     </div>
     <div class="jr-spread">
       <div class="jr-page jr-page-post">
@@ -11193,9 +11357,7 @@ function ckBuilderHTML(){
 
           </details>
           <div class="cf-actions">
-            <button type="button" class="btn primary" onclick="ckSaveToJournal()">Save to your Process Journal</button>
-            <button type="button" class="btn outline" onclick="jbShare()">Share to social media</button>
-            <button type="button" class="btn ghost jb-close-b" onclick="jbLeave()">Close</button>
+            <!-- Save to my PJ and Share to social media are in the bar at the bottom; the way back is top left (Dec 23) -->
             <button type="button" class="jr-del jb-discard" onclick="jbDiscard(this)"${CK_ENTRY && NOTES[CK_ENTRY] && NOTES[CK_ENTRY].status === "draft" ? "" : " hidden"}>Delete this draft</button>
           </div>
         </div>
@@ -11206,6 +11368,8 @@ function ckBuilderHTML(){
 // Build (or rebuild) the open entry's spread in the journal.
 function jbRender(){
   if(JB_EL){ JB_EL.remove(); JB_EL = null; }
+  if(typeof navPaint === "function") setTimeout(navPaint, 0);     // the cook page has its own back, Save and Share
+  jbPageSync();
   if(!JB_OPEN) return;
   const slot = $("jr-builder-slot"); if(!slot) return;
   JB_EL = document.createElement("div"); JB_EL.innerHTML = ckBuilderHTML(); slot.appendChild(JB_EL);
@@ -11278,7 +11442,9 @@ function jbFrameTap(e){
 }
 function jbTint(){ const b = $("jr-build"), r = $("ck-room"); if(b){ b.dataset.room = (r && r.value) || ""; b.dataset.bite = CK_BITE && b.dataset.room === "kitchen" ? "1" : ""; } jbLabel(); }
 function jbAttach(){ const slot = $("jr-builder-slot"); if(slot && JB_EL && JB_EL.parentNode !== slot) slot.appendChild(JB_EL); }
-function jbScroll(){ setTimeout(()=>{ const b = $("jr-build"); if(b && b.scrollIntoView) b.scrollIntoView({ block:"start" }); }, 30); }
+// The cook page is a page of its own (Dec 23): its top line, with the way back, sits right above it.
+function jbScroll(){ setTimeout(()=>{ const t = document.querySelector("#screen-journal .nv-top") || $("jr-build"); if(t && t.scrollIntoView){ try{ t.scrollIntoView({ block:"start", behavior:"instant" }); }catch(e){ t.scrollIntoView(true); } } }, 30); }
+function jbPageSync(){ const sc = $("screen-journal"); if(sc) sc.classList.toggle("is-building", !!JB_OPEN); }
 function jbOpen(id, preset){
   if(CK_ENTRY && CK_ENTRY !== id && NOTES[CK_ENTRY] && $("cook-form")) ckSaveDraft();   // the page that was open stays as it was
   const onJournal = $("screen-journal") && $("screen-journal").classList.contains("active");
@@ -11349,7 +11515,7 @@ function jbReturn(back){
   show(back.name); if(typeof setRoute === "function") setRoute(back.hash || "");
   requestAnimationFrame(()=>{ try{ window.scrollTo({ top:back.y || 0, behavior:"instant" }); }catch(e){ window.scrollTo(0, back.y || 0); } });
 }
-function jbLeave(){ const back = JB_BACK; JB_BACK = null; jbClose(); jbReturn(back); }
+function jbLeave(){ const back = JB_BACK; JB_BACK = null; jbClose(); jbReturn(back); if(typeof navPaint === "function") navPaint(); }
 function jbDiscard(btn){
   if(!btn.classList.contains("is-armed")){
     btn.classList.add("is-armed"); btn.textContent = "Confirm delete";
@@ -11369,6 +11535,8 @@ function jbClose(skipRender){
   ckSetEntry(null); JB_OPEN = false; JB_PRESET = null; JB_PAIR = null;
   if(JB_EL){ JB_EL.remove(); JB_EL = null; }
   if(!skipRender) renderJournal();
+  jbPageSync();
+  if(typeof navPaint === "function") setTimeout(navPaint, 0);
 }
 // The post, from what's on the page now.
 function jbBuildD(){
@@ -11404,8 +11572,13 @@ function jbKeepFrame(){
 async function jbShare(){
   if(ckNeedsPhoto()) return;
   clearTimeout(JB_PREV_T); await jbPreview();
-  await ckShareSocial("ck-caption");
-  renderJournal();
+  const m = jbSocModel();
+  if(!m){ await ckShareSocial("ck-caption"); renderJournal(); return; }        // a free write: its post, as before
+  const cap = (($("ck-caption") && $("ck-caption").value) || CK_CAPTION || "").trim(); if(cap) ckCopyText(cap);
+  const how = await socDeliver(m);
+  if(how === "cancelled") return;
+  if($("ck-note")) $("ck-note").textContent = cap ? "Caption copied. Paste it in when you post." : "";
+  ckMarkShared(); renderJournal();
 }
 
 /* ---------- Scrapbook: each entry's own Cooking Show post, on the journal's left page ----------
@@ -11678,13 +11851,7 @@ function renderRecap(){
       <div class="recap-next" style="margin-top:26px;text-align:center">
         <p class="lede" style="margin:0 auto 14px;text-align:center">Congrats on completing an entire season of learning!</p>
         <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
-          <button class="btn primary go-comp" onclick="goCompetition()">Host your own Competition <span class="arr">→</span></button>
           <button class="btn primary go-csm" onclick="goCommunity()">Share your season with the Community <span class="arr">→</span></button>
-        </div>
-        <div style="margin-top:14px">
-          <button class="btn ghost" onclick="goJournal()">Open your Process Journal</button>
-          <button class="btn ghost" onclick="exportBackup()">⤓ Download your season</button>
-          <button class="btn ghost" onclick="confirmReset()">Start a new season</button>
         </div>
       </div>
     </div>`;
@@ -11742,7 +11909,8 @@ function kgRender(){
   if(br){
     const ready = KG.insp && KG.card && KG.shown;
     br.style.display = ready ? "" : "none";
-    { const sc = $("screen-community"); if(sc) sc.classList.toggle("kg-has-brief", !!ready); }   // once there's a brief, its button is the one to use
+    { const sc = $("screen-community"); if(sc) sc.classList.toggle("kg-has-brief", !!ready); }   // once there's a brief, the free write is the brief's
+    if(typeof navPaint === "function" && navActive() === "community") navPaint();
     if(ready && $("kg-line")) $("kg-line").textContent = kgBrief();
     const had = !!(KG.briefId && NOTES[KG.briefId]), ab = $("kg-addbrief");
     if(ab){ ab.classList.toggle("is-added", had); ab.textContent = had ? "Added to my PJ \u2713" : "Add this to my PJ"; }
@@ -11872,7 +12040,7 @@ function kitchenCards(){
 function kitchenSet(){
   const out = {};
   Object.values(NOTES).forEach(n=>{
-    if(!n || n.kind !== "cook" || n.room !== "kitchen" || n.bite || n.status === "draft" || n.step === "process" || ckIsFree(n) || !cv2Type(n.insp)) return;
+    if(!n || n.kind !== "cook" || n.room !== "kitchen" || n.status === "draft" || n.step === "process" || ckIsFree(n) || !cv2Type(n.insp)) return;
     const t = +(n.savedAt || n.when) || 0;
     if(!out[n.insp] || t >= out[n.insp].t) out[n.insp] = { n, t };
   });
@@ -11893,7 +12061,7 @@ function kpMark(t){
 }
 // The two photos of a card: hers come with the page; a visitor's own load from this device (kpHydrate)
 function kpPhotos(pair){
-  return `<span class="kp-photos">${pair.map(p=>p && p.src
+  return `<span class="kp-photos${pair.length === 1 ? " is-one" : ""}">${pair.map(p=>p && p.src
     ? `<span class="kp-ph"><img src="${p.src}" alt="" style="object-position:${p.fx != null ? Math.round(p.fx*100) : 50}% 50%"></span>`
     : `<span class="kp-ph"><img data-mk="${esc((p && p.key) || "")}" alt=""></span>`).join("")}</span>`;
 }
@@ -11910,7 +12078,7 @@ function kpHydrate(root){
 function kpPickHTML(id, got, cls, go){
   const t = cv2Type(id); if(!t) return "";
   if(got) return `<button type="button" class="${cls} is-got" onclick="${go}('${got.n.id}')" aria-label="${esc(t.label)}: ${esc(ckKitchenLine(got.n.inspoCap, got.n.myName) || got.n.dish || "")}">
-      <span class="kp-face">${kpPhotos([{ key:got.n.inspoKey }, { key:got.n.photoKey }])}${kpWord(id)}</span>${kpStamp()}${kpMark(got.t)}</button>`;
+      <span class="kp-face">${kpPhotos(got.n.bite ? [{ key:got.n.photoKey }] : [{ key:got.n.inspoKey }, { key:got.n.photoKey }])}${kpWord(id)}</span>${kpStamp()}${kpMark(got.t)}</button>`;
   return `<button type="button" class="${cls}" onclick="jbKitchen('${id}')" aria-label="${esc(t.label)}: ${esc(CV2_INSP_DEF[id] || "")}">
       <span class="kp-face">${kpWord(id)}<span class="kp-def">${esc(CV2_INSP_DEF[id] || "")}</span></span><span class="kp-box"></span></button>`;
 }
@@ -11925,7 +12093,6 @@ function renderKitchen(){
         <span class="kicker" style="color:var(--green)">From Cooking Show</span>
         <h2 class="kp-title">From ${blank} to ${blank}&rsquo;s Kitchen</h2>
         <p class="lede">[Ms. Maz: a line inviting cooks to pair the inspiration they bring into their kitchen (a restaurant dish, grandma&rsquo;s meatloaf, a cronut) with their own version of it.]</p>
-        <button class="btn primary" onclick="jbKitchen()">Journal your cook <span class="arr">&rarr;</span></button>
       </div>
     </div>
 
@@ -12104,7 +12271,6 @@ function renderCommunity(){
         <span class="kicker">Share your cook</span>
         <h3 class="cook-share-h">Serve it up <span class="serif-accent csm-accent">at our table</span></h3>
         <div class="cf-actions">
-          <button class="btn primary" style="background:var(--red);border-color:var(--red);color:var(--cream)" onclick="jbCommunity()">Journal your cook <span class="arr">&rarr;</span></button>
           <button class="btn outline" onclick="jbFreeWriteIn('community')">Free write</button>
         </div>
       </div>
@@ -12129,16 +12295,10 @@ function renderCommunity(){
         <button type="button" class="kg-own-link" id="kg-own-link" onclick="kgBuildOwn()">or build your own</button>
         <!-- Fewer buttons (Ms. Maz, Dec 23: "this is a lot of buttons!"): one big button, one quiet row; start over named, top right -->
         <div class="kg-brief" id="kg-brief" style="display:none">
-          <div class="kg-brief-top"><span class="kg-k">Your brief</span><button type="button" class="kg-reset" onclick="kgReset()">↺ Reset the table</button></div>
+          <span class="kg-k">Your brief</span>
           <p class="kg-line" id="kg-line"></p>
-          <button type="button" class="kg-q" id="kg-second" onclick="kgArmSecond()">+ Flip a second card</button>
-          <!-- In the order a cook does them (Ms. Maz, Dec 23: "no sense of chronology or hierarchy among the buttons"):
-               the numbering carries on from 1 · Roll the die and 2 · Pick a card; the last step is the one big button -->
-          <ol class="kg-steps">
-            <li class="kg-step"><span class="kg-order">3 · Before you cook</span><button type="button" class="btn outline small jr-addbrief" id="kg-addbrief" onclick="addPotluckBrief(this)">Add this to my PJ</button></li>
-            <li class="kg-step"><span class="kg-order">4 · While you cook</span><button type="button" class="btn outline small" onclick="kgFreeWrite()">Free write</button></li>
-            <li class="kg-step is-last"><span class="kg-order">5 · After you cook</span><button class="btn primary kg-go" onclick="kgShare()">Journal your cook <span class="arr">→</span></button></li>
-          </ol>
+          <!-- the navigation does the rest (Dec 23): Add this to my PJ and Journal your cook in the bar, Reset the table top right -->
+          <div class="kg-quiet"><button type="button" class="kg-q" id="kg-second" onclick="kgArmSecond()">+ Flip a second card</button><button type="button" class="kg-q" onclick="kgFreeWrite()">Free write</button></div>
         </div>
       </div>
       </aside>
@@ -12312,7 +12472,7 @@ function ckSaveToJournal(){
   renderJournal();
   const st = $("jr-status");
   if(st){ st.textContent = "Saved to your Process Journal.";
-    if(bkNeedsBackup()) st.insertAdjacentHTML("beforeend", ` <button type="button" class="jr-bk-link" onclick="exportBackup('journal')">⤓ Download a backup</button>`); }
+    if(typeof navPaint === "function") navPaint(); }
   if(id) pjGo(pjRefOf(id));                // the notebook opens at it
 }
 
@@ -12340,8 +12500,43 @@ async function previewCook(){
   el.scrollIntoView({behavior:"smooth", block:"nearest"});
 }
 let CK_FORM = null;
+/* The builder's card (Ms. Maz, Dec 23): what's in the form, as the card the PJ and Save the card make, drawn the same
+   way. Mirrors pjModel's mapping of a cook; a free write has no card and keeps the old post. */
+function jbSocModel(){
+  if(!JB_OPEN || !$("ck-room")) return null;
+  const v = ckFormValues(), n = Object.assign({}, (CK_ENTRY && NOTES[CK_ENTRY]) || {}, v), T = x=>String(x == null ? "" : x).trim();
+  if(ckIsFree(n) || !n.room) return null;
+  const d = CK_FORM || {}, dish = T(n.dish) || T(n.title), when = +n.when || Date.now();
+  const photo = { img:CK_PHOTO || null, f:d.focus || null, z:d.zoom || 1 };
+  const x = { id:"build:" + (CK_ENTRY || "new"), dish, title:dish, c:(n.concepts || []).slice(0, 2), t:when, when,
+              rows:[["The story behind the dish", T(n.story)]].filter(r=>r[1]), p:[photo] };
+  if(n.room === "kitchen" && n.bite) Object.assign(x, { room:"kitchen", type:"postcard", bite:true, insp:CK_INSP || null });
+  else if(n.room === "kitchen") Object.assign(x, { room:"kitchen", type:"postcard", insp:CK_INSP || null, from:T(n.inspoCap), to:T(ckKitchenOf(n.myName, "Kitchen")),
+              other: !!T(n.myName) && !pjIsMaz(n.myName), p:[{ img:CK_INSPO || null }, photo] });
+  else if(n.room === "community") Object.assign(x, { room:"community", type:"pola", insp:(CK_POTLUCK && CK_POTLUCK.insp) || (n.potluck && n.potluck.insp) || null });
+  else if(n.room === "competition"){ const br = T(n.brief); Object.assign(x, { room:"competition", type:"plate", title: br && br.length <= 34 ? br : dish, u:"" }); }
+  else { const at = /^(\d+)-([0-2])$/.exec(n.unit || ""), pc = at && ((CSC_EPISODES[at[1]] || {}).practice || {}).concept;
+    Object.assign(x, { room:"classroom", type:"slide", u: at ? `${pjUnitWord(at[1])}, ${PJ_LESSON[at[2]]}` : T(n.brief).length <= 44 ? T(n.brief) : "" });
+    if(at) Object.assign(x, { title: at[2] === "2" ? T((CHALLENGES[at[1]] || {}).q) || dish : dish, c: x.c.length || !pc ? x.c : [pc] }); }
+  return x;
+}
 async function ckFormRender(){
   const d = CK_FORM; if(!d) return;
+  const m = jbSocModel(), img0 = $("ck-post-img");
+  if(m){
+    CK_CAPTION = ($("ck-caption") && $("ck-caption").value) || ckCaption(d); CK_SHARE_TITLE = ckFr(d.room).name;
+    const cv = await socCanvas(m, "front", 1); d.frame = cv.ckFrame || null;
+    CK_BLOB = await new Promise(r=>{ try{ cv.toBlob(r, "image/jpeg", .92); }catch(e){ r(null); } });
+    if(CK_URL && CK_URL.startsWith("blob:")) URL.revokeObjectURL(CK_URL);
+    CK_URL = CK_BLOB ? URL.createObjectURL(CK_BLOB) : cv.toDataURL("image/jpeg", .92);
+    if(img0){ img0.src = CK_URL; img0.dataset.cw = cv.width; img0.dataset.ch = cv.height; img0.style.aspectRatio = cv.width + " / " + cv.height; img0.classList.add("is-card");
+      if(img0.parentElement && img0.parentElement.classList.contains("jr-post")) img0.parentElement.style.aspectRatio = cv.width + " / " + cv.height;
+      img0._ckCard = async()=>{ const mm = jbSocModel(); return mm ? socCanvas(mm, "front", .667) : ckPostCanvas(CK_FORM); };
+      img0.classList.toggle("ck-movable", !!(d.photo && !d.pair)); img0.classList.toggle("ck-tap", jbFrameEmpty()); }
+    return;
+  }
+  if(img0){ delete img0.dataset.cw; delete img0.dataset.ch; img0.style.aspectRatio = ""; img0.classList.remove("is-card"); img0._ckCard = null;
+    if(img0.parentElement && img0.parentElement.classList.contains("jr-post")) img0.parentElement.style.aspectRatio = ""; }
   CK_CAPTION = ($("ck-caption") && $("ck-caption").value) || ckCaption(d); CK_FILE = ckFileName(d); CK_SHARE_TITLE = ckFr(d.room).name;
   const cv = await ckPostCanvas(d); d.frame = cv.ckFrame || null;
   CK_BLOB = await new Promise(r=>{ try{ cv.toBlob(r, "image/png"); }catch(e){ r(null); } });
@@ -12492,7 +12687,7 @@ function ckBindMove(img, getD, finish){
   if(!img || img.dataset.ckMove) return; img.dataset.ckMove = "1"; img.draggable = false;
   const pts = new Map(); let g0 = null, busy = false, again = false, wheelT = 0;
   const live = ()=>{ const d = getD(); return d && d.photo && !d.pair && d.frame ? d : null; };
-  const scale = ()=>{ const r = img.getBoundingClientRect(); return Math.min(r.width/1080, r.height/1350) || 1; };
+  const scale = ()=>{ const r = img.getBoundingClientRect(); return Math.min(r.width/(+img.dataset.cw || 1080), r.height/(+img.dataset.ch || 1350)) || 1; };
   const span = d=>{ const f = d.frame, z = Math.max(1, d.zoom || 1)/f.z; return { sw:f.sw*z, sh:f.sh*z, w:f.w, h:f.h }; };
   const clampF = (d, f)=>{ const s = span(d), mx = Math.min(.5, s.w/2/s.sw), my = Math.min(.5, s.h/2/s.sh);
     return [Math.min(1 - mx, Math.max(mx, f[0])), Math.min(1 - my, Math.max(my, f[1]))]; };
@@ -12500,9 +12695,9 @@ function ckBindMove(img, getD, finish){
   const paint = async ()=>{
     if(busy){ again = true; return; } busy = true;
     try{
-      const d = getD(), cv = await ckPostCanvas(d); if(cv.ckFrame) d.frame = cv.ckFrame;
-      const q = document.createElement("canvas"); q.width = 720; q.height = 900;
-      q.getContext("2d").drawImage(cv, 0, 0, 720, 900); img.src = q.toDataURL("image/jpeg", .86);
+      const d = getD(), cv = img._ckCard ? await img._ckCard(d) : await ckPostCanvas(d); if(cv.ckFrame) d.frame = cv.ckFrame;
+      const q = document.createElement("canvas"); q.width = 720; q.height = Math.round(720 * cv.height / cv.width);
+      q.getContext("2d").drawImage(cv, 0, 0, q.width, q.height); img.src = q.toDataURL("image/jpeg", .86);
     }catch(e){}
     busy = false; if(again){ again = false; paint(); }
   };
