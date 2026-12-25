@@ -2294,7 +2294,7 @@ body.csm footer .big .serif-accent{ color:var(--red-dk); }
 .csm-slot-b:hover .csm-slot-pic img, .csm-slot-b:focus-visible .csm-slot-pic img{ transform:translateY(-2px); box-shadow:0 6px 16px rgba(31,30,27,.18); }
 .csm-r-competition .csm-slot-b:hover .csm-slot-pic img{ box-shadow:none; }
 .csm-outline{ display:block; border:1.5px solid #CFCEC8; border-radius:2px; box-sizing:border-box; }
-.csm-o-postcard{ width:72%; aspect-ratio:3/2; } .csm-o-slide{ width:72%; aspect-ratio:4/3; } .csm-o-plate{ width:56%; aspect-ratio:1; border-radius:50%; }
+.csm-o-postcard{ width:72%; aspect-ratio:3/2; } .csm-o-nb{ width:46%; aspect-ratio:4/5; } .csm-o-plate{ width:56%; aspect-ratio:1; border-radius:50%; }
 .csm-o-pola{ width:46%; aspect-ratio:27/32; padding:6% 6% 22%; } .csm-o-pola::after{ content:""; display:block; width:100%; height:100%; border:1px solid #E4E3DE; box-sizing:border-box; }
 .csm-slot-k{ display:flex; justify-content:space-between; align-items:baseline; gap:8px; }
 .csm-slot-room{ font:800 12px/1.2 "Hanken Grotesk",sans-serif; letter-spacing:.16em; text-transform:uppercase; color:var(--ink-soft); }
@@ -2394,6 +2394,10 @@ body.csc .csc-only{ display:block; }
 .nv-savebtn{ background:#FFFFFF; color:var(--nv-ink); border:1.5px solid var(--nv-c); }
 .nv-nextbtn{ background:var(--nv-c); color:var(--nv-fg); border:1px solid var(--nv-c); }
 .nv-savebtn:hover{ background:rgba(31,30,27,.04); } .nv-nextbtn:hover{ filter:brightness(.93); }
+.card-full{ margin:6px 0 0; font-size:13px; font-weight:700; line-height:1.4; color:#8E1F2B; }
+.ck-refl{ display:flex; flex-direction:column; gap:10px; } .ck-rf-h{ font-family:var(--font-label); font-size:12px; font-weight:800; letter-spacing:.14em; text-transform:uppercase; }
+.ck-rf-box{ display:flex; flex-direction:column; gap:10px; } .ck-rf-box .ck-rf-fw{ display:none; } .ck-rf-box.is-free .ck-rf-fw{ display:block; } .ck-rf-box.is-free .ck-rf-q{ display:none; }
+.ck-rf-f{ display:flex; flex-direction:column; gap:4px; } .ck-rf-f label{ font-size:13px; font-weight:700; } .ck-rf-f textarea{ width:100%; box-sizing:border-box; }
 .nv-nextbtn:disabled, .nv-savebtn:disabled{ opacity:.42; cursor:not-allowed; filter:none; }
 .nv-done{ min-height:44px; display:inline-flex; align-items:center; font:800 12.5px/1 "Hanken Grotesk",sans-serif; letter-spacing:.13em; text-transform:uppercase; color:var(--nv-ink); padding:0 6px; }
 body.has-nv-bar{ padding-bottom:84px; }
@@ -2956,28 +2960,56 @@ button.p-it{ cursor:pointer; } button.p-it:hover{ transform:rotate(0deg) transla
 .p-pg .kp-w.f-people, #pj-card .kp-w.f-people{ font-family:var(--p-hand); }
 /* the long stroke she finishes on, for an entry's last word; and her highlighter over "Next time" */
 .p-sw{ font-feature-settings:"swsh"; } .p-nxt{ position:relative; z-index:0; white-space:nowrap; } .p-nxt::before{ content:""; position:absolute; z-index:-1; left:-.25em; right:-.2em; bottom:.14em; height:.8em; background:var(--k1, var(--fr)); opacity:.38; -webkit-mask:var(--pj-swipe) 0 0/100% 100% no-repeat; mask:var(--pj-swipe) 0 0/100% 100% no-repeat; }
-.p-seal{ position:absolute; z-index:4; display:block; } .p-seal svg{ display:block; width:100%; } .p-seal.is-disc{ background:#fff; border-radius:50%; box-shadow:inset 0 0 0 .1em var(--p-ink); padding:.24em; }
+.p-seal{ position:absolute; z-index:4; display:block; } .p-seal svg{ display:block; width:100%; } .p-seal.is-disc{ background:#fff; border-radius:50%; box-shadow:inset 0 0 0 .1em var(--rk, var(--p-ink)); padding:.24em; }
 .p-fit{ --fs:1; }
 .p-blank .p-slt, .p-blank .p-rim{ opacity:.62; }
 .jr-build:not([data-room="classroom"]) .ck-c-only{ display:none; }
 /* Kitchen: a postcard */
 .p-postcard{ height:13.33em; } .p-postcard .p-front{ padding:.6em; } .p-pair{ display:grid; grid-template-columns:1fr 1fr; gap:.3em; height:100%; } .p-pair.is-one{ grid-template-columns:1fr; } .p-pw{ display:flex; height:100%; align-items:center; justify-content:center; font-size:1.35em; } .p-pw .kp-w{ color:var(--p-ink); }
-.p-stamp{ position:absolute; z-index:3; top:.95em; right:.95em; width:2.7em; height:3.35em; background:radial-gradient(circle at .27em .27em, transparent .16em, #fff .18em) -.27em -.27em/.54em .54em; } .p-stamp i{ position:absolute; inset:.27em; border:.09em solid var(--p-ink); background:#fff; display:flex; align-items:center; justify-content:center; } .p-stamp svg{ width:90%; } .p-stamp{ filter:drop-shadow(0 .06em .08em rgba(0,0,0,.3)); } .p-stamps{ position:absolute; z-index:4; top:0; right:0; display:flex; gap:.1em; align-items:flex-start; } .p-stamps .p-stamp{ position:relative; top:0; right:0; flex:none; } .p-bx{ position:absolute; top:1.1em; right:1.1em; width:2.2em; height:2.7em; border:.07em dashed var(--p-line); }
+.p-stamp{ position:absolute; z-index:3; top:.95em; right:.95em; width:2.7em; height:3.35em; background:radial-gradient(circle at .27em .27em, transparent .16em, #fff .18em) -.27em -.27em/.54em .54em; } .p-stamp i{ position:absolute; inset:.27em; border:.09em solid var(--rk, var(--p-ink)); background:#fff; display:flex; align-items:center; justify-content:center; } .p-stamp svg{ width:90%; } .p-stamp{ filter:drop-shadow(0 .06em .08em rgba(0,0,0,.3)); } .p-stamps{ position:absolute; z-index:4; top:0; right:0; display:flex; gap:.1em; align-items:flex-start; } .p-stamps .p-stamp{ position:relative; top:0; right:0; flex:none; } .p-bx{ position:absolute; top:1.1em; right:1.1em; width:2.2em; height:2.7em; border:.07em dashed var(--p-line); }
 .p-pcb{ padding:1.05em 1.15em; display:grid; grid-template-columns:minmax(0,1.12fr) minmax(0,1fr); grid-template-rows:minmax(0,1fr); } .p-msg{ border-right:.07em solid var(--p-ink); padding-right:1em; height:100%; overflow:hidden; display:block; } .p-msg .p-dn{ display:block; font-size:.8em; line-height:1.15; margin-bottom:.2em; } .p-msg .kp-w{ --ws:1; color:var(--p-ink); margin-bottom:.35em; line-height:1; } .p-msg .kp-w.f-times, .p-msg .kp-w.f-places{ font-size:1.05em; } .p-msg .kp-w.f-people{ font-size:1.3em; } .p-msg .kp-w.f-cultures{ font-size:1.3em; } .p-msg .kp-w.f-occasions{ font-size:.72em; } .p-msg .kp-w.f-flavors{ font-size:.8em; } .p-msg .p-tx{ display:block; font-size:calc(.88em * var(--fs)); line-height:1.3; }
 .p-to{ position:relative; padding-left:1em; display:flex; flex-direction:column; justify-content:flex-end; gap:.5em; } .p-to .p-day{ position:absolute; left:1.14em; top:4.5em; font-size:.88em; line-height:1.15; } .p-to b{ border-bottom:.07em solid var(--p-ink); display:flex; align-items:baseline; gap:.35em; font-weight:400; } .p-to b .p-lb{ font-size:.56em; } .p-to b .p-hand{ font-size:.86em; line-height:1.15; overflow-wrap:anywhere; }
-/* Classroom: a slide, and its progress report */
-.p-slide{ height:11.6em; } .p-sl{ display:grid; grid-template-rows:minmax(0,1fr); grid-template-columns:minmax(0,1.5fr) minmax(0,1fr); height:100%; padding:.6em; } .p-alt .p-sl{ grid-template-columns:minmax(0,1fr) minmax(0,1.5fr); } .p-alt .p-sl .p-ph{ order:2; } .p-slt{ position:relative; display:block; padding:.8em .5em .5em .75em; overflow:hidden; } .p-slt .p-b, .p-slt .p-hand{ font-family:var(--p-type); } .p-slt .p-b{ display:block; font-size:.74em; line-height:1.24; overflow-wrap:break-word; } .p-slt .p-b.is-long{ font-size:.72em; line-height:1.18; } .p-slt .p-b.is-xl{ font-size:.66em; line-height:1.14; } .p-slt .p-hand{ display:block; font-size:.605em; line-height:1.2; margin-bottom:.55em; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-.p-slide .p-front .p-seal{ width:3.1em; bottom:.75em; right:.8em; transform:rotate(-9deg); } .p-slide.p-alt .p-front .p-seal{ right:auto; left:1.1em; } .p-open .p-sl .p-ph, .p-blank .p-sl .p-ph{ border-right:.07em dashed var(--p-line); } .p-open.p-alt .p-sl .p-ph, .p-blank.p-alt .p-sl .p-ph{ border-right:0; border-left:.07em dashed var(--p-line); } .p-open .p-slt{ opacity:.62; }
-.p-rp{ padding:.66em 1.2em .72em; display:flex; flex-direction:column; } .p-rph{ display:block; flex:none; padding-right:4.6em; min-height:3.3em; } .p-rph .p-lb{ display:block; font-size:.5em; line-height:1.3; white-space:nowrap; } .p-rph .p-kick{ white-space:nowrap; overflow:hidden; text-overflow:ellipsis; } .p-rph .p-b{ display:block; font-size:.96em; line-height:1.06; margin:.02em 0 .1em; } .p-rp .p-seal{ width:4em; right:1em; top:.8em; transform:rotate(8deg); }
-.p-rpf{ flex:none; display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:1em; margin-top:.12em; } .p-rpf > span{ border-bottom:.06em solid var(--p-ink); white-space:nowrap; overflow:hidden; } .p-rpf .p-lb{ display:block; font-size:.48em; line-height:1.4; } .p-rpf .p-hand{ display:block; font-size:.8em; line-height:1.2; overflow:hidden; text-overflow:ellipsis; }
-.p-rpg{ flex:1 1 0; min-height:0; display:grid; grid-template-columns:repeat(var(--n), minmax(0,1fr)); gap:1em; margin-top:.24em; overflow:hidden; } .p-rpg .p-lb{ display:block; font-size:.48em; line-height:1.3; margin-bottom:.15em; } .p-rpg .p-tx{ display:block; font-size:calc(.88em * var(--fs)); line-height:1.12; }
+.p-pcf{ display:flex; flex-direction:column; height:100%; } .p-pcf > .p-pair, .p-pcf > .p-pw{ flex:1 1 0; min-height:0; height:auto; }
+.p-cs{ flex:none; display:flex; align-items:baseline; justify-content:space-between; gap:.6em; padding:.34em .15em 0; } .p-cs .p-hand{ min-width:0; font-size:1.02em; line-height:1.15; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; } .p-cs .p-lb{ flex:none; white-space:nowrap; }
+.p-msg > .p-kick, .p-msg > .p-ctx{ display:block; white-space:nowrap; line-height:1.4; } .p-msg > .p-ctx{ margin-bottom:.35em; }
+/* Classroom: a page torn out of a notebook (a lesson) and a blue book (a test) (Ms. Maz, Dec 25). Ruled paper, the margin line in the concept's color, the photo taped down */
+.p-nb{ height:25em; } .p-bb{ height:24.4em; } #pj-card.p-nb, #pj-card.p-bb{ --fr:#C6901F; }
+.p-nb:not(.p-blank):not(.p-open) .p-face::after, .p-bb:not(.p-blank):not(.p-open) .p-back::after{ display:none; } .p-bb:not(.p-blank):not(.p-open) .p-front::after{ inset:.5em; border:max(1px, .09em) solid var(--pm); }
+.p-nb .p-face, .p-bb .p-face{ --pm:var(--k1, #B9B6AE); --pr:color-mix(in srgb, var(--k2, var(--k1, #9C9A93)) 58%, #fff); background:#fff; }
+.p-nb .p-front{ background:linear-gradient(90deg, transparent 2.45em, var(--pm) 2.45em 2.55em, transparent 2.55em 2.7em, var(--pm) 2.7em 2.8em, transparent 2.8em) no-repeat, repeating-linear-gradient(180deg, transparent 0 1.2em, var(--pr) 1.2em 1.27em) 0 3.05em / 100% 100% no-repeat, #fff; }
+.p-nbk{ position:absolute; left:3.4em; right:1.15em; top:1.5em; display:block; text-align:right; } .p-nbk .p-lb{ white-space:nowrap; }
+.p-tpd{ position:absolute; z-index:1; display:block; left:3.55em; top:4.55em; width:14.7em; height:11.4em; padding:.34em; background:#fff; box-shadow:0 .06em .16em rgba(30,25,20,.32); transform:rotate(-1.4deg); } .p-tpd .p-ph{ width:100%; height:100%; }
+.p-tpd.is-open, .p-bb .p-tpd.is-open{ background:transparent; box-shadow:none; transform:none; } .p-tpd.is-open .p-ph{ box-shadow:inset 0 0 0 max(1px, .07em) var(--p-line); } .p-tpd.is-open .p-tape{ display:none; }
+.p-tape{ position:absolute; z-index:2; display:block; width:4.5em; height:1.15em; left:-1.55em; top:.2em; transform:rotate(-36deg); opacity:.86; background:repeating-linear-gradient(90deg, rgba(255,255,255,.22) 0 .16em, transparent .16em .44em), var(--k1, #E6DABB); clip-path:polygon(0 10%,3% 0,97% 0,100% 13%,97% 26%,100% 40%,97% 54%,100% 68%,97% 83%,100% 100%,3% 100%,0 87%,3% 74%,0 60%,3% 46%,0 32%,3% 19%); }
+.p-tape.is-r{ left:auto; right:-1.55em; transform:rotate(36deg); background:repeating-linear-gradient(90deg, rgba(255,255,255,.22) 0 .16em, transparent .16em .44em), var(--k2, var(--k1, #E6DABB)); }
+.p-nbd{ position:absolute; z-index:1; left:3.5em; right:4.7em; top:16.62em; display:block; } .p-nbd .p-hand{ display:block; font-size:1.45em; line-height:1.752; overflow-wrap:break-word; } .p-nbd.is-long .p-hand{ font-size:1.2em; line-height:2.117; } .p-nbd.is-xl .p-hand{ font-size:1em; line-height:1.27; }
+.p-nbd .p-ty, .p-bbl .p-ty{ display:block; font:400 .8em/1.55 var(--p-type); letter-spacing:-.02em; overflow-wrap:break-word; } .p-nbd .p-ty{ line-height:1.5875; padding-top:2.45em; }
+.p-nbd.is-big{ top:6.3em; right:2.2em; } .p-nbd.is-big .p-hand{ font-size:2em; line-height:1.27; } .p-nbd.is-big.is-long .p-hand{ font-size:1.6em; line-height:1.5875; } .p-nbd.is-big.is-xl .p-hand{ font-size:1.25em; line-height:1.016; }
+.p-nb .p-front .p-seal{ width:3.45em; right:.95em; bottom:1em; transform:rotate(-8deg); }
+.p-bb .p-front{ background:#fff; }
+.p-bbt{ position:absolute; left:1em; right:1em; top:1.3em; display:block; text-align:center; font:700 1.04em/1 var(--p-type); letter-spacing:.14em; text-transform:uppercase; color:var(--p-ink); } .p-bbt::after{ content:""; display:block; width:11.4em; height:.16em; margin:.42em auto 0; border-top:.07em solid var(--pr); border-bottom:.07em solid var(--pr); }
+.p-bb .p-tpd{ left:2.65em; top:4.3em; width:14em; height:10.5em; transform:rotate(1.2deg); }
+.p-bbl{ position:absolute; z-index:1; left:2.2em; right:2.2em; top:16.25em; height:6.3em; display:flex; flex-direction:column; justify-content:center; gap:.32em; padding:.5em 3.6em .5em .95em; background:#fff; box-shadow:inset 0 0 0 .08em var(--pm), 0 .04em .09em rgba(0,0,0,.16); }
+.p-bbl .p-hand{ display:block; font-size:1.32em; line-height:1.1; overflow-wrap:break-word; } .p-bbl.is-long .p-hand{ font-size:1.1em; } .p-bbl.is-xl .p-hand{ font-size:.92em; } .p-bbl .p-lb{ display:block; white-space:nowrap; }
+.p-bbl.is-big{ top:7em; height:10em; } .p-bbl.is-big .p-hand{ font-size:1.75em; } .p-bbl.is-big.is-long .p-hand{ font-size:1.4em; } .p-bbl.is-big.is-xl .p-hand{ font-size:1.15em; }
+.p-bb .p-front .p-seal{ width:3.5em; right:1.5em; top:17.65em; transform:rotate(9deg); } .p-bb .p-front .p-bbl.is-big ~ .p-seal{ top:13.5em; }
+.p-blank .p-nbk, .p-blank .p-nbd, .p-blank .p-bbt, .p-blank .p-bbl, .p-open .p-nbk, .p-open .p-nbd, .p-open .p-bbl{ opacity:.62; } .p-blank.p-bb .p-face, .p-open.p-bb .p-front{ box-shadow:none; } .p-blank .p-bbl, .p-open .p-bbl{ box-shadow:inset 0 0 0 max(1px, .07em) var(--p-line); background:transparent; }
+/* the back: the page turned over (its torn edge now on the right), the blue book opened; the header, then the writing on the lines */
+.p-nbb{ display:flex !important; flex-direction:column; padding:1.05em 0 .8em; }
+.p-nb .p-back{ --bl:1.3em; --br:3.25em; background:linear-gradient(270deg, transparent 2.45em, var(--pm) 2.45em 2.55em, transparent 2.55em 2.7em, var(--pm) 2.7em 2.8em, transparent 2.8em) no-repeat, #fff; }
+.p-bb .p-back{ --bl:3.3em; --br:1.2em; background:linear-gradient(90deg, transparent 2.45em, var(--pm) 2.45em 2.55em, transparent 2.55em 2.7em, var(--pm) 2.7em 2.8em, transparent 2.8em) no-repeat, #fff; }
+.p-bb .p-back::before{ content:""; position:absolute; z-index:3; left:.3em; top:22%; width:.24em; height:2.1em; border-radius:.08em; background:linear-gradient(90deg, #8E8C85, #CFCDC6 60%, #8E8C85); box-shadow:0 10.8em 0 0 #A3A19A; }
+.p-nbh{ position:relative; flex:none; display:block; margin:0 calc(var(--br) + 3.9em) .3em var(--bl); } .p-nbh > .p-lb{ display:block; line-height:1.4; white-space:nowrap; } .p-nbh .p-b{ display:block; font-size:1.2em; line-height:1.08; margin:.1em 0 .14em; overflow-wrap:break-word; }
+.p-nbb .p-seal{ width:3.5em; top:.85em; right:calc(var(--br) + .1em); transform:rotate(8deg); }
+.p-nbr{ position:relative; flex:1 1 0; min-height:0; display:block; overflow:hidden; padding:0 calc(var(--br) / (.86 * var(--fs))) 0 calc(var(--bl) / (.86 * var(--fs))); font-family:var(--p-hand); font-size:calc(.86em * var(--fs)); line-height:1.42em; background:repeating-linear-gradient(180deg, transparent 0 1.35em, var(--pr) 1.35em 1.42em) 0 -.32em; }
+.p-nbl{ display:block; } .p-nbl .p-lb{ font-size:.6em; line-height:0; margin-right:.4em; } .p-nbl .p-ty{ font-family:var(--p-type); font-size:.72em; line-height:0; letter-spacing:-.02em; }
 /* Competition: a plate. The dish on the front; the maker's mark and the scores underneath */
-.p-plate{ height:20em; } .p-plate .p-face{ border-radius:50%; } .p-plate .p-ph{ position:absolute; inset:1.9em; border-radius:50%; } .p-plate.p-open .p-face, .p-plate.p-blank .p-face{ box-shadow:inset 0 0 0 max(1.4px, .12em) var(--fr); } .p-rim{ position:absolute; inset:0; width:100%; height:100%; overflow:visible; } .p-plate .p-front .p-seal{ width:3.9em; left:50%; margin-left:-1.95em; bottom:-.55em; z-index:6; }
-.p-pb{ display:block; text-align:center; } .p-plate .p-pb::after{ inset:.62em; } .p-pbk{ position:absolute; z-index:5; top:4.9em; display:flex; font-size:.52em; } .p-pbk.is-l{ right:22.9em; } .p-pbk.is-r{ left:22.9em; } .p-pbk .p-tk + .p-tk{ margin-left:-.35em; } .p-pb .p-seal{ width:3.3em; left:50%; margin-left:-1.65em; top:1.1em; } .p-pbh{ position:absolute; left:2.4em; right:2.4em; top:4.45em; display:block; } .p-pbh > .p-b{ display:block; font-family:var(--p-brush); font-size:1.2em; line-height:1.1; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; } .p-pbh > .p-lb{ display:block; font-size:.56em; margin:.25em 0 .55em; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.p-plate{ height:20em; } .p-plate .p-face{ border-radius:50%; } .p-plate .p-ph{ position:absolute; inset:1.9em; border-radius:50%; } .p-plate.p-open .p-face, .p-plate.p-blank .p-face{ box-shadow:inset 0 0 0 max(1.4px, .12em) var(--fr); } .p-rim{ position:absolute; inset:0; width:100%; height:100%; overflow:visible; } .p-plate .p-front .p-seal{ width:3.9em; right:.8em; bottom:3.85em; z-index:6; } .p-pbh > .p-kick{ margin:0 0 .1em; }
+.p-pb{ display:block; text-align:center; } .p-plate .p-pb::after{ inset:.62em; } .p-pbk{ position:absolute; z-index:5; top:4.9em; display:flex; font-size:.52em; } .p-pbk.is-l{ right:22.9em; } .p-pbk.is-r{ left:22.9em; } .p-pbk .p-tk + .p-tk{ margin-left:-.35em; } .p-pb .p-seal{ width:2.9em; left:50%; margin-left:-1.45em; top:1em; } .p-pbh{ position:absolute; left:2.4em; right:2.4em; top:4.05em; display:block; } .p-pbh > .p-b{ display:block; font-family:var(--p-brush); font-size:1.2em; line-height:1.1; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; } .p-pbh > .p-lb{ display:block; font-size:.56em; margin:.25em 0 .55em; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
 .p-st{ display:grid; grid-template-columns:1fr auto; gap:.8em; align-items:center; border-top:.06em solid var(--p-ink); padding:.15em 0; text-align:left; } .p-st .p-lb{ font-size:.58em; line-height:1.4; } .p-st i{ font-style:normal; font-size:.86em; line-height:1.1; letter-spacing:.06em; } .p-st .p-hand{ font-size:1.1em; line-height:1; } .p-st:last-of-type{ border-bottom:.06em solid var(--p-ink); }
-.p-nts{ position:absolute; left:0; right:0; top:12.7em; height:6.1em; overflow:hidden; display:block; } .p-nts.is-top{ top:6.6em; height:12.2em; } .p-nts > u{ float:left; width:50%; height:100%; text-decoration:none; } .p-nts > u + u{ float:right; } .p-nt{ display:block; line-height:1.12; margin-top:.2em; font-size:calc(1em * var(--fs)); text-wrap:balance; } .p-nt .p-lb{ font-size:.6em; margin-right:.5em; } .p-nt .p-tx{ font-size:.88em; }
+.p-nts{ position:absolute; left:0; right:0; top:13em; height:5.85em; overflow:hidden; display:block; } .p-nts.is-top{ top:6.6em; height:12.2em; } .p-nts > u{ float:left; width:50%; height:100%; text-decoration:none; } .p-nts > u + u{ float:right; } .p-nt{ display:block; line-height:1.12; margin-top:.2em; font-size:calc(1em * var(--fs)); text-wrap:balance; } .p-nt .p-lb{ font-size:.6em; margin-right:.5em; } .p-nt .p-tx{ font-size:.88em; }
 /* Community: a polaroid on the board. A free write: a note */
-.p-pola{ height:24em; } .p-pola .p-front{ padding:.85em .85em 0; } .p-pola .p-ph{ height:18.5em; } .p-po{ display:block; padding:.42em .15em 0; } .p-po .p-hand{ display:block; font-family:var(--p-brush); font-size:1.62em; line-height:1.12; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; } .p-po .p-s{ display:block; font:400 .98em/1.2 var(--p-type); margin-top:.15em; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; } .p-pola .p-seal, .p-note .p-seal{ width:3.1em; left:50%; margin-left:-1.55em; top:-1.5em; box-shadow:inset 0 0 0 .1em var(--p-ink), 0 .12em .16em rgba(0,0,0,.2); }
+.p-pola{ height:24em; } .p-pola .p-front{ padding:.85em .85em 0; } .p-pola .p-ph{ height:18.5em; } .p-po{ display:block; padding:.42em .15em 0; } .p-po .p-hand{ display:block; font-family:var(--p-brush); font-size:1.62em; line-height:1.12; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; } .p-po .p-s{ display:block; font:400 .98em/1.2 var(--p-type); margin-top:.15em; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; } .p-pb2 > .p-kick{ margin:0 0 .2em; } .p-pola .p-pb2 .p-bx2{ height:14.5em; } .p-pola .p-seal, .p-note .p-seal{ width:3.1em; left:50%; margin-left:-1.55em; top:-1.5em; box-shadow:inset 0 0 0 .1em var(--rk, var(--p-ink)), 0 .12em .16em rgba(0,0,0,.2); }
 .p-open.p-pola .p-ph, .p-blank.p-pola .p-ph{ border:.07em solid var(--p-line); }
 .p-pb2{ padding:2.3em 1.5em 1em; } .p-pb2 .p-b{ display:block; font-size:1.5em; line-height:1.1; } .p-pola .p-pb2 .p-b{ font-family:var(--p-brush); font-size:1.4em; } .p-pb2 .p-lb{ display:block; font-size:.72em; line-height:1.4; margin:.35em 0 .75em; white-space:nowrap; } .p-pb2 .p-bx2{ display:block; height:15.4em; overflow:hidden; } .p-pb2 .p-tx{ display:block; font-size:calc(1.34em * var(--fs)); line-height:1.32; }
 .p-note{ height:12.4em; } .p-note .p-front{ box-shadow:inset 0 0 0 .1em var(--p-ink); padding:1.5em 1.1em .8em; display:grid; grid-template-columns:minmax(0,1fr); gap:1em; } .p-note.has-ph .p-front{ grid-template-columns:minmax(0,1fr) 8em; } .p-note .p-nx{ display:block; overflow:hidden; height:100%; } .p-note .p-nx .p-b{ display:block; font-size:1.2em; line-height:1.15; margin-bottom:.35em; } .p-note .p-nx .p-hand{ display:block; font-size:1.02em; line-height:1.28; } .p-note .p-ph{ height:100%; } .p-note .p-back{ box-shadow:inset 0 0 0 .1em var(--p-ink); } .p-note .p-pb2{ padding:1.7em 1.2em .7em; } .p-note .p-bx2{ height:7em; } .p-note .p-pb2 .p-b{ font-size:1.15em; } .p-note .p-pb2 .p-lb{ font-size:.6em; margin:.2em 0 .45em; } .p-note .p-pb2 .p-tx{ font-size:calc(1.05em * var(--fs)); }
@@ -4600,23 +4632,23 @@ function lessonPhases(i, li, isTest){
               <div class="rf-field">
                 <label class="rf-flabel">The story behind the dish</label>
                 <p class="rf-prompt">A good story has a setting, characters, and action, which one was the focus of your narrative and how did you connect it to the dish you made?</p>
-                <textarea placeholder="Tell the story you were trying to tell with this plate." oninput="reflSet(${i},${li},'story',this.value)" aria-label="Story behind the dish">${esc(reflField(i,li,'story'))}</textarea>
+                <textarea placeholder="Tell the story you were trying to tell with this plate." data-fit="refl" data-fit-args="${i},${li},story" oninput="reflSetFit(this,${i},${li},'story')" aria-label="Story behind the dish">${esc(reflField(i,li,'story'))}</textarea>
               </div>
               ${rfModeSwitch(`reflMode(${i},${li},'')`, `reflMode(${i},${li},'free')`, reflField(i,li,'mode') === 'free', "Achievements · Targets")}
               <div class="rf-free rf-field">
-                <textarea oninput="reflSet(${i},${li},'free',this.value)" aria-label="Free write">${esc(reflField(i,li,'free'))}</textarea>
+                <textarea data-fit="refl" data-fit-args="${i},${li},free" oninput="reflSetFit(this,${i},${li},'free')" aria-label="Free write">${esc(reflField(i,li,'free'))}</textarea>
               </div>
               <div class="rf-assess">
               <div class="rf-field-row">
                 <div class="rf-field rf-achieve">
                   <label class="rf-flabel">${SSC_ICON.achievement} Achievements</label>
                   <p class="rf-prompt">What worked that you want to maintain?</p>
-                  <textarea placeholder="What went well this time?" oninput="reflSet(${i},${li},'achieve',this.value)" aria-label="Achievements">${esc(reflField(i,li,'achieve'))}</textarea>
+                  <textarea placeholder="What went well this time?" data-fit="refl" data-fit-args="${i},${li},achieve" oninput="reflSetFit(this,${i},${li},'achieve')" aria-label="Achievements">${esc(reflField(i,li,'achieve'))}</textarea>
                 </div>
                 <div class="rf-field rf-target">
                   <label class="rf-flabel">${SSC_ICON.target} Targets</label>
                   <p class="rf-prompt">What do you need to work on to improve?</p>
-                  <textarea placeholder="What will you focus on next time?" oninput="reflSet(${i},${li},'target',this.value)" aria-label="Targets">${esc(reflField(i,li,'target'))}</textarea>
+                  <textarea placeholder="What will you focus on next time?" data-fit="refl" data-fit-args="${i},${li},target" oninput="reflSetFit(this,${i},${li},'target')" aria-label="Targets">${esc(reflField(i,li,'target'))}</textarea>
                 </div>
               </div>
               <div class="rate-row">
@@ -8924,19 +8956,19 @@ function renderTaste(){
               <span class="rf-k" style="display:block;margin-bottom:8px">✎ Tasting Notes</span>
               ${rfModeSwitch(`evalMode(${pi},'')`, `evalMode(${pi},'free')`, false, "Stop · Start · Continue")}
               <p class="ssc-lede">What do you want to do differently next challenge?</p>
-              <div class="ssc-free"><textarea oninput="evalState[${pi}].free=this.value" aria-label="${esc(p.name)} free write"></textarea></div>
+              <div class="ssc-free"><textarea data-fit="eval" data-fit-args="${pi},free" oninput="evalFit(this,${pi},'free')" aria-label="${esc(p.name)} free write"></textarea></div>
               <div class="ssc-grid">
                 <div class="ssc-box ssc-stop">
                   <label>${SSC_ICON.stop} Stop</label>
-                  <textarea placeholder="What got in the way? What will you leave behind?" oninput="evalState[${pi}].stop=this.value" aria-label="${esc(p.name)} stop"></textarea>
+                  <textarea placeholder="What got in the way? What will you leave behind?" data-fit="eval" data-fit-args="${pi},stop" oninput="evalFit(this,${pi},'stop')" aria-label="${esc(p.name)} stop"></textarea>
                 </div>
                 <div class="ssc-box ssc-start">
                   <label>${SSC_ICON.start} Start</label>
-                  <textarea placeholder="What's one new thing you want to try?" oninput="evalState[${pi}].start=this.value" aria-label="${esc(p.name)} start"></textarea>
+                  <textarea placeholder="What's one new thing you want to try?" data-fit="eval" data-fit-args="${pi},start" oninput="evalFit(this,${pi},'start')" aria-label="${esc(p.name)} start"></textarea>
                 </div>
                 <div class="ssc-box ssc-continue">
                   <label>${SSC_ICON.cont} Continue</label>
-                  <textarea placeholder="What worked that you want to keep doing?" oninput="evalState[${pi}].cont=this.value" aria-label="${esc(p.name)} continue"></textarea>
+                  <textarea placeholder="What worked that you want to keep doing?" data-fit="eval" data-fit-args="${pi},cont" oninput="evalFit(this,${pi},'cont')" aria-label="${esc(p.name)} continue"></textarea>
                 </div>
               </div>
             </div>
@@ -9883,10 +9915,10 @@ function pjModel(){
     ep.levels.forEach((lv, li)=>reflAttempts(ch, li).forEach(rkey=>{          // every cook of the lesson: a second cook starts the unit's next page
       const slot = { g:"unit-" + ch, i:Math.min(li, 2) }, u = `Unit ${Number(ep.ep)}, ${lv.test ? "Unit Test" : "Lesson " + (li + 1)}`, b = jrBriefFor("refl", rkey);
       const c = ep.practice && ep.practice.concept ? [ep.practice.concept] : [];
-      if(!journalReflectionHas(rkey)){ if(b) add("note", b.id, b.when, { room:"classroom", type:"slide", open:true, slot, u, title:T(b.card && b.card.line) || T(lv.dish), c }); return; }
+      if(!journalReflectionHas(rkey)){ if(b) add("note", b.id, b.when, { room:"classroom", type:pjClassType(lv.test), open:true, slot, u, title:T(b.card && b.card.line) || T(lv.dish), c }); return; }
       const o = reflAt(rkey), n = jrLinkedNote("refl", rkey), dish = T(n && n.dish) || T(o.dish) || T(lv.dish), rate = o.mode !== "free" && RATES[rkey];
       const pk = photo(n, rkey);
-      add("refl", rkey, b ? jrFirst(b.when, o._t) : o._t, { room:"classroom", type:"slide", slot, u, dish, title: lv.test ? T((CHALLENGES[ch] || {}).q) || dish : dish,
+      add("refl", rkey, b ? jrFirst(b.when, o._t) : o._t, { room:"classroom", type:pjClassType(lv.test), slot, u, dish, title: lv.test ? T((CHALLENGES[ch] || {}).q) || dish : dish,
         c: n && (n.concepts || []).length ? n.concepts.slice(0, 2) : c, p: ph(pk, n), link:T(n && n.link), act:Math.max(+o._t || 0, n ? +n.edited || 0 : 0), brief:!!b,
         rows: rows([story({ story: T(n && n.story) || o.story })].concat(o.mode === "free" ? [["Free write", o.free]] : [["Achievements", o.achieve], ["Targets", o.target]])), rate: rate ? RATE_LABEL[rate] : "" });
     }));
@@ -9896,7 +9928,7 @@ function pjModel(){
     const e = JOURNAL[k], comp = e.source === "competition", ps = e.players && e.players.length ? e.players : [{}], b = jrBriefFor("score", k), test = /^test-(\d+)-/.exec(k), ep = /^(.*)-ch(\d+)$/.exec(k);
     ps.forEach((pl, pi)=>{
       const lns = jrLinkedNotes("score", k), n = lns.find(x=>(x.from.player || 0) === pi) || (ps.length === 1 ? lns[0] : null), pk = photo(n, pl.photoKey), dish = T(n && n.dish) || T(pl.dish);
-      const x = { room: comp ? "competition" : "classroom", type: comp ? "plate" : "slide", pi, dish, c:(e.concepts || []).slice(0, 2), p: ph(pk, n), link:T(n && n.link), who: ps.length > 1 ? T(pl.name) : "", other: ps.length > 1 && pi !== pjOwnCook(ps), brief:!!b,
+      const x = { room: comp ? "competition" : "classroom", type: comp ? "plate" : pjClassType(true), pi, dish, theme:T(e.theme), c:(e.concepts || []).slice(0, 2), p: ph(pk, n), link:T(n && n.link), who: ps.length > 1 ? T(pl.name) : "", other: ps.length > 1 && pi !== pjOwnCook(ps), brief:!!b,
         act:Math.max(+e.when || 0, n ? +n.edited || 0 : 0),
         rows: rows((pl.mode === "free" ? [["Free write", pl.free]] : [["Stop", pl.stop], ["Start", pl.start], ["Continue", pl.cont]]).concat([story(n)])) };
       if(comp) Object.assign(x, { title:T(e.theme) || dish || T(e.chLabel), u:T(e.chLabel), slot: ep ? { g:"season-" + ep[1] + "-" + pi, i:Math.min(+ep[2], 2) } : null,
@@ -9917,7 +9949,7 @@ function pjModel(){
       if(n.room === "competition") add("note", n.id, n.when, Object.assign(x, { room:"competition", type:"plate", insp:((cd.dice || [])[0] || {}).id || null, slot: ep ? { g:"season-" + ep[1] + "-0", i:Math.min(+ep[2], 2) } : null }));
       else if(n.room === "kitchen") add("note", n.id, n.when, Object.assign(x, { room:"kitchen", type:"postcard", insp:((cd.dice || [])[0] || {}).id || null, cap:ckKitchenCap(n.credit, ""), p:[{ k: has(n.photoKey) ? n.photoKey : null }, { k:null }] }));
       else if(n.room === "community") add("note", n.id, n.when, Object.assign(x, { room:"community", type:"pola", insp:cd.insp || null, dish:"" }));
-      else add("note", n.id, n.when, Object.assign(x, { room:"classroom", type:"slide", slot: test ? { g:"unit-" + test[1], i:2 } : null }));
+      else add("note", n.id, n.when, Object.assign(x, { room:"classroom", type:pjClassType(!!test || s.kind === "score"), slot: test ? { g:"unit-" + test[1], i:2 } : null }));
       return;
     }
     if(n.kind !== "cook" && n.kind !== "free") return;
@@ -9933,7 +9965,7 @@ function pjModel(){
     else if(n.room === "community") Object.assign(x, { room:"community", type:"pola", insp:(n.potluck && n.potluck.insp) || null });
     else if(n.room === "competition"){ const br = T(n.brief); Object.assign(x, { room:"competition", type:"plate", title: br && br.length <= 34 ? br : T(n.dish), u:"" }); }
     else { const at = /^(\d+)-([0-2])$/.exec(n.unit || ""), pc = at && ((CSC_EPISODES[at[1]] || {}).practice || {}).concept;
-      Object.assign(x, { room:"classroom", type:"slide", u: at ? `${pjUnitWord(at[1])}, ${PJ_LESSON[at[2]]}` : T(n.brief).length <= 44 ? T(n.brief) : "" });
+      Object.assign(x, { room:"classroom", type:pjClassType(!!at && at[2] === "2"), u: at ? `${pjUnitWord(at[1])}, ${PJ_LESSON[at[2]]}` : T(n.brief).length <= 44 ? T(n.brief) : "" });
       if(at) Object.assign(x, { slot:{ g:"unit-" + at[1], i:+at[2] }, title: at[2] === "2" ? T((CHALLENGES[at[1]] || {}).q) || x.title : x.title, c: x.c.length || !pc ? x.c : [pc] }); }
     add("note", n.id, when, x);
   });
@@ -9960,7 +9992,9 @@ function pjPages(model, o){
         let k = m.slot.g;                                       // a Classroom lesson cooked again goes on the unit's next page, as Kitchen's second set of six does
         if(room === "classroom") for(let n = 2; groups.has(k) && groups.get(k).s[m.slot.i]; n++) k = m.slot.g + "#" + n;
         const g = groups.get(k) || groups.set(k, { t:m.t, s:[] }).get(k); if(g.s[m.slot.i]) loose.push(m); else g.s[m.slot.i] = m; });
-      groups.forEach((g, k)=>ps.push({ t:g.t, items:[0, 1, 2].map(i=>g.s[i] ? { m:g.s[i] } : Object.assign({ blank: room === "classroom" ? "slide" : "plate" }, room === "classroom" ? pjUnitPlace(k.split("#")[0], i) : pjEpPlace(g.s, i))) }));
+      if(room === "competition") groups.forEach(g=>{ const n = [0, 1, 2].find(i=>!g.s[i] || g.s[i].open); if(n !== undefined && g.s[n]) g.s[n].next = true; g.next = n; });
+      groups.forEach((g, k)=>ps.push({ t:g.t, items:[0, 1, 2].map(i=>g.s[i] ? { m:g.s[i] } : Object.assign({ blank: room === "classroom" ? pjClassType(i === 2) : "plate", next: room === "competition" && g.next === i }, room === "classroom" ? pjUnitPlace(k.split("#")[0], i) : pjEpPlace(g.s, i))) }));
+      if(room === "competition") loose.forEach(m=>{ if(m.open) m.next = true; });                 // a plate on its own is the next one up
       ps = ps.concat(chunk(loose)).sort((a, b)=>a.t - b.t);
     }
     if(ps.length % 2) ps.push({ items:[] });
@@ -9988,8 +10022,9 @@ function pjEpPlace(set, i){                      // one concept pair for the sea
 /* ---- drawing ---- */
 const pjRnd = s=>()=>(s = (s * 16807) % 2147483647) / 2147483647, pjSeed = str=>jrHash(String(str)) % 9973 + 1;
 let PJ_RID = 0;
-function pjRoundel(arch){ const id = "pr" + (PJ_RID++); return `<svg viewBox="8 6 184 178" fill="#1B1A19" aria-hidden="true"><circle cx="100" cy="96" r="82" fill="none" stroke="#1B1A19" stroke-width="5" stroke-linecap="round" stroke-dasharray="415 100" stroke-dashoffset="-50" transform="rotate(90 100 96)"/><path id="${id}" d="M44 159A82 82 0 0 0 156 159" fill="none"/><g text-anchor="middle" style="font-family:'Lobster',cursive;font-size:41px"><text x="100" y="92">Cooking</text><text x="100" y="127">Show</text></g><text style="font-family:'Hanken Grotesk',sans-serif;font-weight:800;font-size:12px;letter-spacing:2px"><textPath href="#${id}" startOffset="50%" text-anchor="middle">${arch}</textPath></text></svg>`; }
-const pjSeal = (arch, disc)=>`<span class="p-seal${disc ? " is-disc" : ""}">${pjRoundel(arch)}</span>`, pjPostage = ()=>`<span class="p-stamp"><i>${pjRoundel("KITCHEN")}</i></span>`;
+const PJ_INK = { KITCHEN:"#3E8C5C", CLASSROOM:"#8E6A16", COMPETITION:"#3F66B0", COMMUNITY:"#C73E63" };
+function pjRoundel(arch){ const id = "pr" + (PJ_RID++), k = PJ_INK[arch] || "#1B1A19"; return `<svg viewBox="8 6 184 178" fill="${k}" aria-hidden="true"><circle cx="100" cy="96" r="82" fill="none" stroke="${k}" stroke-width="5" stroke-linecap="round" stroke-dasharray="415 100" stroke-dashoffset="-50" transform="rotate(90 100 96)"/><path id="${id}" d="M44 159A82 82 0 0 0 156 159" fill="none"/><g text-anchor="middle" style="font-family:'Lobster',cursive;font-size:41px"><text x="100" y="92">Cooking</text><text x="100" y="127">Show</text></g><text style="font-family:'Hanken Grotesk',sans-serif;font-weight:800;font-size:12px;letter-spacing:2px"><textPath href="#${id}" startOffset="50%" text-anchor="middle">${arch}</textPath></text></svg>`; }
+const pjSeal = (arch, disc)=>`<span class="p-seal${disc ? " is-disc" : ""}" style="--rk:${PJ_INK[arch] || "#1B1A19"}">${pjRoundel(arch)}</span>`, pjPostage = ()=>`<span class="p-stamp" style="--rk:${PJ_INK.KITCHEN}"><i>${pjRoundel("KITCHEN")}</i></span>`;
 // thin paper, cut by hand, in the color of the franchise; the line inside it is the color of the concept (two concepts share it: the first along the top and left, the second along the right and bottom)
 function pjLoose(seed, k = 1.5){ const q = pjRnd(seed * 7919 + 11), j = ()=>(q() * k).toFixed(2), J = ()=>(100 - q() * k).toFixed(2); return `polygon(${j()}% ${j()}%,${(38 + q() * 24).toFixed(1)}% ${(q() * k * .5).toFixed(2)}%,${J()}% ${j()}%,${(100 - q() * k * .4).toFixed(2)}% ${(40 + q() * 20).toFixed(1)}%,${J()}% ${J()}%,${(40 + q() * 20).toFixed(1)}% ${(100 - q() * k * .5).toFixed(2)}%,${j()}% ${J()}%)`; }
 function pjRound(seed){ const q = pjRnd(seed * 4729 + 5), n = 22; return `polygon(${Array.from({ length:n }, (_, k)=>{ const a = 2 * Math.PI * k / n, r = 49.2 + q() * .8; return `${(50 + r * Math.cos(a)).toFixed(2)}% ${(50 + r * Math.sin(a)).toFixed(2)}%`; }).join(",")})`; }
@@ -9998,7 +10033,7 @@ function pjMats(m){
   const cut = m.type === "plate" ? pjRound : pjLoose, t = .5;
   return `<span class="p-mats"><i style="inset:-${t}em -${t * 1.15}em -${t * 1.05}em -${t}em;clip-path:${cut(pjSeed(m.id))}"></i></span>`;
 }
-function pjLine(m){ const cs = m.open || m.type === "note" ? [] : (m.c || []).map(concept).filter(Boolean); return cs.length ? ` style="--k1:${cs[0].color};--k2:${(cs[1] || cs[0]).color}"` : ""; }
+function pjLine(m){ const cs = (m.open && !pjIsBook(m.type)) || m.type === "note" ? [] : (m.c || []).map(concept).filter(Boolean); return cs.length ? ` style="--k1:${cs[0].color};--k2:${(cs[1] || cs[0]).color}"` : ""; }
 const PJ_FONT = ["700 74px 'Playfair Display',serif", "400 72px Anton,sans-serif", "400 60px Bungee,sans-serif", "400 78px Lobster,cursive", "600 74px Outfit,sans-serif", "700 78px 'Courier New',monospace"], PJ_WIDE = { M:18, W:22, I:-26, O:4 };
 function pjTitle(name, seed){   // cut-out letters, in line
   const q = pjRnd(seed * 31337 + 3), z = k=>(q() - .5) * k; let x = 4;
@@ -10039,9 +10074,9 @@ const PJ_ART = {
 };
 const PJ_QM = `<svg class="p-rim p-pen" viewBox="0 0 200 200"><path d="M84 78c2-22 38-24 38 0 0 17-20 16-20 36M62 66c1-9 15-9 14 1-1 6-7 6-7 13M133 118c1-10 16-9 15 1-1 7-8 7-8 14"/><circle cx="69" cy="70" r="19"/>${pjDots([[102, 129, 3.4], [69, 86.500, 2], [140, 140, 2.4]])}</svg>`;
 const PJ_ARROW = pjDraw("0 0 100 44", `<path d="M4 12C26 40 62 42 92 24M92 24l-15 0M92 24l-9 13"/>`);
-function pjRim(top, low){
+function pjRim(top, low, typed){
   const a = "pa" + (PJ_RID++), b = "pb" + (PJ_RID++), f = (t, base, n)=>(base * Math.min(1, n / Math.max(1, t.length))).toFixed(2);
-  return `<svg class="p-rim" viewBox="0 0 200 200" fill="#1B1A19" aria-hidden="true"><path id="${a}" d="M13.4 100A86.6 86.6 0 0 1 186.6 100" fill="none"/><path id="${b}" d="M4.8 100A95.2 95.2 0 0 0 195.2 100" fill="none"/><text style="font-family:var(--p-brush);font-size:${f(top, 12.5, 30)}px;letter-spacing:1.5px"><textPath href="#${a}" startOffset="50%" text-anchor="middle">${esc(top)}</textPath></text><text style="font-family:var(--p-brush);font-size:${f(low, 11, 26)}px;letter-spacing:.3px"><textPath href="#${b}" startOffset="50%" text-anchor="middle">${esc(low)}</textPath></text></svg>`;
+  return `<svg class="p-rim" viewBox="0 0 200 200" fill="#1B1A19" aria-hidden="true"><path id="${a}" d="M13.4 100A86.6 86.6 0 0 1 186.6 100" fill="none"/><path id="${b}" d="M4.8 100A95.2 95.2 0 0 0 195.2 100" fill="none"/><text style="font-family:var(--p-brush);font-size:${f(top, 12.5, 30)}px;letter-spacing:1.5px"><textPath href="#${a}" startOffset="50%" text-anchor="middle">${esc(top)}</textPath></text><text style="${typed ? `font-family:var(--p-type);font-size:${f(low, 7.4, 30)}px;letter-spacing:1px` : `font-family:var(--p-brush);font-size:${f(low, 11, 26)}px;letter-spacing:.3px`}"><textPath href="#${b}" startOffset="50%" text-anchor="middle">${esc(low)}</textPath></text></svg>`;
 }
 const pjIcon = (c, fg, bg)=>`<svg viewBox="0 0 48 48" aria-hidden="true">${(ICONS[c.id] || ICONS[c.dood] || (()=>""))(fg, bg)}</svg>`;
 const pjCon = id=>{ const c = concept(id); return c ? `<span class="p-con"><span class="p-chip" style="--c:${c.color}">${pjIcon(c, c.fg || "#FBF7EE", c.color)}</span>${esc(c.name)}</span>` : ""; };
@@ -10086,46 +10121,90 @@ const PJ_ARC = [12.7, 6.6].map((y0, k)=>{ const h = k ? 12.2 : 6.1, R = 8.75, pt
   return [`polygon(0 0,${pts.map(p=>`${p[0].toFixed(1)}% ${p[1].toFixed(1)}%`).join(",")},0 100%)`, `polygon(100% 0,${pts.map(p=>`${(100 - p[0]).toFixed(1)}% ${p[1].toFixed(1)}%`).join(",")},100% 100%)`]; });
 const pjLong = t=>{ const n = String(t || "").length; return n > 70 ? " is-xl" : n > 46 ? " is-long" : ""; };
 // the lesson a slide belongs to: its rank, its skill and its flavor go on the progress report
+/* A Classroom entry is a page torn out of a notebook for a lesson, and a blue book for a test: a unit test, a season
+   challenge, the finale (Ms. Maz, Dec 25: "the classroom PJ entries should be pages torn out of a notebook (lessons) and
+   blue book exam (tests, finale)"; "Lesson 1 & 2 … are notebook pages. Unit Test … would be a bluebook page") */
+function pjClassType(test){ return test ? "bb" : "nb"; }
+const pjIsBook = t=>t === "nb" || t === "bb";
 function pjLesson(m){ const g = m.slot && /^unit-(\d+)$/.exec(m.slot.g); return (g && ((CSC_EPISODES[g[1]] || {}).levels || [])[m.slot.i]) || {}; }
+/* The same three things on the front of every card, the dish, the franchise and the date, and on every back the same
+   again with one line of game context, in the same place (Ms. Maz, Dec 25: "the most important things are probably the
+   date, dish, and franchise"; "none of the info is consistent") */
+const PJ_FR = { kitchen:"Kitchen", classroom:"Classroom", competition:"Competition", community:"Community", free:"Free write" };
+function pjDayEn(m){ const t = pjDayMs(m.day) || +m.t || +m.when || 0; return t ? new Date(t).toLocaleDateString("en-US", { month:"short", day:"numeric", year:"numeric" }) : ""; }
+function pjInfo(m){
+  const T = v=>String(v == null ? "" : v).trim(), it = m.insp && cv2Type(m.insp), w = it ? it.label : "", dish = T(m.dish) || T(m.title), day = pjDayEn(m);
+  let game = [];
+  if(m.type === "postcard") game = [m.bite ? "Small Bite" : "", w];
+  else if(m.type === "pola") game = ["Potluck of the Draw", w];
+  else if(m.type === "plate") game = [T(m.u), T(m.theme) || (T(m.title) !== dish ? T(m.title) : "")];
+  else if(m.room === "classroom") game = T(m.u).split(/,\s*/).concat([T(m.theme), T(pjLesson(m).brigade)]);
+  game = game.concat([T(m.who)]).filter(Boolean);
+  return { dish, day, fr:PJ_FR[m.room] || "", top:[PJ_FR[m.room] || "", day].filter(Boolean).join(" \u00b7 "), game:game.join(" \u00b7 ") };
+}
+// what's written on a notebook page or in a blue book: the lesson's own lines (typed), the rank, then the cook's words
+function pjClassRows(m){
+  const T = v=>String(v == null ? "" : v).trim(), lv = pjLesson(m), dish = T(m.dish) || T(m.title), q = T(m.title) !== dish ? T(m.title) : "";
+  return [["Technical skill", T(lv.tech), 1], ["Flavor profile", T(lv.flavor), 1], ["The challenge", q, 1], ["Rank", T(m.rate)]].filter(r=>r[1]).concat(m.rows);
+}
+// a page torn out along its left edge (on its back, the right)
+function pjTorn(seed, back){
+  const q = pjRnd(seed * 3571 + 7), n = 46, pts = [];
+  for(let k = 0; k <= n; k++){ const y = k / n * 100, tab = k % 4 === 1 || k % 4 === 2, x = (tab ? 1.1 + q() * 1.1 : q() * .9); pts.push([x, y]); }
+  const X = x=>(back ? 100 - x : x).toFixed(2) + "%", edge = pts.map(p=>`${X(p[0])} ${p[1].toFixed(2)}%`);
+  return back ? `polygon(0 0,${edge.join(",")},0 100%)` : `polygon(${edge.join(",")},100% 100%,100% 0)`;
+}
+// a photo taped down: a strip in each concept's colour
+const pjTaped = (p, open)=>`<span class="p-tpd${open ? " is-open" : ""}">${pjPh(p)}<i class="p-tape"></i><i class="p-tape is-r"></i></span>`;
+const pjDishCls = t=>{ const n = String(t || "").length; return n > 44 ? " is-xl" : n > 24 ? " is-long" : ""; };
 function pjFace(m, side){
-  const day = pjDayText(m.day), one = m.rows.length === 1;
+  const day = pjDayText(m.day), one = m.rows.length === 1, I = pjInfo(m);
   if(m.type === "postcard"){
-    if(side === "front") return (m.p[0] && (m.p[0].k || m.p[0].id)) || (m.p[1] && (m.p[1].k || m.p[1].id)) ? `<span class="p-pair${m.bite ? " is-one" : ""}">${pjPh(m.p[0])}${m.bite ? "" : pjPh(m.p[1])}</span>${m.open ? `<span class="p-bx"></span>` : pjPostage()}` : `<span class="p-pw">${m.insp ? kpWord(m.insp) : `<span class="p-hand">${esc(m.dish || "")}</span>`}</span>${m.open ? `<span class="p-bx"></span>` : pjPostage()}`;
-    return `<span class="p-msg p-fit">${m.insp ? kpWord(m.insp) : ""}${m.dish ? `<span class="p-hand p-dn">${esc(m.dish)}</span>` : ""}<span class="p-tx">${m.rows.map(r=>pjTx(r[1])).join("<br>")}</span></span><span class="p-to"><span class="p-stamps">${(m.c || []).map(concept).filter(Boolean).map(c=>pjTok("post", c, true)).join("")}${pjPostage()}</span>${day ? `<span class="p-hand p-day">${esc(day)}</span>` : ""}${m.from ? `<b><span class="p-lb">From</span><span class="p-hand">${esc(m.from)}</span></b>` : ""}${m.to ? `<b><span class="p-lb">To</span><span class="p-hand">${esc(m.to)}</span></b>` : ""}</span>`;
+    if(side === "front"){
+      const pics = (m.p[0] && (m.p[0].k || m.p[0].id)) || (m.p[1] && (m.p[1].k || m.p[1].id)) ? `<span class="p-pair${m.bite ? " is-one" : ""}">${pjPh(m.p[0])}${m.bite ? "" : pjPh(m.p[1])}</span>` : `<span class="p-pw">${m.insp ? kpWord(m.insp) : `<span class="p-hand">${esc(m.dish || "")}</span>`}</span>`;
+      if(m.open) return `${pics}<span class="p-bx"></span>`;
+      return `<span class="p-pcf">${pics}<span class="p-cs"><span class="p-hand" style="font-size:${Math.max(.6, Math.min(1.02, 10.4 / (.45 * Math.max(1, I.dish.length)))).toFixed(3)}em">${esc(I.dish)}</span>${pjLbl(esc(I.top), 7.4, .5)}</span></span>${pjPostage()}`;      // the dish, the franchise, the date: on a strip under the photos
+    }
+    return `<span class="p-msg p-fit">${pjLbl(esc(I.top), 8.3, .5, " p-kick")}${I.dish ? `<span class="p-hand p-dn">${esc(I.dish)}</span>` : ""}${I.game ? pjLbl(esc(I.game), 8.3, .5, " p-ctx") : ""}<span class="p-tx">${m.rows.map(r=>pjTx(r[1])).join("<br>")}</span></span><span class="p-to"><span class="p-stamps">${(m.c || []).map(concept).filter(Boolean).map(c=>pjTok("post", c, true)).join("")}${pjPostage()}</span>${m.from ? `<b><span class="p-lb">From</span><span class="p-hand">${esc(m.from)}</span></b>` : ""}${m.to ? `<b><span class="p-lb">To</span><span class="p-hand">${esc(m.to)}</span></b>` : ""}</span>`;
   }
-  if(m.type === "slide"){
-    if(side === "front") return `<span class="p-sl">${pjPh(m.p[0])}<span class="p-slt">${m.u ? `<span class="p-hand">${esc(m.u)}</span>` : ""}<span class="p-b${pjLong(m.title)}">${esc(m.title || "")}</span></span></span>${m.open ? "" : pjSeal("CLASSROOM")}`;
-    const lv = pjLesson(m), fl = [["Technical skill", lv.tech], ["Flavor profile", lv.flavor]].filter(x=>x[1]);
-    return `<span class="p-rph">${pjLbl(esc(["Progress Report", m.u, lv.brigade].filter(Boolean).join(" \u00b7 ")), 12.9, .52, " p-kick")}<span class="p-b">${esc(m.dish || m.title || "")}</span>${pjLbl([pjCons(m), esc(m.rate || ""), esc(m.who || ""), esc(day)].filter(Boolean).join(" \u00b7 "), 12.9, .52)}</span>${pjSeal("CLASSROOM")}${fl.length ? `<span class="p-rpf">${fl.map(x=>`<span><span class="p-lb">${x[0]}</span><span class="p-hand">${esc(x[1])}</span></span>`).join("")}</span>` : ""}<span class="p-rpg p-fit" style="--n:${Math.max(1, Math.min(3, m.rows.length))}">${m.rows.map(r=>`<span><span class="p-lb">${esc(r[0])}</span><span class="p-tx">${pjTx(r[1])}</span></span>`).join("")}</span>`;
+  if(pjIsBook(m.type)){
+    const bb = m.type === "bb", has = !!(m.p[0] && (m.p[0].k || m.p[0].id)), T = v=>String(v == null ? "" : v).trim();
+    if(side === "front"){
+      const top = m.open ? T(m.u).replace(/,\s*/g, " \u00b7 ") : I.top, name = m.open ? T(m.title) : I.dish, pic = has || m.open, nm = `<span class="${m.open ? "p-ty" : "p-hand"}">${esc(name)}</span>`;
+      if(!bb) return `<span class="p-nbk">${pjLbl(esc(top), 12.4, .56)}</span>${pic ? pjTaped(m.p[0], m.open) : ""}<span class="p-nbd${pic ? "" : " is-big"}${pjDishCls(name)}">${nm}</span>${m.open ? "" : pjSeal("CLASSROOM")}`;
+      return `<span class="p-bbt">Examination Book</span>${pic ? pjTaped(m.p[0], m.open) : ""}<span class="p-bbl${pic ? "" : " is-big"}${pjDishCls(name)}">${nm}${pjLbl(esc(top), 11.6, .52)}</span>${m.open ? "" : pjSeal("CLASSROOM")}`;
+    }
+    return `<span class="p-nbh">${pjLbl(esc(I.top), 11.2, .52, " p-kick")}<span class="p-b">${esc(I.dish)}</span>${pjLbl([pjCons(m), esc(I.game)].filter(Boolean).join(" \u00b7 "), 11.2, .52, " p-ctx")}</span>${pjSeal("CLASSROOM")}<span class="p-nbr p-fit">${pjClassRows(m).map(r=>`<span class="p-nbl"><span class="p-lb">${esc(r[0])}</span> <span class="${r[2] ? "p-ty" : "p-tx"}">${r[2] ? esc(r[1]) : pjTx(r[1])}</span></span>`).join("")}</span>`;
   }
   if(m.type === "plate"){
-    if(side === "front") return `${pjPh(m.p[0])}${m.open && !(m.p[0] && (m.p[0].k || m.p[0].id)) ? PJ_QM : ""}${pjRim([m.u, m.title, m.who].filter(Boolean).join(" \u00b7 ").toUpperCase(), m.open ? "PLATING \u2192 TBD" : "")}${m.open ? "" : pjSeal("COMPETITION", 1)}`;
+    if(side === "front") return `${pjPh(m.p[0])}${m.open && !(m.p[0] && (m.p[0].k || m.p[0].id)) ? PJ_QM : ""}${m.open ? pjRim([m.u, m.title].filter(Boolean).join(" \u00b7 ").toUpperCase(), m.next ? "PLATING \u2192 TBD" : "") : pjRim(I.dish, I.top.toUpperCase(), true)}${m.open ? "" : pjSeal("COMPETITION", 1)}`;   // PLATING \u2192 TBD on the next plate up only (Ms. Maz, Dec 25)
     const k = m.stars ? 0 : 1;
     const coins = pjCoins(m).map(x=>pjTok("coin", x[0], x[1])).join(""), die = pjDie(m.insp, true);
-    return `${coins ? `<span class="p-pbk is-l">${coins}</span>` : ""}${die ? `<span class="p-pbk is-r">${die}</span>` : ""}${pjSeal("COMPETITION")}<span class="p-pbh"><span class="p-b">${esc(m.title || "")}</span>${pjLbl(esc([m.u, m.dish !== m.title ? m.dish : "", m.who, day].filter(Boolean).join(" \u00b7 ")), 15, .56)}${m.stars ? m.stars.map(s=>`<span class="p-st"><span class="p-lb">${esc(s[0])}</span>${pjStars(s[1])}</span>`).join("") + `<span class="p-st"><span class="p-lb">Total</span><span class="p-hand">${esc(m.total)}</span></span>` : ""}</span>
+    return `${coins ? `<span class="p-pbk is-l">${coins}</span>` : ""}${die ? `<span class="p-pbk is-r">${die}</span>` : ""}${pjSeal("COMPETITION")}<span class="p-pbh">${pjLbl(esc(I.top), 15, .5, " p-kick")}<span class="p-b">${esc(I.dish)}</span>${I.game ? pjLbl(esc(I.game), 15, .56) : ""}${m.stars ? m.stars.map(s=>`<span class="p-st"><span class="p-lb">${esc(s[0])}</span>${pjStars(s[1])}</span>`).join("") + `<span class="p-st"><span class="p-lb">Total</span><span class="p-hand">${esc(m.total)}</span></span>` : ""}</span>
       <span class="p-nts p-fit${k ? " is-top" : ""}"><u style="shape-outside:${PJ_ARC[k][0]}"></u><u style="shape-outside:${PJ_ARC[k][1]}"></u>${m.rows.map(r=>`<span class="p-nt">${one && k ? "" : `<span class="p-lb">${esc(r[0])}</span>`}<span class="p-tx">${pjTx(r[1])}</span></span>`).join("")}</span>`;
   }
   const w = m.insp && cv2Type(m.insp) ? cv2Type(m.insp).label : "";
   if(m.type === "pola"){
-    if(side === "front") return `${pjSeal("COMMUNITY", 1)}${pjPh(m.p[0])}<span class="p-po"><span class="p-hand">${esc(m.dish || "") || "&nbsp;"}</span>${pjTyped([m.c.map(id=>(concept(id) || {}).name).filter(Boolean).join(" & "), w].filter(Boolean).join(" \u00b7 "))}</span>`;
-    return `${pjSeal("COMMUNITY", 1)}<span class="p-b">${esc(m.dish || "")}</span>${pjLbl([pjCons(m), esc(w), esc(day)].filter(Boolean).join(" \u00b7 "), 16.8, .72)}<span class="p-bx2 p-fit"><span class="p-tx">${m.rows.map(r=>pjTx(r[1])).join("<br>")}</span></span>`;
+    if(side === "front") return `${pjSeal("COMMUNITY", 1)}${pjPh(m.p[0])}<span class="p-po"><span class="p-hand">${esc(m.dish || "") || "&nbsp;"}</span>${pjTyped(m.open ? [m.c.map(id=>(concept(id) || {}).name).filter(Boolean).join(" & "), w].filter(Boolean).join(" \u00b7 ") : I.top)}</span>`;
+    return `${pjSeal("COMMUNITY", 1)}${pjLbl(esc(I.top), 16.8, .62, " p-kick")}<span class="p-b">${esc(m.dish || "")}</span>${pjLbl([pjCons(m), esc(I.game)].filter(Boolean).join(" \u00b7 "), 16.8, .72)}<span class="p-bx2 p-fit"><span class="p-tx">${m.rows.map(r=>pjTx(r[1])).join("<br>")}</span></span>`;
   }
   const text = m.rows.map(r=>r[1]).join("\n");
   if(side === "front") return `<span class="p-nx">${m.title ? `<span class="p-b">${esc(m.title)}</span>` : ""}<span class="p-hand">${pjTx(text.slice(0, 260))}</span></span>${m.p[0] ? pjPh(m.p[0]) : ""}`;
   return `<span class="p-b">${esc(m.title || "")}</span>${pjLbl([pjCons(m), esc(day)].filter(Boolean).join(" \u00b7 "), 17.4, .6)}<span class="p-bx2 p-fit"><span class="p-tx">${pjTx(text)}</span></span>`;
 }
-const PJ_BACK = { postcard:"p-pcb", slide:"p-rp", plate:"p-pb", pola:"p-pb2", note:"p-pb2" }, PJ_SIZE = { postcard:"wide", slide:"wide", plate:"round", pola:"tall", note:"wide" };
+const PJ_BACK = { postcard:"p-pcb", nb:"p-nbb", bb:"p-nbb", plate:"p-pb", pola:"p-pb2", note:"p-pb2" }, PJ_SIZE = { postcard:"wide", nb:"tall", bb:"tall", plate:"round", pola:"tall", note:"wide" };
 // Ms. Maz's handwriting goes on her own entries only. In a journal that's hers, these are another cook's: a scorecard shared by several cooks
 // (hers is the one named Maz, or the first), and a postcard to somebody else's Kitchen.
 const pjIsMaz = t=>/\bmaz\b/i.test(String(t || ""));
 const pjOwnCook = ps=>Math.max(0, ps.findIndex(p=>pjIsMaz(p.name)));
 const pjCls = (m, alt)=>`p-${m.type}${alt ? " p-alt" : ""}${m.open ? " p-open" : ""}${m.other ? " p-other" : ""}${m.type === "note" && m.p[0] ? " has-ph" : ""}`;
-const pjSide = (m, side)=>`<span class="p-mnt${side === "back" ? " p-bk" : ""}"${pjLine(m)}>${pjMats(m)}<span class="p-face p-${side}${side === "back" ? " " + PJ_BACK[m.type] : ""}">${pjFace(m, side)}</span></span>`;
+const pjSide = (m, side)=>`<span class="p-mnt${side === "back" ? " p-bk" : ""}"${pjLine(m)}>${pjMats(m)}<span class="p-face p-${side}${side === "back" ? " " + PJ_BACK[m.type] : ""}"${m.type === "nb" && !m.open ? ` style="clip-path:${pjTorn(pjSeed(m.id), side === "back")}"` : ""}>${pjFace(m, side)}</span></span>`;
 function pjBlank(type, w, it){
   it = it || {};
   if(type === "postcard") return `<span class="p-mnt"><span class="p-face p-front"><span class="p-pw">${w ? kpWord(w) : ""}</span><span class="p-bx"></span></span></span>`;
-  if(type === "slide") return `<span class="p-mnt"><span class="p-face p-front"><span class="p-sl"><span class="p-ph"></span><span class="p-slt">${it.u ? `<span class="p-hand">${esc(it.u)}</span>` : ""}${it.title ? `<span class="p-b${pjLong(it.title)}">${esc(it.title)}</span>` : ""}</span></span></span></span>`;
-  return `<span class="p-mnt"><span class="p-face p-front"><span class="p-ph"></span>${PJ_QM}${pjRim(String(it.u || "").toUpperCase(), "PLATING \u2192 TBD")}</span></span>`;
+  if(pjIsBook(type)){ const top = String(it.u || "").replace(/,\s*/g, " \u00b7 "), t = String(it.title || ""), nm = t ? `<span class="p-ty">${esc(t)}</span>` : "";
+    return `<span class="p-mnt"${pjLine({ type, c:it.c || [] })}><span class="p-face p-front">${type === "bb" ? `<span class="p-bbt">Examination Book</span>${pjTaped(null, true)}<span class="p-bbl${pjDishCls(t)}">${nm}${top ? pjLbl(esc(top), 11.6, .52) : ""}</span>` : `${top ? `<span class="p-nbk">${pjLbl(esc(top), 12.4, .56)}</span>` : ""}${pjTaped(null, true)}<span class="p-nbd${pjDishCls(t)}">${nm}</span>`}</span></span>`; }
+  return `<span class="p-mnt"><span class="p-face p-front"><span class="p-ph"></span>${PJ_QM}${pjRim(String(it.u || "").toUpperCase(), it.next ? "PLATING \u2192 TBD" : "")}</span></span>`;
 }
 /* where things sit on a page: x, y and width in % of the page, and a tilt */
 const PJ_AT = {
@@ -10133,27 +10212,31 @@ const PJ_AT = {
   slide:{ l:[[6,12.5,63,-.6],[31,39.5,63,.7],[6,66.5,63,.4]], r:[[31,6,63,.6],[6,33,63,-.4],[31,60,63,.4]] },
   plate:{ l:[[4.5,12,48,-3],[47.5,34.5,48,2],[4.5,57,48,-1]], r:[[47.5,7,48,2],[4.5,29.5,48,-2],[47.5,52,48,3]] },
   pola:{ l:[[7,12,40,-1],[53,22,40,1.2],[7,55.5,40,.8]], r:[[7,4.5,40,1],[53,20,40,-1.2],[7,48,40,-.6]] },
+  nb:{ l:[[7,12,40,-1.2],[53,21.5,40,1.1],[7,55,40,.7]], r:[[7,4.5,40,1],[53,19.5,40,-1.1],[7,47.5,40,-.6]] },
+  bb:{ l:[[7,12,40,-.8],[53,21.5,40,.9],[7,55,40,.5]], r:[[7,4.5,40,.8],[53,19.5,40,-.9],[7,47.5,40,-.5]] },
   note:{ l:[[6,13,63,-.5],[31,39.5,63,.6],[6,66,63,.3]], r:[[31,6,63,.5],[6,32.5,63,-.4],[31,59,63,.3]] } };
 /* and beside each, its game pieces */
 const PJ_SKAT = {
   slide:{ l:[[71,19,26],[3,46,26],[73,85,24]], r:[[3,13,26],[71,40,26],[3,67,26]] },
   plate:{ l:[[55,19,42],[3,44.5,42],[55,66,42]], r:[[3,15,42],[55,39.5,42],[3,64,42]] },
-  pola:{ l:[[7,43.2,40],[53,53.2,40],[7,86.7,40]], r:[[7,35.7,40],[53,51.2,40],[7,79.2,40]] } };
+  pola:{ l:[[7,43.2,40],[53,53.2,40],[7,86.7,40]], r:[[7,35.7,40],[53,51.2,40],[7,79.2,40]] },
+  nb:{ l:[[7,44.6,40],[53,54.1,40],[7,87.6,40]], r:[[7,37.1,40],[53,52.1,40],[7,80.1,40]] },
+  bb:{ l:[[7,44.1,40],[53,53.6,40],[7,87.1,40]], r:[[7,36.6,40],[53,51.6,40],[7,79.6,40]] } };
 const PJ_ARTAT = { classroom:[71,65.5,27], competition:[58,75.5,34], community:[57,65,35] };
 const pjPut = (cls, p, html)=>`<div class="${cls}" style="--x:${p[0]};--y:${p[1]};--w:${p[2]}">${html}</div>`;
 function pjPageHTML(pg, i, pages, o){
-  const L = pg.side === "l", at = j=>{ const it = pg.items[j]; return PJ_AT[it ? (it.m ? it.m.type : it.blank) : "slide"][pg.side][j]; };
+  const L = pg.side === "l", at = j=>{ const it = pg.items[j]; return PJ_AT[it ? (it.m ? it.m.type : it.blank) : "nb"][pg.side][j]; };
   let h = pjTitle(pg.name, PJ_ROOMS.findIndex(r=>r[0] === pg.room) + 2);   // at the top left of a left page, and the bottom right of a right one
   pg.items.forEach((it, j)=>{
     const p = at(j), sk = x=>{ const q = PJ_SKAT[x.type]; return q ? pjSketch(x, q[pg.side][j]) : ""; }, st = `style="--x:${p[0]};--y:${p[1]};--w:${p[2]};--r:${p[3]}deg"`, m = it.m;
     if(!m){
-      const mine = it.w && !o.pub, go = !o.pub && it.blank === "slide" && it.ch != null && cscUnitHas(it.ch, it.li), cls = `p-it p-${it.blank}${it.blank === "slide" && j === 1 ? " p-alt" : ""} p-blank`;   // in the cook's own journal an empty postcard names its inspiration and starts it (in the public one it names nothing), and an empty slide opens its lesson
-      h += go ? `<button type="button" class="${cls}" ${st} aria-label="${esc([it.u, it.title].filter(Boolean).join(", "))}" onclick="${it.li === 2 ? `goClassroomTest(${it.ch})` : `goLesson(${it.ch},${it.li})`}">${pjBlank("slide", "", it)}</button>` : mine ? `<button type="button" class="p-it p-postcard p-blank" ${st} aria-label="${esc(cv2Type(it.w).label)}" onclick="jbKitchen('${it.w}')">${pjBlank("postcard", it.w)}</button>`
+      const mine = it.w && !o.pub, go = !o.pub && pjIsBook(it.blank) && it.ch != null && cscUnitHas(it.ch, it.li), cls = `p-it p-${it.blank} p-blank`;   // in the cook's own journal an empty postcard names its inspiration and starts it (in the public one it names nothing), and an empty slide opens its lesson
+      h += go ? `<button type="button" class="${cls}" ${st} aria-label="${esc([it.u, it.title].filter(Boolean).join(", "))}" onclick="${it.li === 2 ? `goClassroomTest(${it.ch})` : `goLesson(${it.ch},${it.li})`}">${pjBlank(it.blank, "", it)}</button>` : mine ? `<button type="button" class="p-it p-postcard p-blank" ${st} aria-label="${esc(cv2Type(it.w).label)}" onclick="jbKitchen('${it.w}')">${pjBlank("postcard", it.w)}</button>`
         : `<div class="${cls}" ${st}${it.u ? "" : ` aria-hidden="true"`}>${pjBlank(it.blank, "", it)}</div>`;
       if((it.c || []).length) h += sk({ type:it.blank, u:it.u, c:it.c, open:true });
       return;
     }
-    const alt = m.type === "slide" && j === 1;
+    const alt = false;
     if(o.pub && m.open){ h += `<div class="p-it ${pjCls(m, alt)}" ${st}>${pjSide(m, "front")}</div>` + sk(m); return; }     // started, not cooked yet: nothing on the back
     h += `<button type="button" class="p-it ${pjCls(m, alt)}" data-id="${esc(m.id)}" ${st} aria-label="${esc([m.title || m.dish || "", m.u, ...m.c.map(id=>(concept(id) || {}).name)].filter(Boolean).join(", ") || pg.name)}" onclick="pjTap(this)">${pjSide(m, "front")}</button>` + sk(m);
     if(m.type === "postcard" && !m.open && (m.p.some(x=>x && (x.k || x.id)))){
@@ -10293,6 +10376,19 @@ function pjTap(src){
   PJ_OPEN = { src, card, m, dirty:false, an:card.animate([{ transform:f }, { transform:PJ_THERE }], { duration:pjCalm() ? 1 : 780, easing:"cubic-bezier(.3,.75,.25,1)" }) };
   card.focus({ preventScroll:true });
 }
+// does everything written on this card's back fit, in the PJ (shrunk as pjFit shrinks it) and on the social? (Dec 25)
+let PJ_MEASURE = null;
+function pjBackFitsPJ(m){
+  if(!PJ_MEASURE){ PJ_MEASURE = document.createElement("div"); PJ_MEASURE.className = "jr-book pj-measure"; PJ_MEASURE.setAttribute("aria-hidden", "true");
+    PJ_MEASURE.style.cssText = "position:fixed;left:-30000px;top:0;width:900px;visibility:hidden;pointer-events:none;contain:layout"; document.body.appendChild(PJ_MEASURE); }
+  PJ_MEASURE.innerHTML = `<div class="p-it ${pjCls(m)}" style="position:relative;left:0;top:0;transform:none;font-size:20px">${pjSide(m, "back")}</div>`;
+  return pjFit(PJ_MEASURE, m, null);
+}
+async function pjBackFitsSoc(m){
+  if(!SOC_H[m.type]) return true;
+  SOC_CUT = false; try{ await socCanvas(Object.assign({}, m, { p:[] }), "back", .25, socVoice(m)); }catch(e){ return true; }
+  return !SOC_CUT;
+}
 // the writing shrinks to fit its space; if it still doesn't, the whole of it is set out under the card
 function pjFit(root, m, lift){
   let over = false;
@@ -10380,7 +10476,8 @@ const PUB_KEY = "csk-public-v1", PUB_URL = "https://firestore.googleapis.com/v1/
 let PUB = { entries:null, raw:"", owner:false, view:"mine", timer:null, poll:null, busy:false, again:false, err:"", asked:false };
 const PUB_PHOTOS = new Map();
 function pubFlags(){ try{ return JSON.parse(localStorage.getItem(PUB_KEY)) || {}; }catch(e){ return {}; } }
-function pubList(){ return Object.values(PUB.entries || {}).filter(m=>m && m.id && PJ_AT[m.type]).map(m=>Object.assign({ c:[], p:[], rows:[], ref:m.id, kind:"", key:"" }, m)).sort((a, b)=>(a.t - b.t) || (a.id < b.id ? -1 : 1)); }
+const pubType = m=>m.type === "slide" ? pjClassType((m.slot && m.slot.i === 2) || /Unit Test|Challenge|Finale/i.test(String(m.u || ""))) : m.type;
+function pubList(){ return Object.values(PUB.entries || {}).filter(m=>m && m.id && PJ_AT[pubType(m)]).map(m=>Object.assign({ c:[], p:[], rows:[], ref:m.id, kind:"", key:"" }, m, { type:pubType(m) })).sort((a, b)=>(a.t - b.t) || (a.id < b.id ? -1 : 1)); }
 function pubRead(){ return PUB.flight || (PUB.flight = pubReadNow().finally(()=>{ PUB.flight = null; })); }
 async function pubReadNow(){                    // true when something changed
   PUB.at = Date.now();
@@ -10468,7 +10565,7 @@ function pubDirty(ms){ if(!PUB.owner) return; clearTimeout(PUB.timer); PUB.timer
 function pubSnap(m, old){
   const x = { id:m.id, room:m.room, type:m.type, t:m.t, day:m.day, act:m.act, c:m.c, rows: m.open ? [] : m.rows }; if(m.other) x.other = 1;   // somebody else cooked it: not in her handwriting
   if(m.open){ x.open = true; x.p = []; ["slot", "u", "title", "insp"].forEach(k=>{ if(m[k]) x[k] = m[k]; }); return x; }      // a dish in progress: what it is, and nothing she's written
-  ["slot", "u", "title", "dish", "insp", "cap", "from", "to", "stars", "total", "rate", "link", "bite"].forEach(k=>{ if(m[k]) x[k] = m[k]; });
+  ["slot", "u", "title", "dish", "insp", "cap", "from", "to", "stars", "total", "rate", "link", "bite", "theme", "who"].forEach(k=>{ if(m[k]) x[k] = m[k]; });
   x.p = m.p.map((p, i)=>p && p.k ? Object.assign({ id: jrHash(p.k).toString(36) + "-" + mediaVer(p.k) }, p.f ? { f:p.f, z:p.z } : {}) : (old && old.p && old.p[i] && old.p[i].id ? { id:old.p[i].id } : {}));   // a photo that's on another device stays as it is
   if(!m.p.length && old && old.p && old.p.length) x.p = old.p;
   return x;
@@ -10836,11 +10933,10 @@ function jrChoose(bid){ const c = $("jr-choose"); if(c) c.remove(); if(bid) jrAd
    only (the photo and the concept cards); the back is black and white. The kicker sits above the title; the concept
    cards sit bottom left and the roundel bottom right. The backs are named in parallel: Postcard, Progress Report,
    Scorecard, Polaroid. Front and back share a shape, since an Instagram carousel crops to its first picture. */
-const SOC_INK = "#1B1A19", SOC_W = 1080, SOC_PAD = 51, SOC_GAP = 26;   // the frame: a 3px edge, 12px, a fine line, 34px
-const SOC_H = { postcard:720, slide:810, plate:1080, pola:1280 };
-const SOC_BACK = { postcard:"Postcard", slide:"Progress Report", plate:"Scorecard", pola:"Polaroid" };
-const SOC_ARCH = { kitchen:"KITCHEN", classroom:"CLASSROOM", competition:"COMPETITION", community:"COMMUNITY" };
-const SOC_TYPE = "'Courier Prime','Courier New',monospace", SOC_HAND = "'Maz Hand','Shadows Into Light',cursive";
+const SOC_INK = "#1B1A19", SOC_W = 1080;
+// the card's height in em (it is 20em wide); around it, .9em of the journal's paper (the polaroid .8em more on top, for its roundel)
+const SOC_CH = { postcard:13.33, nb:25, bb:24.4, plate:20, pola:24 }, SOC_M = .9, SOC_POLA = .8, SOC_S = SOC_W / (20 + 2 * SOC_M);
+const SOC_H = Object.fromEntries(Object.entries(SOC_CH).map(([k, h])=>[k, Math.round(SOC_S * (h + 2 * SOC_M + (k === "pola" ? SOC_POLA : 0)))]));
 function socVoice(m){ return pjHers() && !m.other ? "hand" : "typed"; }
 /* A little craft (Ms. Maz, Dec 23: "more artsy craftsy just a little"): paper with a faint grain, lines ruled by hand
    (they waver a pixel), the roundel inked like a rubber stamp, typewriter letters that take the ink a little unevenly,
@@ -10849,50 +10945,17 @@ const SOC_PAPER = "#FBF8F1";
 let SOC_R = Math.random;
 function socRng(seed){ let a = 0; for(const ch of String(seed)) a = (Math.imul(a, 31) + ch.charCodeAt(0)) | 0;
   return ()=>{ a = (a + 0x6D2B79F5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
-function socPaper(ctx, W, H){
-  ctx.fillStyle = SOC_PAPER; ctx.fillRect(0, 0, W, H);
+function socPaper(ctx, W, H, col){
+  ctx.fillStyle = col || SOC_PAPER; ctx.fillRect(0, 0, W, H);
   for(let i = 0, n = Math.round(W * H / 55); i < n; i++){ const d = SOC_R(); ctx.fillStyle = d < .55 ? "rgba(122,100,66,.075)" : "rgba(255,255,255,.55)"; ctx.fillRect(SOC_R() * W, SOC_R() * H, d < .2 ? 1.6 : 1, 1); }
   ctx.strokeStyle = "rgba(122,100,66,.07)"; ctx.lineWidth = .8;
   for(let i = 0, n = Math.round(W * H / 9000); i < n; i++){ const x = SOC_R() * W, y = SOC_R() * H, a = SOC_R() * Math.PI, l = 4 + SOC_R() * 10;
     ctx.beginPath(); ctx.moveTo(x, y); ctx.quadraticCurveTo(x + Math.cos(a) * l / 2 + 1.5, y + Math.sin(a) * l / 2 - 1, x + Math.cos(a) * l, y + Math.sin(a) * l); ctx.stroke(); }
 }
-function socWob(closed){ const f1 = closed ? 2 + Math.floor(SOC_R() * 2) : 1 + SOC_R() * 2, f2 = closed ? 5 + Math.floor(SOC_R() * 3) : 3 + SOC_R() * 3, p1 = SOC_R() * 6.283, p2 = SOC_R() * 6.283;
-  return t=>Math.sin(t * f1 * 6.283 + p1) * .62 + Math.sin(t * f2 * 6.283 + p2) * .38; }
-// a line ruled by hand: it wavers a little and runs a hair past its ends
-function socLine(ctx, x1, y1, x2, y2, lw, amp){
-  amp = amp == null ? .8 : amp; const L = Math.hypot(x2 - x1, y2 - y1) || 1, ux = (x2 - x1) / L, uy = (y2 - y1) / L, o = 1.5 + SOC_R() * 1.5;
-  x1 -= ux * o; y1 -= uy * o; x2 += ux * o; y2 += uy * o;
-  const n = Math.max(2, Math.ceil(L / 12)), w = socWob(false);
-  ctx.save(); ctx.strokeStyle = SOC_INK; ctx.lineWidth = lw; ctx.lineCap = "round"; ctx.lineJoin = "round"; ctx.setLineDash([]); ctx.beginPath();
-  for(let i = 0; i <= n; i++){ const t = i / n, d = w(t) * amp, x = x1 + (x2 - x1) * t - uy * d, y = y1 + (y2 - y1) * t + ux * d; if(i) ctx.lineTo(x, y); else ctx.moveTo(x, y); }
-  ctx.stroke(); ctx.restore();
-}
-function socRect(ctx, x, y, w, h, lw, amp){ socLine(ctx, x, y, x + w, y, lw, amp); socLine(ctx, x + w, y, x + w, y + h, lw, amp); socLine(ctx, x + w, y + h, x, y + h, lw, amp); socLine(ctx, x, y + h, x, y, lw, amp); }
-function socCircle(ctx, cx, cy, r, lw, amp){
-  const n = Math.ceil(2 * Math.PI * r / 10), w = socWob(true);
-  ctx.save(); ctx.strokeStyle = SOC_INK; ctx.lineWidth = lw; ctx.setLineDash([]); ctx.beginPath();
-  for(let i = 0; i <= n; i++){ const t = i / n, a = t * 2 * Math.PI, rr = r + w(t) * (amp == null ? .9 : amp); if(i) ctx.lineTo(cx + rr * Math.cos(a), cy + rr * Math.sin(a)); else ctx.moveTo(cx + rr * Math.cos(a), cy + rr * Math.sin(a)); }
-  ctx.closePath(); ctx.stroke(); ctx.restore();
-}
-// her roundel, inked like a rubber stamp: a little speckled, a little lighter on one side, set down a touch crooked
-function socStamp(ctx, arch, x, y, w){
-  const h = w * 178 / 184, k = 3, c = document.createElement("canvas"); c.width = Math.ceil(w * k); c.height = Math.ceil(h * k);
-  const g = c.getContext("2d"); g.scale(k, k); socRoundel(g, arch, 0, 0, w);
-  g.globalCompositeOperation = "destination-out";
-  for(let i = 0, n = Math.round(w * h / 9); i < n; i++){ g.fillStyle = `rgba(0,0,0,${(.2 + SOC_R() * .6).toFixed(2)})`; g.beginPath(); g.arc(SOC_R() * w, SOC_R() * h, .25 + SOC_R() * .8, 0, 6.283); g.fill(); }
-  const left = SOC_R() < .5, gr = g.createLinearGradient(0, 0, w, h); gr.addColorStop(0, `rgba(0,0,0,${left ? .28 : 0})`); gr.addColorStop(1, `rgba(0,0,0,${left ? 0 : .28})`); g.fillStyle = gr; g.fillRect(0, 0, w, h);
-  ctx.save(); ctx.translate(x + w / 2, y + h / 2); ctx.rotate((SOC_R() * 9 - 5) * Math.PI / 180); ctx.globalAlpha = .93; ctx.drawImage(c, -w / 2, -h / 2, w, h); ctx.restore();
-}
-function socF(role, voice, k){
-  k = k || 1;
-  if(role === "kick") return { font:`400 21px ${SOC_TYPE}`, lh:29, sp:2.5, caps:true, ty:true };
-  if(role === "game") return { font:`400 ${Math.round(24 * k)}px ${SOC_TYPE}`, lh:Math.round(31 * k), ty:true };
-  if(role === "title") return voice === "hand" ? { font:`400 48px ${SOC_HAND}`, lh:53 } : { font:`700 34px ${SOC_TYPE}`, lh:40, ty:true };
-  return voice === "hand" ? { font:`400 ${Math.round(32 * k)}px ${SOC_HAND}`, lh:Math.round(42 * k) } : { font:`400 ${Math.round(24 * k)}px ${SOC_TYPE}`, lh:Math.round(31 * k), ty:true };
-}
 function socFontsReady(){
   if(!document.fonts || !document.fonts.load) return Promise.resolve();
-  return Promise.all(["400 21px 'Courier Prime'", "700 34px 'Courier Prime'", "400 48px 'Maz Hand'", "400 41px Lobster", "800 12px 'Hanken Grotesk'"]
+  return Promise.all(["400 21px 'Courier Prime'", "700 34px 'Courier Prime'", "400 48px 'Maz Hand'", "400 48px 'Maz Brush'", "400 48px 'Shadows Into Light'", "400 41px Lobster", "800 12px 'Hanken Grotesk'",
+    "700 30px 'Playfair Display'", "400 30px Anton", "400 30px 'Great Vibes'", "400 30px Bungee"]
     .map(f=>document.fonts.load(f).catch(()=>null)));
 }
 function socSpW(ctx, s, sp){ let w = 0; for(const ch of s) w += ctx.measureText(ch).width + sp; return Math.max(0, w - sp); }
@@ -10916,73 +10979,12 @@ function socLines(ctx, f, text, w, max){
   }
   return out;
 }
-function socDraw(ctx, f, lines, x, y, align){       // y: the top of the first line; returns the height
-  ctx.font = f.font; ctx.fillStyle = SOC_INK; ctx.textAlign = "left"; ctx.textBaseline = "middle";
-  lines.forEach((l, i)=>{
-    const my = y + i * f.lh + f.lh / 2; let lx = x;
-    if(align === "right") lx = x - socW(ctx, f, l); else if(align === "center") lx = x - socW(ctx, f, l) / 2;
-    if(f.sp || f.ty){ ctx.font = f.font; for(const ch of l){
-        if(f.ty){ ctx.globalAlpha = .8 + SOC_R() * .2; ctx.fillText(ch, lx + (SOC_R() - .5) * .5, my + (SOC_R() - .5) * .9); ctx.globalAlpha = 1; } else ctx.fillText(ch, lx, my);
-        lx += ctx.measureText(ch).width + (f.sp || 0); } }
-    else ctx.fillText(l, lx, my);
-  });
-  return lines.length * f.lh;
-}
 // the kicker above the title
-// a kicker breaks between its parts ("Scorecard · Episode 1 · …"), never inside one
-function socKickLines(ctx, kick, w){
-  const fk = socF("kick"), parts = String(kick || "").toUpperCase().split(" \u00b7 ").filter(Boolean), out = [];
-  let line = "";
-  parts.forEach(pt=>{ const t = line ? line + " \u00b7 " + pt : pt; if(!line || socW(ctx, fk, t) <= w) line = t; else { out.push(line); line = pt; } });
-  if(line) out.push(line);
-  return out.some(l=>socW(ctx, fk, l) > w) ? socLines(ctx, fk, kick, w, 2) : out.slice(0, 2);
-}
-function socKT(ctx, voice, kick, title, x, y, w, maxT, draw){
-  const fk = socF("kick"), ft = socF("title", voice), kl = socKickLines(ctx, kick, w), tl = socLines(ctx, ft, title, w, maxT || 3);
-  let h = 0;
-  if(kl.length){ if(draw) socDraw(ctx, fk, kl, x, y); h += kl.length * fk.lh + 6; }
-  if(tl.length){ if(draw) socDraw(ctx, ft, tl, x, y + h); h += tl.length * ft.lh; } else if(h) h -= 6;
-  return h;
-}
-// a label above its words
-function socField(ctx, voice, label, value, game, k, x, y, w, max, draw){
-  const fk = socF("kick"), fv = game ? socF("game", voice, k) : socF("words", voice, k);
-  const kl = socLines(ctx, fk, label, w, 2), vl = socLines(ctx, fv, value, w, max);
-  if(draw){ socDraw(ctx, fk, kl, x, y); socDraw(ctx, fv, vl, x, y + kl.length * fk.lh + 6); }
-  return kl.length * fk.lh + 6 + vl.length * fv.lh;
-}
 // fields laid out in rows of columns; the words shrink together (to 70%) to fit, then the longest are cut short
-function socGrid(ctx, voice, rows, x, y, w, h, gapX, gapY){
-  const cols = r=>{ const n = r.reduce((a, f)=>a + (f.span || 1), 0); return n; };
-  const lay = (k, max)=>rows.map(r=>{ const n = Math.max(3, cols(r)), cw = (w - gapX * (n - 1)) / n;
-    return r.map(f=>{ const fw = cw * (f.span || 1) + gapX * ((f.span || 1) - 1); return { f, fw, h:socField(ctx, voice, f.label, f.value, f.game, k, 0, 0, fw, max, false) }; }); });
-  const total = L=>L.reduce((a, r, i)=>a + Math.max(0, ...r.map(c=>c.h)) + (i ? gapY : 0), 0);
-  let k = 1, L = lay(k); while(total(L) > h && k > .72){ k -= .04; L = lay(k); }
-  let max = 40; while(total(L) > h && max > 1){ max--; L = lay(k, max); }
-  let yy = y;
-  L.forEach(r=>{ let xx = x; const n = Math.max(3, cols(r.map(c=>c.f))), cw = (w - gapX * (n - 1)) / n;
-    r.forEach(c=>{ socField(ctx, voice, c.f.label, c.f.value, c.f.game, k, xx, yy, c.fw, max, true); xx += c.fw + gapX; });
-    yy += Math.max(0, ...r.map(c=>c.h)) + gapY; void cw; });
-  return k;
-}
-// concept cards: colour on the front, black outlines on the back; their bottoms on yb
-async function socChips(ctx, ids, front, x, yb){
-  let cx = x;
-  for(const id of ids){
-    const c = concept(id); if(!c) continue; const y = yb - 76;
-    const im = await mcIcon(id, front ? (c.fg || "#FBF7EE") : SOC_INK, front ? c.color : SOC_PAPER);
-    ctx.save(); ctx.translate(cx + 28, y + 38); ctx.rotate((SOC_R() * 4.4 - 2.2) * Math.PI / 180); ctx.translate(-28, -38);
-    if(front){ ctx.fillStyle = c.color; mcRR(ctx, 0, 0, 56, 76, 8); ctx.fill(); }
-    else { ctx.fillStyle = SOC_PAPER; mcRR(ctx, 1, 1, 54, 74, 7); ctx.fill(); ctx.strokeStyle = SOC_INK; ctx.lineWidth = 2; ctx.stroke(); }
-    if(im) ctx.drawImage(im, 7, 17, 42, 42);
-    ctx.restore();
-    cx += 66;
-  }
-  return Math.max(0, cx - x - 10);
-}
+let SOC_CUT = false;
 // letters around a circle, centred on angle mid: out, their tops face out (along the top); otherwise in (along the bottom)
-function socArc(ctx, text, cx, cy, r, mid, out, font, sp){
-  ctx.save(); ctx.font = font; ctx.fillStyle = SOC_INK; ctx.textAlign = "center"; ctx.textBaseline = "alphabetic";
+function socArc(ctx, text, cx, cy, r, mid, out, font, sp, col){
+  ctx.save(); ctx.font = font; ctx.fillStyle = col || SOC_INK; ctx.textAlign = "center"; ctx.textBaseline = "alphabetic";
   const chars = [...text], ws = chars.map(ch=>ctx.measureText(ch).width), W = ws.reduce((a, b)=>a + b, 0) + sp * Math.max(0, ws.length - 1);
   let s = 0;
   chars.forEach((ch, i)=>{ const d = (s + ws[i] / 2 - W / 2) / r, a = out ? mid + d : mid - d;
@@ -10993,11 +10995,11 @@ function socArc(ctx, text, cx, cy, r, mid, out, font, sp){
 // her roundel, drawn the way pjRoundel draws it, in a box w wide at x, y
 function socRoundel(ctx, arch, x, y, w){
   const s = w / 184; ctx.save(); ctx.translate(x - 8 * s, y - 6 * s); ctx.scale(s, s);
-  ctx.strokeStyle = SOC_INK; ctx.fillStyle = SOC_INK; ctx.lineWidth = 5; ctx.lineCap = "round";
+  const ink = PJ_INK[arch] || SOC_INK; ctx.strokeStyle = ink; ctx.fillStyle = ink; ctx.lineWidth = 5; ctx.lineCap = "round";
   ctx.save(); ctx.translate(100, 96); ctx.rotate(Math.PI / 2); ctx.setLineDash([415, 100]); ctx.lineDashOffset = -50;
   ctx.beginPath(); ctx.arc(0, 0, 82, 0, Math.PI * 2); ctx.stroke(); ctx.restore();
   ctx.font = "400 41px Lobster"; ctx.textAlign = "center"; ctx.textBaseline = "alphabetic"; ctx.fillText("Cooking", 100, 92); ctx.fillText("Show", 100, 127);
-  socArc(ctx, arch, 100, 96, 85, Math.PI / 2, false, "800 12px 'Hanken Grotesk',sans-serif", 2);
+  socArc(ctx, arch, 100, 96, 85, Math.PI / 2, false, "800 12px 'Hanken Grotesk',sans-serif", 2, ink);
   ctx.restore();
 }
 function socStar(ctx, cx, cy, r, filled){
@@ -11020,116 +11022,311 @@ function socPhoto(ctx, im, p, x, y, w, h){
   if(im) ckCoverDraw(ctx, im, x, y, w, h, null, null, (p && p.z) || 1, p && p.f ? p.f : null); else { ctx.fillStyle = "#ECE7DC"; ctx.fillRect(x, y, w, h); }
   ctx.restore();
 }
-function socFrame(ctx, H){
-  socPaper(ctx, SOC_W, H);
-  socRect(ctx, 3, 3, SOC_W - 6, H - 6, 3, .9); socRect(ctx, 15.75, 15.75, SOC_W - 31.5, H - 31.5, 1.5, .7);
+// what goes on the card: the dish; above it the franchise and the date, front and back; on the back, one line of game context (Dec 25)
+function socBits(m){ const I = pjInfo(m); return { dish:I.dish, day:I.day, kick:I.top, back:I.top, ctx:I.game }; }
+/* ---- The social post is the PJ card itself (Ms. Maz, Dec 25, 7:59 am: "the social cards and PJ cards should look much
+   more similar"; she chose "Socials = the PJ card"; "the card alone but with the color concept card graphics on the back";
+   8:12 am: "the color outline on the front and roundel color need to be the franchise color, then the back is the color of
+   the concept outline and franchise-color roundel"). Drawn from the PJ's own measurements, in the card's em, on a little of
+   the journal's paper. ---- */
+const SOC_FR = { kitchen:"#3E8C5C", classroom:"#C6901F", competition:"#3F66B0", community:"#C73E63" };
+const SC_TY = "'Courier Prime','Courier New',monospace";
+const scHand = v=>v === "hand" ? "'Maz Hand','Shadows Into Light',cursive" : "'Shadows Into Light',cursive";
+const scBrush = v=>v === "hand" ? "'Maz Brush','Maz Hand','Shadows Into Light',cursive" : "'Shadows Into Light',cursive";
+const scE = v=>v * SOC_S, scX = v=>scE(SOC_M + v);              // em on the card, to pixels on the canvas
+const scF = (fam, em, wt)=>`${wt || 400} ${scE(em).toFixed(2)}px ${fam}`;
+const scLbl = (n, w, max)=>Math.max(.34, Math.min(max, w / (.585 * Math.max(1, n))));      // as pjLbl sizes a typed line
+const SC_MET = new Map();
+function scBase(ctx, font, top, lh){                             // where the baseline sits in a line box, as CSS puts it
+  let m = SC_MET.get(font);
+  if(!m){ ctx.save(); ctx.font = font; const t = ctx.measureText("Hgjy"); m = [t.fontBoundingBoxAscent, t.fontBoundingBoxDescent]; if(!(m[0] > 0)) m = [t.actualBoundingBoxAscent * 1.2, t.actualBoundingBoxDescent * 1.6]; ctx.restore(); SC_MET.set(font, m); }
+  return top + (lh - m[0] - m[1]) / 2 + m[0];
 }
-function socRings(ctx){
-  socPaper(ctx, SOC_W, SOC_W);
-  socCircle(ctx, 540, 540, 525, 3, 1.1); socCircle(ctx, 540, 540, 511, 1.5, .9);
+function scW(ctx, font, t, ls){ ctx.save(); ctx.font = font; if(ls && "letterSpacing" in ctx) ctx.letterSpacing = ls + "px"; const w = ctx.measureText(t).width; ctx.restore(); return w; }
+function scTxt(ctx, t, x, base, font, o){
+  o = o || {}; ctx.save(); ctx.font = font; ctx.fillStyle = o.col || SOC_INK; ctx.textAlign = o.align || "left"; ctx.textBaseline = "alphabetic";
+  if(o.ls && "letterSpacing" in ctx) ctx.letterSpacing = o.ls + "px";
+  const nx = o.hl && /\bnext time\b:?/i.exec(t);                 // her highlighter over "Next time", as on the PJ card
+  if(nx){ const px = parseFloat(/([\d.]+)px/.exec(font)[1]), x0 = x + ctx.measureText(t.slice(0, nx.index)).width - .25 * px, w = ctx.measureText(nx[0]).width + .45 * px;
+    ctx.save(); ctx.globalAlpha = .38; ctx.fillStyle = o.hl; mcRR(ctx, x0, base - .69 * px, w, .8 * px, .3 * px); ctx.fill(); ctx.restore(); }
+  if(o.stroke){ ctx.strokeStyle = ctx.fillStyle; ctx.lineWidth = o.stroke; ctx.lineJoin = "round"; ctx.strokeText(t, x, base); }
+  ctx.fillText(t, x, base); ctx.restore();
 }
-// what goes on the card: the dish, the kicker (where it's from), the back's kicker (its name, where it's from, the date)
-function socBits(m){
-  const T = v=>String(v == null ? "" : v).trim(), it = m.insp && cv2Type(m.insp), insp = it ? it.label : "";
-  const dish = T(m.dish) || T(m.title), ms = +m.t || +m.when || 0;
-  const day = ms ? new Date(ms).toLocaleDateString("en-US", { month:"short", day:"numeric", year:"numeric" }) : "";
-  if(m.bite){ const k = ["Small Bite", insp].filter(Boolean); return { dish, day, kick:k.join(" \u00b7 "), back:k.concat(day ? [day] : []).join(" \u00b7 ") }; }
-  let kick = m.type === "postcard" ? [insp, T(m.from)] : m.type === "slide" ? [T(m.u).replace(/,\s*/g, " \u00b7 ")]
-    : m.type === "plate" ? [T(m.u), T(m.title) !== dish ? T(m.title) : ""] : ["Potluck of the Draw", insp];
-  kick = kick.filter(Boolean); if(!kick.length) kick = [JR_ROOMNAME[m.room] || ""];
-  return { dish, day, kick:kick.join(" \u00b7 "), back:[SOC_BACK[m.type]].concat(kick, day ? [day] : []).filter(Boolean).join(" \u00b7 ") };
+function scCut(ctx, font, t, w){ t = String(t || ""); if(scW(ctx, font, t) <= w) return t; let s = t; while(s.length > 1 && scW(ctx, font, s + "\u2026") > w) s = s.slice(0, -1); return s.trimEnd() + "\u2026"; }
+const scWrap = (ctx, font, t, w)=>socLines(ctx, { font }, t, w);
+// lines that must fit a height: they shrink together (to 62%, as pjFit does), then the last is cut short
+function scFit(ctx, mk, avail){
+  let k = 1, L = mk(k); while(L.h > avail && k > .62){ k -= .04; L = mk(k); }               // the same steps as pjFit: down to .6
+  if(L.h > avail){ SOC_CUT = true; const keep = Math.max(1, Math.floor(avail / L.lh)); if(L.lines.length > keep){ L.lines.length = keep; const l = L.lines[keep - 1]; l.t = scCut(ctx, l.font, l.t + " \u2026", l.w); } L.h = L.lines.length * L.lh; }
+  return L;
 }
-async function socFront(ctx, m, v, b, H){
-  const ids = (m.c || []).slice(0, 2), arch = SOC_ARCH[m.room] || "", P = SOC_PAD, R = SOC_W - P, B = H - P;
-  if(m.type === "plate"){
-    socRings(ctx);
-    const p = (m.p || [])[0], im = await socImg(p);
-    ctx.save(); ctx.beginPath(); ctx.arc(540, 540, 355, 0, Math.PI * 2); ctx.clip(); socPhoto(ctx, im, p, 185, 185, 710, 710); ctx.restore();
-    socCircle(ctx, 540, 540, 355, 1.5, .6);
-    const fk = socF("kick"); socArc(ctx, b.kick.toUpperCase(), 540, 540, 426, -Math.PI / 2, true, fk.font, fk.sp);
-    const ft = socF("title", v); let px = parseFloat(/(\d+(?:\.\d+)?)px/.exec(ft.font)[1]); const span = 462 * (110 * Math.PI / 180);
-    ctx.font = ft.font; const tw = ctx.measureText(b.dish).width; if(tw > span) px = Math.max(18, px * span / tw);
-    socArc(ctx, b.dish, 540, 540, 462, Math.PI / 2, false, ft.font.replace(/\d+(?:\.\d+)?px/, px.toFixed(1) + "px"), 0);
-    const ca = 162 * Math.PI / 180, ra = 18 * Math.PI / 180;
-    if(ids[0]) await socChips(ctx, ids.slice(0, 1), true, 540 + 433 * Math.cos(ca) - 28, 540 + 433 * Math.sin(ca) + 38);
-    socStamp(ctx, arch, 540 + 433 * Math.cos(ra) - 55, 540 + 433 * Math.sin(ra) - 53, 110);
+// the color line just inside the card: the franchise's on the front; on the back, the concepts' (the first along the top and left, the second along the right and bottom)
+function scBand(ctx, x, y, w, h, t, c1, c2){
+  const q = (pts, c)=>{ ctx.beginPath(); pts.forEach((p, i)=>i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1])); ctx.closePath(); ctx.fillStyle = c; ctx.fill(); }, X = x + w, Y = y + h;
+  q([[x, y], [X, y], [X - t, y + t], [x + t, y + t]], c1); q([[x, y], [x + t, y + t], [x + t, Y - t], [x, Y]], c1);
+  q([[X, y], [X, Y], [X - t, Y - t], [X - t, y + t]], c2); q([[x, Y], [X, Y], [X - t, Y - t], [x + t, Y - t]], c2);
+}
+function scRing(ctx, cx, cy, r, t, c1, c2){
+  [[c1, .75 * Math.PI, 1.75 * Math.PI], [c2, -.25 * Math.PI, .75 * Math.PI]].forEach(([c, a, b])=>{ ctx.beginPath(); ctx.arc(cx, cy, r, a, b); ctx.arc(cx, cy, r - t, b, a, true); ctx.closePath(); ctx.fillStyle = c; ctx.fill(); });
+}
+function scLineColors(m, side){
+  const fr = SOC_FR[m.room] || SOC_INK, cs = (m.c || []).map(concept).filter(Boolean);
+  return side === "front" || !cs.length ? [fr, fr] : [cs[0].color, (cs[1] || cs[0]).color];
+}
+function scShadow(ctx, on, blur, dy, a){ if(on){ ctx.shadowColor = `rgba(30,25,20,${a || .26})`; ctx.shadowBlur = scE(blur || .32); ctx.shadowOffsetY = scE(dy == null ? .1 : dy); } else { ctx.shadowColor = "transparent"; ctx.shadowBlur = 0; ctx.shadowOffsetY = 0; } }
+// her roundel, as the PJ draws it: plain, or on a white disc ringed in its color
+function scSeal(ctx, arch, x, y, w, rot, disc, shadow){
+  const pad = disc ? scE(.24) : 0, iw = w - 2 * pad, h = iw * 178 / 184 + 2 * pad;
+  ctx.save(); ctx.translate(x + w / 2, y + h / 2); if(rot) ctx.rotate(rot * Math.PI / 180); ctx.translate(-w / 2, -h / 2);
+  if(disc){ ctx.save(); if(shadow) scShadow(ctx, true, .16, .12, .2); ctx.beginPath(); ctx.ellipse(w / 2, h / 2, w / 2, h / 2, 0, 0, 2 * Math.PI); ctx.fillStyle = "#fff"; ctx.fill(); ctx.restore();
+    ctx.beginPath(); ctx.ellipse(w / 2, h / 2, w / 2 - scE(.05), h / 2 - scE(.05), 0, 0, 2 * Math.PI); ctx.lineWidth = scE(.1); ctx.strokeStyle = PJ_INK[arch] || SOC_INK; ctx.stroke(); }
+  socRoundel(ctx, arch, pad, pad, iw); ctx.restore(); return h;
+}
+// a stamp's perforated edge: white, with half-holes all round
+function scPerf(ctx, x, y, w, h, hole, step, rot, shadow){
+  ctx.save(); ctx.translate(x + w / 2, y + h / 2); if(rot) ctx.rotate(rot * Math.PI / 180); ctx.translate(-w / 2, -h / 2);
+  const pts = new Set(), add = (a, b)=>pts.add(a.toFixed(2) + "," + b.toFixed(2));
+  for(let k = 0; k * step <= w + .01; k++){ add(k * step, 0); add(k * step, h); }
+  for(let k = 1; k * step < h - .01; k++){ add(0, k * step); add(w, k * step); }
+  if(shadow){ ctx.save(); scShadow(ctx, true, .08, .06, .3); ctx.fillStyle = "#fff"; ctx.fillRect(hole * .6, hole * .6, w - hole * 1.2, h - hole * 1.2); ctx.restore(); }
+  ctx.beginPath(); ctx.rect(0, 0, w, h); ctx.clip();
+  ctx.beginPath(); ctx.rect(0, 0, w, h); pts.forEach(s=>{ const [a, b] = s.split(",").map(Number); ctx.moveTo(a + hole, b); ctx.arc(a, b, hole, 0, 2 * Math.PI); });
+  ctx.fillStyle = "#fff"; ctx.fill("evenodd"); ctx.restore();
+}
+async function scIcon(ctx, c, fg, bg, x, y, w){ const im = await mcIcon(c.id, fg, bg); if(im) ctx.drawImage(im, x, y, w, w); }
+// the postage stamp (her roundel) and a concept's stamp
+function scPostage(ctx, x, y, rot){
+  const w = scE(2.7), h = scE(3.35); scPerf(ctx, x, y, w, h, scE(.17), scE(.54), rot, true);
+  ctx.save(); ctx.translate(x + w / 2, y + h / 2); if(rot) ctx.rotate(rot * Math.PI / 180); ctx.translate(-w / 2, -h / 2);
+  const i = scE(.27), b = scE(.09); ctx.fillStyle = "#fff"; ctx.fillRect(i, i, w - 2 * i, h - 2 * i); ctx.lineWidth = b; ctx.strokeStyle = PJ_INK.KITCHEN; ctx.strokeRect(i + b / 2, i + b / 2, w - 2 * i - b, h - 2 * i - b);
+  const rw = (w - 2 * i - 2 * b) * .9, rh = rw * 178 / 184; socRoundel(ctx, "KITCHEN", (w - rw) / 2, (h - rh) / 2, rw); ctx.restore();
+}
+async function scPostTok(ctx, c, x, y, rot){
+  const w = scE(2.3), h = scE(2.8); scPerf(ctx, x, y, w, h, scE(.14), scE(.46), rot, true);
+  ctx.save(); ctx.translate(x + w / 2, y + h / 2); ctx.rotate(rot * Math.PI / 180); ctx.translate(-w / 2, -h / 2);
+  const i = scE(.24); ctx.fillStyle = c.color; ctx.fillRect(i, i, w - 2 * i, h - 2 * i); await scIcon(ctx, c, c.fg || "#FBF7EE", c.color, scE(.35), scE(.6), scE(1.6)); ctx.restore();
+}
+async function scCoin(ctx, c, on, x, y, d){
+  const r = d / 2, cx = x + r, cy = y + r, k = d / scE(3.3);
+  ctx.save(); scShadow(ctx, true, .3 * k, .14 * k, .35); ctx.beginPath(); ctx.arc(cx, cy, r + scE(.14) * k, 0, 2 * Math.PI); ctx.fillStyle = "#fff"; ctx.fill(); ctx.restore();
+  ctx.beginPath(); ctx.arc(cx, cy, r, 0, 2 * Math.PI); ctx.fillStyle = on ? c.color : "#fff"; ctx.fill();
+  ctx.lineWidth = scE(.1) * k; ctx.strokeStyle = c.color; ctx.beginPath(); ctx.arc(cx, cy, r - scE(.05) * k, 0, 2 * Math.PI); ctx.stroke();
+  if(on){ ctx.lineWidth = scE(.07) * k; ctx.strokeStyle = "rgba(255,255,255,.55)"; ctx.beginPath(); ctx.arc(cx, cy, r - scE(.165) * k, 0, 2 * Math.PI); ctx.stroke(); }
+  await scIcon(ctx, c, on ? c.fg || "#FBF7EE" : c.color, on ? c.color : "#fff", x + scE(.6) * k, y + scE(.6) * k, scE(2.1) * k);
+}
+// the inspiration's word, in its own face (kpWord)
+const SC_KP = { times:["700", "'Playfair Display',Georgia,serif", 1.56, .98], places:["400", "'Anton',Impact,sans-serif", 1.8, 1, 1], people:["400", "'Shadows Into Light',cursive", 2.05, 1.2],
+  cultures:["400", "'Great Vibes',cursive", 2.3, .86], occasions:["700", "'Courier New',Courier,monospace", 1, .415, 1], flavors:["400", "'Bungee',sans-serif", 1.18, .53] };
+function scWord(ctx, id, cx, cy, em, die){
+  const t = cv2Type(id), k = SC_KP[id]; if(!t || !k) return;
+  const font = scF(k[1], em * (die ? k[3] : k[2]), k[0]), s = k[4] ? t.label.toUpperCase() : t.label;
+  ctx.save(); ctx.font = font; ctx.fillStyle = SOC_INK; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText(s, cx, cy); ctx.restore();
+}
+function scDie(ctx, id, x, y, d){
+  ctx.save(); scShadow(ctx, true, .3 * d / scE(3.1), .14 * d / scE(3.1), .3); mcRR(ctx, x, y, d, d, d * .55 / 3.1); ctx.fillStyle = "#fff"; ctx.fill(); ctx.restore();
+  ctx.lineWidth = d * .1 / 3.1; ctx.strokeStyle = SOC_INK; mcRR(ctx, x + ctx.lineWidth / 2, y + ctx.lineWidth / 2, d - ctx.lineWidth, d - ctx.lineWidth, d * .5 / 3.1); ctx.stroke();
+  scWord(ctx, id, x + d / 2, y + d / 2, d / scE(3.1) * 1, true);
+}
+// a concept's chip, and a typed line that has chips in it (pjCons)
+async function scChipLine(ctx, ids, text, x, base, size, w, align){
+  const font = scF(SC_TY, size), cs = ids.map(concept).filter(Boolean), chip = scE(size * 1.35), gap = scE(size * .3), sep = " \u00b7 ";
+  const parts = []; cs.forEach((c, i)=>parts.push({ c, t:c.name + (i < cs.length - 1 ? " " : "") }));
+  const tail = (cs.length && text ? sep : "") + (text || "");
+  let total = parts.reduce((a, p)=>a + chip + gap + scW(ctx, font, p.t), 0) + scW(ctx, font, tail);
+  let cx = align === "center" ? x + (w - total) / 2 : x;
+  for(const p of parts){ ctx.save(); mcRR(ctx, cx, base + scE(size * .32) - chip, chip, chip, scE(size * .28)); ctx.fillStyle = p.c.color; ctx.fill(); ctx.restore();
+    await scIcon(ctx, p.c, p.c.fg || "#FBF7EE", p.c.color, cx + scE(size * .2), base + scE(size * .32) - chip + scE(size * .2), scE(size * .95)); cx += chip + gap;
+    scTxt(ctx, p.t, cx, base, font); cx += scW(ctx, font, p.t); }
+  if(tail) scTxt(ctx, scCut(ctx, font, tail, x + w - cx), cx, base, font);
+}
+const scChipN = (ids, text)=>(ids || []).map(concept).filter(Boolean).reduce((a, c)=>a + 3 + c.name.length + 1, 0) + (text ? text.length + 3 : 0);
+
+// ---- the postcard (Kitchen): 20 x 13.33em
+async function scPostcard(ctx, m, side, v, I){
+  const X = scX, Y = scX, W = 20, H = 13.33, [c1, c2] = scLineColors(m, side);
+  ctx.save(); scShadow(ctx, true); ctx.fillStyle = "#fff"; ctx.fillRect(X(0), Y(0), scE(W), scE(H)); ctx.restore();
+  if(side === "front"){
+    const fsD = Math.max(.6, Math.min(1.02, 10.4 / (.45 * Math.max(1, I.dish.length)))), lF = scLbl(I.top.length, 7.4, .5);
+    const dF = scF(scHand(v), fsD), tF = scF(SC_TY, lF), lhD = scE(fsD * 1.15), lhL = scE(lF * 1.3), sh = Math.max(lhD, lhL);
+    const top = Y(H - .6) - sh, ph = top - scE(.34) - Y(.6), ps = m.p || [], one = m.bite;
+    const has = ps.some(p=>p && (p.k || p.id || p.img));
+    if(has){ const pw = one ? scE(18.8) : (scE(18.8) - scE(.3)) / 2;
+      socPhoto(ctx, await socImg(ps[0]), ps[0], X(.6), Y(.6), pw, ph); if(!one) socPhoto(ctx, await socImg(ps[1]), ps[1], X(.6) + pw + scE(.3), Y(.6), pw, ph); }
+    else if(m.insp) scWord(ctx, m.insp, X(10), Y(.6) + ph / 2, 1.35);
+    const bD = scBase(ctx, dF, 0, lhD), bL = scBase(ctx, tF, 0, lhL), base = top + Math.max(bD, bL), lw = scW(ctx, tF, I.top);
+    scTxt(ctx, scCut(ctx, dF, I.dish, scE(18.5) - lw - scE(.6)), X(.75), base, dF); scTxt(ctx, I.top, X(19.25), base, tF, { align:"right" });
+    scBand(ctx, X(.2), Y(.2), scE(W - .4), scE(H - .4), Math.max(2, scE(.25)), c1, c2);
+    scPostage(ctx, X(W - .95 - 2.7), Y(.95), 0);
     return;
   }
-  socFrame(ctx, H);
-  const chipW = ids.length ? ids.length * 66 - 10 : 0;
-  if(m.type === "slide"){
-    const p = (m.p || [])[0]; socPhoto(ctx, await socImg(p), p, P, P, 640, H - 2 * P);
-    const x = P + 640 + 34, w = R - x;
-    socKT(ctx, v, b.kick, b.dish, x, P, w, 6, true);
-    await socChips(ctx, ids, true, x, B); socStamp(ctx, arch, R - 110, B - 106, 110);
+  // the back: the message on the left, the stamps and the addresses on the right
+  const x0 = X(1.15), y0 = Y(1.05), hh = scE(11.23), w1 = scE(9.351), cw = w1 - scE(1.07);
+  ctx.fillStyle = SOC_INK; ctx.fillRect(x0 + w1 - scE(.07), y0, scE(.07), hh);
+  const kF = scLbl(I.top.length, 8.3, .5), gF = scLbl(I.game.length, 8.3, .5), tf = scF(SC_TY, kF), gf = scF(SC_TY, gF), df = scF(scHand(v), .8);
+  let y = y0; scTxt(ctx, I.top, x0, scBase(ctx, tf, y, scE(kF * 1.4)), tf); y += scE(kF * 1.4);
+  if(I.dish){ const dl = scWrap(ctx, df, I.dish, cw); dl.forEach(l=>{ scTxt(ctx, l, x0, scBase(ctx, df, y, scE(.92)), df); y += scE(.92); }); y += scE(.16); }
+  if(I.game){ scTxt(ctx, scCut(ctx, gf, I.game, cw), x0, scBase(ctx, gf, y, scE(gF * 1.4)), gf); y += scE(gF * 1.4 + gF * .35); }
+  const words = (m.rows || []).map(r=>r[1]).join("\n");
+  const L = scFit(ctx, k=>{ const f = scF(scHand(v), .88 * k), lh = scE(.88 * k * 1.3); const lines = scWrap(ctx, f, words, cw).map(t=>({ t, font:f, w:cw })); return { lines, lh, h:lines.length * lh }; }, y0 + hh - y);
+  const hl = ((m.c || []).map(concept).filter(Boolean)[0] || {}).color || SOC_FR[m.room];
+  L.lines.forEach((l, i)=>scTxt(ctx, l.t, x0, scBase(ctx, l.font, y + i * L.lh, L.lh), l.font, { hl }));
+  const rx = x0 + w1 + scE(1), rw = X(18.85) - rx, lf = scF(SC_TY, .56), vf = scF(scHand(v), .86);
+  let yb = y0 + hh;
+  [["To", m.to], ["From", m.from]].forEach(([lab, val])=>{ if(!val) return;
+    const lw = scW(ctx, lf, lab), vl = scWrap(ctx, vf, val, rw - lw - scE(.35)), h = Math.max(scE(.728), vl.length * scE(.989));
+    ctx.fillStyle = SOC_INK; ctx.fillRect(rx, yb - scE(.07), rw, scE(.07));
+    const top = yb - scE(.07) - h, b0 = scBase(ctx, vf, top, scE(.989));
+    scTxt(ctx, lab, rx, b0, lf); vl.forEach((l, i)=>scTxt(ctx, l, rx + lw + scE(.35), b0 + i * scE(.989), vf));
+    yb = top - scE(.5); });
+  const cs = (m.c || []).map(concept).filter(Boolean); let sx = X(18.85) - scE(2.7);
+  scPostage(ctx, sx, y0, 0);
+  for(let i = cs.length - 1; i >= 0; i--){ sx -= scE(.1) + scE(2.3); await scPostTok(ctx, cs[i], sx, y0 + scE(.2), i ? 2.5 : -2); }
+  scBand(ctx, X(.2), Y(.2), scE(W - .4), scE(H - .4), Math.max(2, scE(.25)), c1, c2);
+}
+
+// ---- the plate (Competition): a 20em circle
+async function scPlate(ctx, m, side, v, I){
+  const cx = scX(10), cy = scX(10), [c1, c2] = scLineColors(m, side);
+  ctx.save(); scShadow(ctx, true); ctx.beginPath(); ctx.arc(cx, cy, scE(10), 0, 2 * Math.PI); ctx.fillStyle = "#fff"; ctx.fill(); ctx.restore();
+  if(side === "front"){
+    const p = (m.p || [])[0]; ctx.save(); ctx.beginPath(); ctx.arc(cx, cy, scE(8.1), 0, 2 * Math.PI); ctx.clip(); socPhoto(ctx, await socImg(p), p, cx - scE(8.1), cy - scE(8.1), scE(16.2), scE(16.2)); ctx.restore();
+    scRing(ctx, cx, cy, scE(8.58), Math.max(2, scE(.25)), c1, c2);
+    const ts = 1.25 * Math.min(1, 30 / Math.max(1, I.dish.length)), bs = .74 * Math.min(1, 30 / Math.max(1, I.top.length));
+    socArc(ctx, I.dish, cx, cy, scE(8.66), -Math.PI / 2, true, scF(scBrush(v), ts), scE(.15));
+    socArc(ctx, I.top.toUpperCase(), cx, cy, scE(9.52), Math.PI / 2, false, scF(SC_TY, bs), scE(.1));
+    scSeal(ctx, "COMPETITION", scX(20 - .8 - 3.9), scX(20 - 3.85) - scE(3.79), scE(3.9), 0, true);
     return;
   }
-  // the postcard and the polaroid: the photo above; under it, concept cards, the kicker and title, the roundel
-  const mx = P + chipW + (chipW ? 24 : 0), mw = R - 110 - 24 - mx;
-  const kh = socKT(ctx, v, b.kick, b.dish, mx, 0, mw, 2, false), rowH = Math.max(106, kh);
-  let rowB;
-  if(m.type === "postcard"){
-    rowB = B; const ph = rowB - rowH - SOC_GAP - P, pw = (R - P - 14) / 2, ps = m.p || [];
-    if(m.bite) socPhoto(ctx, await socImg(ps[0]), ps[0], P, P, R - P, ph);
-    else { socPhoto(ctx, await socImg(ps[0]), ps[0], P, P, pw, ph); socPhoto(ctx, await socImg(ps[1]), ps[1], P + pw + 14, P, pw, ph); }
+  scRing(ctx, cx, cy, scE(9.38), Math.max(2, scE(.25)), c1, c2);
+  scSeal(ctx, "COMPETITION", scX(10 - 1.45), scX(1), scE(2.9), 0, false);
+  const coins = pjCoins(m), d = scE(3.3 * .52); let x = scX(20 - 11.908) - coins.length * d + (coins.length - 1) * scE(.35 * .52);
+  for(const [c, on] of coins){ await scCoin(ctx, c, on, x, scX(4.9 * .52), d); x += d - scE(.35 * .52); }
+  if(m.insp && cv2Type(m.insp)) scDie(ctx, m.insp, scX(11.908), scX(4.9 * .52), scE(3.1 * .52));
+  const x0 = scX(2.4), w = scE(15.2), mid = cx; let y = scX(4.05);
+  const kF = scLbl(I.top.length, 15, .5), gF = scLbl(I.game.length, 15, .56), kf = scF(SC_TY, kF), gf = scF(SC_TY, gF), df = scF(scBrush(v), 1.2);
+  scTxt(ctx, I.top, mid, scBase(ctx, kf, y, scE(kF * 1.3)), kf, { align:"center" }); y += scE(kF * 1.3 + kF * .1);
+  scTxt(ctx, scCut(ctx, df, I.dish, w), mid, scBase(ctx, df, y, scE(1.32)), df, { align:"center", stroke: v === "hand" ? 0 : scE(.036) }); y += scE(1.32);
+  if(I.game){ y += scE(gF * .25); scTxt(ctx, scCut(ctx, gf, I.game, w), mid, scBase(ctx, gf, y, scE(gF * 1.3)), gf, { align:"center" }); y += scE(gF * 1.3 + gF * .55); }
+  if(m.stars){
+    const lf = scF(SC_TY, .58), rowH = scE(1.246), rule = yy=>{ ctx.fillStyle = SOC_INK; ctx.fillRect(x0, yy, w, scE(.06)); };
+    m.stars.forEach(([name, n])=>{ rule(y); y += scE(.06); const b = scBase(ctx, lf, y + scE(.15), scE(.946)); scTxt(ctx, name, x0, b, lf);
+      for(let i = 0; i < 5; i++) socStar(ctx, x0 + w - scE(.36) - (4 - i) * scE(.74), b - scE(.29), scE(.34), i < n); y += rowH; });
+    rule(y); y += scE(.06); const hf = scF(scHand(v), 1.1), b = scBase(ctx, hf, y + scE(.15), scE(1.21)); scTxt(ctx, "Total", x0, b, lf); scTxt(ctx, m.total || "", x0 + w, b, hf, { align:"right" }); y += scE(1.51); rule(y);
+  }
+  // the notes: centred, the lines shorter as the circle closes
+  const top = m.stars ? 13 : 6.6, hgt = m.stars ? 5.85 : 12.2, one = (m.rows || []).length === 1 && !m.stars, R = 8.75;
+  const chord = (a, b)=>{ const yy = Math.abs(a - 10) > Math.abs(b - 10) ? a : b; return 2 * Math.sqrt(Math.max(0, R * R - (yy - 10) * (yy - 10))); };
+  const lay = k=>{ const lh = 1.12 * k, out = []; let yy = top;
+    (m.rows || []).forEach(r=>{ yy += .2 * k; const toks = (one ? [] : [{ t:r[0], f:scF(SC_TY, .6 * k), lab:1 }]).concat(String(r[1]).split(/\s+/).filter(Boolean).map(t=>({ t, f:scF(scHand(v), .88 * k) })));
+      let line = [], lw = 0; const avail = ()=>scE(chord(yy, yy + lh)), sp = t=>scW(ctx, t.f, " ") + (t.lab ? scE(.3 * k) : 0);
+      toks.forEach(t=>{ const tw = scW(ctx, t.f, t.t); if(line.length && lw + tw > avail()){ out.push({ toks:line, y:yy, w:lw, lh:scE(lh) }); yy += lh; line = []; lw = 0; } if(line.length) lw += sp(line[line.length - 1]); line.push(t); lw += tw; });
+      if(line.length){ out.push({ toks:line, y:yy, w:lw, lh:scE(lh) }); yy += lh; } });
+    return { out, h:yy - top }; };
+  let k = 1, L = lay(k); while(L.h > hgt && k > .62){ k -= .04; L = lay(k); }
+  if(L.h > hgt){ SOC_CUT = true; L.out = L.out.filter(l=>l.y + 1.12 * k <= top + hgt + .01); }
+  L.out.forEach(l=>{ let xx = mid - l.w / 2; const hf = scF(scHand(v), .88 * k), b = scBase(ctx, hf, scX(l.y), l.lh);
+    l.toks.forEach((t, i)=>{ scTxt(ctx, t.t, xx, b, t.f); xx += scW(ctx, t.f, t.t) + (i < l.toks.length - 1 ? scW(ctx, t.f, " ") + (t.lab ? scE(.3 * k) : 0) : 0); }); });
+}
+
+// ---- the polaroid (Community): 20 x 24em
+async function scPola(ctx, m, side, v, I){
+  const X = scX, W = 20, H = 24, [c1, c2] = scLineColors(m, side);
+  ctx.save(); scShadow(ctx, true); ctx.fillStyle = "#fff"; ctx.fillRect(X(0), X(0), scE(W), scE(H)); ctx.restore();
+  if(side === "front"){
+    const p = (m.p || [])[0]; socPhoto(ctx, await socImg(p), p, X(.85), X(.85), scE(18.3), scE(18.5));
+    const df = scF(scBrush(v), 1.62), y = X(19.77); scTxt(ctx, scCut(ctx, df, I.dish, scE(18)), X(1), scBase(ctx, df, y, scE(1.8144)), df);
+    const ts = I.top.length > 30 ? 29.4 / I.top.length : .98, tf = scF(SC_TY, ts); scTxt(ctx, I.top, X(1), scBase(ctx, tf, y + scE(1.8144) + scE(ts * .15), scE(ts * 1.2)), tf);
   } else {
-    const sq = R - P, p = (m.p || [])[0]; socPhoto(ctx, await socImg(p), p, P, P, sq, sq);
-    const top = P + sq + SOC_GAP; rowB = top + (B - top + rowH) / 2;
+    const x0 = X(1.5), w = scE(17), kF = scLbl(I.top.length, 16.8, .62), cF = scLbl(scChipN(m.c, I.game), 16.8, .72), kf = scF(SC_TY, kF), df = scF(scBrush(v), 1.4);
+    let y = X(2.3); scTxt(ctx, I.top, x0, scBase(ctx, kf, y, scE(kF * 1.4)), kf); y += scE(kF * 1.6);
+    scWrap(ctx, df, I.dish, w).forEach(l=>{ scTxt(ctx, l, x0, scBase(ctx, df, y, scE(1.54)), df, { stroke: v === "hand" ? 0 : scE(.042) }); y += scE(1.54); });
+    y += scE(cF * .35); await scChipLine(ctx, (m.c || []).slice(0, 2), I.game, x0, scBase(ctx, scF(SC_TY, cF), y, scE(cF * 1.4)), cF, w); y += scE(cF * 1.4 + cF * .75);
+    const words = (m.rows || []).map(r=>r[1]).join("\n");
+    const L = scFit(ctx, k=>{ const f = scF(scHand(v), 1.34 * k), lh = scE(1.34 * k * 1.32); const lines = scWrap(ctx, f, words, w).map(t=>({ t, font:f, w })); return { lines, lh, h:lines.length * lh }; }, scE(14.5));
+    const hl = ((m.c || []).map(concept).filter(Boolean)[0] || {}).color || SOC_FR[m.room];
+    L.lines.forEach((l, i)=>scTxt(ctx, l.t, x0, scBase(ctx, l.font, y + i * L.lh, L.lh), l.font, { hl }));
   }
-  socKT(ctx, v, b.kick, b.dish, mx, rowB - kh, mw, 2, true);
-  await socChips(ctx, ids, true, P, rowB); socStamp(ctx, arch, R - 110, rowB - 106, 110);
+  scBand(ctx, X(.28), X(.28), scE(W - .56), scE(H - .56), Math.max(2, scE(.25)), c1, c2);
+  scSeal(ctx, "COMMUNITY", X(10 - 1.55), X(-1.5), scE(3.1), 0, true, true);
 }
-async function socBack(ctx, m, v, b, H){
-  const ids = (m.c || []).slice(0, 2), arch = SOC_ARCH[m.room] || "", rows = (m.rows || []).filter(r=>r && r[1]);
-  const story = rows.find(r=>/story behind/i.test(r[0])), notes = rows.filter(r=>r !== story);
-  if(m.type === "plate"){
-    socRings(ctx);
-    const x = 190, w = 700, top = 180, bot = 900;
-    let y = top + socKT(ctx, v, b.back, b.dish, x, top, w, 2, true) + 24;
-    const fk = socF("kick"), fg = socF("game");
-    if(m.stars && m.stars.length){
-      const line = yy=>socLine(ctx, x, yy, x + w, yy, 1.5, .6);
-      line(y);
-      m.stars.forEach(([name, n])=>{ socDraw(ctx, fk, socLines(ctx, fk, name, w - 190, 1), x, y + 11);
-        for(let i = 0; i < 5; i++) socStar(ctx, x + w - 13 - (4 - i) * 30, y + 25, 12, i < n); y += 50; line(y); });
-      socDraw(ctx, fk, ["TOTAL"], x, y + 12); socDraw(ctx, fg, [String(m.total || "")], x + w, y + 11, "right"); y += 54; line(y); y += 22;
+
+// ---- the notebook page and the blue book (Classroom): white paper, the lines in the unit's concept colors (Dec 25, 8:11 am)
+function scTornPath(ctx, m, back, H){
+  const poly = pjTorn(pjSeed(m.id), back).replace(/^polygon\(|\)$/g, "").split(","), px = s=>{ s = s.trim(); return s === "0" ? 0 : s.endsWith("%") ? parseFloat(s) / 100 : 0; };
+  ctx.beginPath(); poly.forEach((pt, i)=>{ const [a, b] = pt.trim().split(/\s+/), x = scX(px(a) * 20), y = scX(px(b) * H); i ? ctx.lineTo(x, y) : ctx.moveTo(x, y); }); ctx.closePath();
+}
+async function scTaped(ctx, p, x, y, w, h, rot, k1, k2){
+  ctx.save(); ctx.translate(scX(x + w / 2), scX(y + h / 2)); ctx.rotate(rot * Math.PI / 180); ctx.translate(-scE(w / 2), -scE(h / 2));
+  ctx.save(); scShadow(ctx, true, .16, .06, .32); ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, scE(w), scE(h)); ctx.restore();
+  socPhoto(ctx, await socImg(p), p, scE(.34), scE(.34), scE(w - .68), scE(h - .68));
+  [[-1.55, -36, k1], [w - 4.5 + 1.55, 36, k2]].forEach(([tx, a, col])=>{ ctx.save(); ctx.translate(scE(tx + 2.25), scE(.2 + .575)); ctx.rotate(a * Math.PI / 180);
+    const tw = scE(4.5), th = scE(1.15); ctx.beginPath(); const zz = [[0,.1],[.03,0],[.97,0],[1,.13],[.97,.26],[1,.4],[.97,.54],[1,.68],[.97,.83],[1,1],[.03,1],[0,.87],[.03,.74],[0,.6],[.03,.46],[0,.32],[.03,.19]];
+    zz.forEach(([a2, b2], i)=>{ const xx = -tw / 2 + a2 * tw, yy = -th / 2 + b2 * th; i ? ctx.lineTo(xx, yy) : ctx.moveTo(xx, yy); }); ctx.closePath(); ctx.clip();
+    ctx.globalAlpha = .86; ctx.fillStyle = col; ctx.fillRect(-tw / 2, -th / 2, tw, th); ctx.fillStyle = "rgba(255,255,255,.22)"; for(let s = -tw / 2; s < tw / 2; s += scE(.44)) ctx.fillRect(s, -th / 2, scE(.16), th); ctx.restore(); });
+  ctx.restore();
+}
+function scMix(hex, k){ const n = parseInt(hex.slice(1), 16), f = c=>Math.round(c * k + 255 * (1 - k)); return `rgb(${f(n >> 16)},${f((n >> 8) & 255)},${f(n & 255)})`; }
+async function scBook(ctx, m, side, v, I){
+  const bb = m.type === "bb", back = side === "back", W = 20, H = bb ? 24.4 : 25, X = scX, cs = (m.c || []).map(concept).filter(Boolean);
+  const pm = cs[0] ? cs[0].color : "#B9B6AE", pr = scMix((cs[1] || cs[0] || { color:"#9C9A93" }).color, .58), k1 = cs[0] ? cs[0].color : "#E6DABB", k2 = cs[1] ? cs[1].color : k1;
+  ctx.save(); scShadow(ctx, true); if(bb) ctx.beginPath(), ctx.rect(X(0), X(0), scE(W), scE(H)); else scTornPath(ctx, m, back, H); ctx.fillStyle = "#fff"; ctx.fill(); ctx.restore();
+  ctx.save(); if(bb){ ctx.beginPath(); ctx.rect(X(0), X(0), scE(W), scE(H)); } else scTornPath(ctx, m, back, H); ctx.clip();
+  const margin = left=>{ ctx.fillStyle = pm; [2.45, 2.7].forEach(a=>ctx.fillRect(left ? X(a) : X(W - a - .1), X(0), scE(.1), scE(H))); };
+  const has = !!((m.p || [])[0] && (m.p[0].k || m.p[0].id || m.p[0].img));
+  if(!back){
+    if(!bb){
+      margin(true); ctx.fillStyle = pr; for(let y = 3.05 + 1.2; y < H; y += 1.27) ctx.fillRect(X(0), X(y), scE(W), scE(.07));
+      const kF = scLbl(I.top.length, 12.4, .56), kf = scF(SC_TY, kF); scTxt(ctx, I.top, X(W - 1.15), scBase(ctx, kf, X(1.5), scE(kF * 1.3)), kf, { align:"right" });
+      if(has) await scTaped(ctx, m.p[0], 3.55, 4.55, 14.7, 11.4, -1.4, k1, k2);
+      const cls = pjDishCls(I.dish), big = !has, fs = big ? (cls === " is-xl" ? 1.25 : cls === " is-long" ? 1.6 : 2) : (cls === " is-xl" ? 1 : cls === " is-long" ? 1.2 : 1.45), lh = big ? (cls === " is-xl" ? 1.27 : 2.54) : (cls === " is-xl" ? 1.27 : 2.54);
+      const df = scF(scHand(v), fs), x0 = 3.5, w = W - x0 - (big ? 2.2 : 4.7); let y = X(big ? 6.3 : 16.62);
+      scWrap(ctx, df, I.dish, scE(w)).slice(0, big ? 5 : 3).forEach(l=>{ scTxt(ctx, l, X(x0), scBase(ctx, df, y, scE(lh)), df); y += scE(lh); });
+      ctx.restore(); scSeal(ctx, "CLASSROOM", X(W - .95 - 3.45), X(H - 1) - scE(3.45 * 178 / 184), scE(3.45), -8);
+      return;
     }
-    const lw = 150, vw = w - lw - 16, list = notes.length ? notes : story ? [story] : [];
-    const room = bot - 106 - 24 - y, vr = r=>socW(ctx, fk, r[0].toUpperCase()) > lw ? w : vw;      // a long label sits above its words
-    let k = 1; const need = ()=>list.reduce((a, r)=>{ const f = socF("words", v, k), n = socLines(ctx, f, r[1], vr(r)).length * f.lh; return a + (vr(r) === w ? fk.lh + 6 + n : Math.max(fk.lh, n)) + 10; }, 0);
-    while(need() > room && k > .72) k -= .04;
-    let left = room;
-    list.forEach(r=>{ const f = socF("words", v, k), wide = vr(r) === w, max = Math.max(1, Math.floor((left - (wide ? fk.lh + 6 : 0)) / f.lh));
-      if(left < f.lh) return;
-      const vl = socLines(ctx, f, r[1], vr(r), max);
-      if(wide){ socDraw(ctx, fk, socLines(ctx, fk, r[0], w, 1), x, y); socDraw(ctx, f, vl, x, y + fk.lh + 6); const hh = fk.lh + 6 + vl.length * f.lh; y += hh + 10; left -= hh + 10; }
-      else { socDraw(ctx, fk, socLines(ctx, fk, r[0], lw, 1), x, y + (f.lh - fk.lh) / 2); socDraw(ctx, f, vl, x + lw + 16, y); const hh = Math.max(fk.lh, vl.length * f.lh); y += hh + 10; left -= hh + 10; }
-    });
-    await socChips(ctx, ids, false, x, bot); socStamp(ctx, arch, x + w - 110, bot - 106, 110);
+    // the blue book's cover, white now: EXAMINATION BOOK, the photo taped on, the label
+    ctx.lineWidth = Math.max(1, scE(.09)); ctx.strokeStyle = pm; ctx.strokeRect(X(.5) + ctx.lineWidth / 2, X(.5) + ctx.lineWidth / 2, scE(W - 1) - ctx.lineWidth, scE(H - 1) - ctx.lineWidth);
+    const tf = scF(SC_TY, 1.04, 700); scTxt(ctx, "EXAMINATION BOOK", X(10) + scE(.07), scBase(ctx, tf, X(1.3), scE(1.04)), tf, { align:"center", ls:scE(.1456) });
+    ctx.fillStyle = pr; const rw = scE(11.4 * 1.04), ry = X(1.3) + scE(1.04) + scE(.42 * 1.04); ctx.fillRect(X(10) - rw / 2, ry, rw, scE(.07 * 1.04)); ctx.fillRect(X(10) - rw / 2, ry + scE(.16 * 1.04) - scE(.07 * 1.04), rw, scE(.07 * 1.04));
+    if(has) await scTaped(ctx, m.p[0], 2.65, 4.3, 14, 10.5, 1.2, k1, k2);
+    const ly = has ? 16.25 : 7, lh = has ? 6.3 : 10;
+    ctx.save(); scShadow(ctx, true, .09, .04, .16); ctx.fillStyle = "#fff"; ctx.fillRect(X(2.2), X(ly), scE(15.6), scE(lh)); ctx.restore();
+    ctx.lineWidth = scE(.08); ctx.strokeStyle = pm; ctx.strokeRect(X(2.2) + ctx.lineWidth / 2, X(ly) + ctx.lineWidth / 2, scE(15.6) - ctx.lineWidth, scE(lh) - ctx.lineWidth);
+    const cls = pjDishCls(I.dish), fs = (has ? 1 : 1.32) * (cls === " is-xl" ? .92 : cls === " is-long" ? 1.1 : 1.32), df = scF(scHand(v), fs), dl = scWrap(ctx, df, I.dish, scE(11.05)).slice(0, has ? 3 : 5);
+    const lF = scLbl(I.top.length, 11.6, .52), lf = scF(SC_TY, lF), th = dl.length * scE(fs * 1.1) + scE(.32) + scE(lF * 1.3); let y = X(ly) + (scE(lh) - th) / 2;
+    dl.forEach(l=>{ scTxt(ctx, l, X(3.15), scBase(ctx, df, y, scE(fs * 1.1)), df); y += scE(fs * 1.1); }); y += scE(.32); scTxt(ctx, I.top, X(3.15), scBase(ctx, lf, y, scE(lF * 1.3)), lf);
+    ctx.restore(); scSeal(ctx, "CLASSROOM", X(W - 1.5 - 3.5), X(has ? 17.65 : 13.5), scE(3.5), 9);
     return;
   }
-  socFrame(ctx, H);
-  const P = SOC_PAD, R = SOC_W - P, B = H - P, W = R - P;
-  const hh = socKT(ctx, v, b.back, b.dish, P, P, W, 2, true), top = P + hh + SOC_GAP, bot = B - 106 - SOC_GAP;
-  if(m.type === "postcard" && !m.bite){
-    const lw = Math.round((W - 34) * 1.2 / 2.2), rx = P + lw + 34, rw = R - rx;
-    socGrid(ctx, v, [rows.map(r=>({ label:r[0], value:r[1], span:3 }))].filter(r=>r.length), P, top, lw - 34, bot - top, 30, 22);
-    socLine(ctx, P + lw, top, P + lw, bot, 1.5, .8);
-    const fk = socF("kick"), fw = socF("words", v), rowH = Math.max(fk.lh, fw.lh) + 8;
-    [["From", m.from], ["To", m.to]].reverse().reduce((yb, [lab, val])=>{
-      const lx = socW(ctx, fk, lab.toUpperCase()) + 14, y = yb - rowH;
-      socDraw(ctx, fk, [lab.toUpperCase()], rx, y + (fw.lh - fk.lh) / 2); socDraw(ctx, fw, socLines(ctx, fw, val || "", rw - lx, 1), rx + lx, y);
-      socLine(ctx, rx, yb, R, yb, 1.5, .6); return y - 20; }, bot);
-  } else if(m.type === "slide"){
-    const T = v=>String(v == null ? "" : v).trim(), ch = T(m.title) !== b.dish ? T(m.title) : "";
-    const r1 = [].concat(ch ? [{ label:"The challenge", value:ch, game:true, span:2 }] : [], m.rate ? [{ label:"Rank", value:m.rate }] : []);
-    const r2 = (story ? [story] : []).concat(notes).slice(0, 3).map((r, i, a)=>({ label:r[0], value:r[1], span: a.length === 1 ? 3 : 1 }));
-    socGrid(ctx, v, [r1, r2].filter(r=>r.length), P, top, W, bot - top, 30, 26);
-  } else {
-    socGrid(ctx, v, rows.map(r=>[{ label:r[0], value:r[1], span:3 }]), P, top, W, bot - top, 30, 22);
-  }
-  await socChips(ctx, ids, false, P, B); socStamp(ctx, arch, R - 110, B - 106, 110);
+  // the back: the page turned over, or the blue book opened; the header, then the writing on the lines
+  margin(bb);
+  if(bb){ ctx.fillStyle = "#A3A19A"; [H * .22, H * .22 + 10.8].forEach(t=>{ mcRR(ctx, X(.3), X(t), scE(.24), scE(2.1), scE(.08)); ctx.fill(); }); }
+  const bl = bb ? 3.3 : 1.3, br = bb ? 1.2 : 3.25, hw = W - bl - br - 3.9, kF = scLbl(I.top.length, 11.2, .52), cF = scLbl(scChipN(m.c, I.game), 11.2, .52), kf = scF(SC_TY, kF);
+  let y = X(1.05); scTxt(ctx, I.top, X(bl), scBase(ctx, kf, y, scE(kF * 1.4)), kf); y += scE(kF * 1.4);
+  const df = scF(scHand(v), 1.2); y += scE(.12); scWrap(ctx, df, I.dish, scE(hw)).forEach(l=>{ scTxt(ctx, l, X(bl), scBase(ctx, df, y, scE(1.296)), df, { stroke: v === "hand" ? 0 : scE(.036) }); y += scE(1.296); }); y += scE(.168);
+  await scChipLine(ctx, (m.c || []).slice(0, 2), I.game, X(bl), scBase(ctx, scF(SC_TY, cF), y, scE(cF * 1.4)), cF, scE(hw)); y += scE(cF * 1.4) + scE(.3);
+  const top = y, bot = X(H - .8), tw = scE(W - bl - br), rows = pjClassRows(m);
+  const L = scFit(ctx, k=>{ const F = .86 * k, lh = scE(1.42 * F), hf = scF(scHand(v), F), lf = scF(SC_TY, .6 * F), gf = scF(SC_TY, .72 * F), sp = scW(ctx, hf, " "), lines = [];
+    rows.forEach(r=>{ const vf = r[2] ? gf : hf, lw = scW(ctx, lf, r[0]) + scE(.24 * F) + sp, words = String(r[1]).split(/\s+/).filter(Boolean);
+      let line = "", first = true; const wd = ()=>first ? tw - lw : tw;
+      const push = ()=>{ lines.push({ t:line, font:vf, w:wd(), lab: first ? r[0] : "", lf, lx: first ? lw : 0 }); line = ""; first = false; };
+      words.forEach(wd2=>{ const t = line ? line + " " + wd2 : wd2; if(line && scW(ctx, vf, t) > wd()) push(), line = wd2; else line = t; });
+      push(); });
+    return { lines, lh, h:lines.length * lh, F, hf }; }, bot - top);
+  ctx.fillStyle = pr; for(let yy = top - scE(.32 * L.F) + scE(1.35 * L.F); yy < bot; yy += L.lh) ctx.fillRect(X(0), yy, scE(W), scE(.07 * L.F));
+  L.lines.forEach((l, i)=>{ const b = scBase(ctx, L.hf, top + i * L.lh, L.lh); if(l.lab) scTxt(ctx, l.lab, X(bl), b, l.lf); scTxt(ctx, l.t, X(bl) + l.lx, b, l.font, { hl: l.font === L.hf ? k1 : "" }); });
+  ctx.restore();
+  scSeal(ctx, "CLASSROOM", X(W - br - .1 - 3.5), X(.85), scE(3.5), 8);
 }
+async function socCard(ctx, m, side, v, H){
+  socPaper(ctx, SOC_W, H);
+  const I = pjInfo(m);
+  if(m.type === "postcard") return scPostcard(ctx, m, side, v, I);
+  if(m.type === "plate") return scPlate(ctx, m, side, v, I);
+  if(m.type === "pola"){ ctx.save(); ctx.translate(0, scE(SOC_POLA)); await scPola(ctx, m, side, v, I); ctx.restore(); return; }   // room above for the roundel that sits over its top edge
+  if(pjIsBook(m.type)) return scBook(ctx, m, side, v, I);
+}
+
 // the card as a picture; scale < 1 for a smaller copy (From the table)
 async function socCanvas(m, side, scale, voice){
   const H = SOC_H[m && m.type]; if(!H) return null; scale = scale || 1;
@@ -11137,8 +11334,7 @@ async function socCanvas(m, side, scale, voice){
   const cv = document.createElement("canvas"); cv.width = Math.round(SOC_W * scale); cv.height = Math.round(H * scale);
   const ctx = cv.getContext("2d"); ctx.scale(scale, scale);
   SOC_R = socRng((m.id || m.ref || "") + "|" + side);
-  const v = voice || socVoice(m), b = socBits(m);
-  if(side === "back") await socBack(ctx, m, v, b, H); else await socFront(ctx, m, v, b, H);
+  await socCard(ctx, m, side === "back" ? "back" : "front", voice || socVoice(m), H);
   return cv;
 }
 // A card's front and back, always both (Ms. Maz, Dec 23): a phone's share sheet, or two downloads on a computer
@@ -11168,7 +11364,7 @@ async function pjSave(btn){
 
 /* From the table (Community): the newest card from each franchise in her public journal, as its front; an outline
    until a franchise has one. A tap opens it, lifted, in her journal. */
-const CSM_TABLE = [["community","Community","pola"],["competition","Competition","plate"],["classroom","Classroom","slide"],["kitchen","Kitchen","postcard"]];
+const CSM_TABLE = [["community","Community","pola"],["competition","Competition","plate"],["classroom","Classroom","nb"],["kitchen","Kitchen","postcard"]];
 const CSM_THUMBS = new Map();
 function csmTableHTML(){
   return CSM_TABLE.map(([room, name, type])=>`<div class="csm-slot csm-r-${room}" data-room="${room}">
@@ -11335,7 +11531,8 @@ function ckBuilderHTML(){
           <div class="cf-field ck-k-only ck-k-pc"><label for="ck-myname">Your Cooking Show name</label>
             <div class="ck-kname"><span>to</span><input type="text" id="ck-myname" maxlength="24" placeholder="e.g. Ms. Maz" autocomplete="nickname"><span>&rsquo;s Kitchen</span></div></div>
           <div class="cf-field"><label for="ck-photo">Your photo</label><div class="ck-photo"><button type="button" class="btn small ck-red" onclick="document.getElementById('ck-photo').click()">Upload photo</button><input type="file" id="ck-photo" accept="image/*" style="display:none" onchange="ckPhoto(this)"><img id="ck-photo-thumb" class="ck-photo-thumb" alt="" style="display:none"></div></div>
-          <div class="cf-field"><label for="ck-story">Your story <span class="cf-hint">&mdash; the heart of it</span></label><textarea id="ck-story" rows="5" placeholder="What did you make, and why? Tell us the story behind the plate."></textarea></div>
+          <div class="cf-field"><label for="ck-story">Your story <span class="cf-hint">&mdash; the heart of it</span></label><textarea id="ck-story" rows="5" data-fit="story" placeholder="What did you make, and why? Tell us the story behind the plate."></textarea></div>
+          <div class="cf-field ck-refl" id="ck-refl" hidden></div>
           <div class="cf-field ck-date"><label for="ck-date">Date</label><input type="date" id="ck-date" max="${pjDayOf(Date.now())}"></div>
           <!-- What the game set (concepts, brief): shown as chips, changed by hand (Ms. Maz, Dec 19) -->
           <div class="ck-game" id="ck-game">
@@ -11378,6 +11575,7 @@ function jbRender(){
   const n = (CK_ENTRY && NOTES[CK_ENTRY]) || null;
   if(n && n.kind === "free"){ n.kind = "cook"; n.dish = n.dish || n.title || ""; n.story = n.story || n.text || ""; n.status = n.status || "saved"; delete n.title; delete n.text; saveNotes(); }
   ckRestoreForm();
+  ckReflRender();
   if(!n && JB_PRESET && JB_PRESET.room && $("ck-room")){ $("ck-room").value = JB_PRESET.room; ckSyncCaption(); }
   const own = n && ((n.photoKey && MEDIA[n.photoKey]) || jrSourcePhotoKey(n));
   if(CK_KITCHEN_PAIR && n && !own && n.from && n.from.kind === "kitchen") kitchenPairImages(n.from.key).then(p=>{ if(CK_ENTRY === n.id){ JB_PAIR = p; jbPreviewSoon(); } });
@@ -12383,6 +12581,11 @@ function ckTagToggle(tag){
 }
 function ckFormInput(e){
   const t = e && e.target; if(!t || t.type === "file") return;
+  if(e.type === "input" && t.id === "ck-story") cardFitInput(t, v=>jbSocModel({ story:v }));
+  if(t.dataset && t.dataset.rf){                                    // the card's reflection, saved to its lesson or challenge as it's typed
+    const src = ckReflSrc(); if(src){ const f = t.dataset.rf, val = e.type === "input" ? cardFitInput(t, v=>jbSocModel({ rf:{ [f]:v } })) : t.value; ckReflSave(src, f, val); }
+    return;
+  }
   if(t.id === "ck-caption"){ CK_CAP_MANUAL = !!t.value.trim(); ckTagChipsState(); }
   else if(t.id === "ck-dish" || t.id === "ck-brief" || t.id === "ck-story" || t.id === "ck-room") ckSyncCaption();
   if(t.id === "ck-date") t.dataset.touched = "1";
@@ -12502,12 +12705,119 @@ async function previewCook(){
 let CK_FORM = null;
 /* The builder's card (Ms. Maz, Dec 23): what's in the form, as the card the PJ and Save the card make, drawn the same
    way. Mirrors pjModel's mapping of a cook; a free write has no card and keeps the old post. */
-function jbSocModel(){
+/* ---- a card's back holds what it holds: typing stops when it's full (Ms. Maz, Dec 25: "my reflection is cut off on the card
+   but it didn't stop me from typing"). Measured on the PJ's own back, which fills before the social's. ---- */
+const CARD_FULL = "The back of the card is full.", CARD_OVER = "This is more than the back of the card holds, so the card shows what fits.";
+function cardFitNote(el, msg){
+  let n = el.nextElementSibling && el.nextElementSibling.classList.contains("card-full") ? el.nextElementSibling : null;
+  if(!msg){ if(n) n.remove(); return; }
+  if(!n){ n = document.createElement("p"); n.className = "card-full"; n.setAttribute("aria-live", "polite"); el.insertAdjacentElement("afterend", n); }
+  n.textContent = msg;
+}
+// el: the field, as just typed in; model(v): the card with v in this field. Returns the value kept.
+// Typing and pasting stop where the back is full; anything already longer (written before this check) can only get shorter.
+function cardFitInput(el, model){
+  const v = el.value, fits = val=>{ let m = null; try{ m = model(val); }catch(e){ return true; } return !m || pjBackFitsPJ(m); };
+  const prev = el.dataset.fitLast;
+  if(fits(v)){ el.dataset.fitLast = v; cardFitNote(el, ""); return v; }
+  if(prev == null || v.length <= prev.length){ el.dataset.fitLast = v; cardFitNote(el, CARD_OVER); return v; }
+  let a = 0; while(a < prev.length && v[a] === prev[a]) a++;                               // what was just typed or pasted: keep as much of it as fits
+  let b = 0; while(b < prev.length - a && v[v.length - 1 - b] === prev[prev.length - 1 - b]) b++;
+  const ins = v.slice(a, v.length - b), head = prev.slice(0, a), tail = prev.slice(prev.length - b);
+  let lo = 0, hi = ins.length;
+  while(lo < hi){ const mid = Math.ceil((lo + hi) / 2); if(fits(head + ins.slice(0, mid) + tail)) lo = mid; else hi = mid - 1; }
+  const keep = head + ins.slice(0, lo) + tail; el.value = keep; el.dataset.fitLast = keep;
+  try{ el.setSelectionRange(a + lo, a + lo); }catch(e){}
+  cardFitNote(el, fits(keep) ? CARD_FULL : CARD_OVER); return keep;
+}
+// start each field off with what's in it, and say so if it's already more than the back holds
+document.addEventListener("focusin", e=>{
+  const el = e.target; if(!el || !el.matches || !el.matches("textarea[data-fit]") || el.dataset.fitLast != null) return;
+  el.dataset.fitLast = el.value;
+  const m = cardFitModelFor(el, el.value); if(m && !pjBackFitsPJ(m)) cardFitNote(el, CARD_OVER);
+});
+function cardFitModelFor(el, v){
+  const k = el.dataset.fit;
+  if(k === "story") return jbSocModel({ story:v });
+  if(k === "rf") return jbSocModel({ rf:{ [el.dataset.rf]:v } });
+  if(k === "refl"){ const [i, li, f] = el.dataset.fitArgs.split(","); return reflCardModel(reflCur(+i, +li), f, v); }
+  if(k === "eval"){ const [pi, f] = el.dataset.fitArgs.split(","); return evalCardModel(+pi, f, v); }
+  return null;
+}
+// a lesson's card, with one field as typed
+function reflCardModel(key, field, val){
+  const had = Object.prototype.hasOwnProperty.call(REFL, key), old = REFL[key], o = Object.assign({}, reflAt(key)); o[field] = val; REFL[key] = o;
+  try{ return pjModel().find(m=>m.ref === "refl:" + key) || null; } finally { if(had) REFL[key] = old; else delete REFL[key]; }
+}
+function reflSetFit(el, i, li, field){ reflSet(i, li, field, cardFitInput(el, v=>reflCardModel(reflCur(i, li), field, v))); }
+// a challenge's card in Tasting notes, before it's saved
+function evalCardModel(pi, field, v){
+  if(!S || !evalState || !evalState[pi]) return null;
+  const e = Object.assign({}, evalState[pi], { [field]:v }), comp = isComp(), c = CHALS()[S.testRun != null ? S.testRun : chIdx] || {}, T = x=>String(x == null ? "" : x).trim();
+  const rows = (e.mode === "free" ? [["Free write", e.free]] : [["Stop", e.stop], ["Start", e.start], ["Continue", e.cont]]).map(r=>[r[0], T(r[1])]).filter(r=>r[1]);
+  const x = { id:"eval:" + pi, ref:"eval:" + pi, kind:"score", key:"eval", type: comp ? "plate" : pjClassType(true), theme:T(c.theme), room: comp ? "competition" : "classroom", dish:T(e.dish), title: comp ? T(c.theme) : T(e.dish) || T(c.theme),
+    u:T(c.label), c:[], p:[], rows, day:"", t:Date.now(), when:Date.now(), act:Date.now(), open:false, other:false, who: S.players.length > 1 ? T((S.players[pi] || {}).name) : "" };
+  if(comp) Object.assign(x, { stars:CRITERIA.map(cr=>[cr.name, Math.round((e.scores && e.scores[cr.id]) || 0)]), total:`0/${CRITERIA.length * 5}` });
+  return x;
+}
+function evalFit(el, pi, field){ evalState[pi][field] = cardFitInput(el, v=>evalCardModel(pi, field, v)); }
+
+/* ---- the cook page holds the card's reflection too, when the card comes from a lesson or a challenge (Ms. Maz, Dec 25:
+   "the card has the reflection on the back of it ... but I cannot access it through the editor") ---- */
+function ckReflSrc(){
+  const n = CK_ENTRY && NOTES[CK_ENTRY], f = n && n.from; if(!f) return null;
+  if(f.kind === "refl" && (REFL[f.key] != null || RATES[f.key])) return { kind:"refl", key:f.key };
+  if(f.kind === "score" && JOURNAL[f.key] && (JOURNAL[f.key].players || [])[f.player || 0]) return { kind:"score", key:f.key, pi:f.player || 0 };
+  return null;
+}
+function ckReflData(src){ if(src.kind === "refl") return reflAt(src.key); return ((JOURNAL[src.key] || {}).players || [])[src.pi] || {}; }
+function ckReflSave(src, field, v){
+  if(src.kind === "refl"){ const o = reflAt(src.key); o[field] = v; o._t = Date.now(); REFL[src.key] = o; try{ localStorage.setItem(REFL_KEY, JSON.stringify(REFL)); }catch(e){} return; }
+  const pl = ckReflData(src); if(!JOURNAL[src.key]) return; pl[field] = v; saveJournal();
+  const mm = /^(.*)-ch(\d+)$/.exec(src.key), r = mm && S && (S.seasonId || "s0") === mm[1] && S.results ? S.results[+mm[2]] : null, pp = r && r.perPlayer && r.perPlayer[src.pi];
+  if(pp){ pp[field] = v; const T = x=>String(x || "").trim();       // the season in progress shows the same words
+    pp.note = pp.mode === "free" ? T(pp.free) : [T(pp.stop) ? "Stop: " + T(pp.stop) : "", T(pp.start) ? "Start: " + T(pp.start) : "", T(pp.cont) ? "Continue: " + T(pp.cont) : ""].filter(Boolean).join(" \u00b7 ");
+    save(); }
+}
+function ckReflHTML(src){
+  const d = ckReflData(src), free = d.mode === "free";
+  const ta = (f, label, ph)=>`<div class="ck-rf-f"><label for="ck-rf-${f}">${label}</label><textarea id="ck-rf-${f}" rows="3" data-fit="rf" data-rf="${f}"${ph ? ` placeholder="${esc(ph)}"` : ""}>${esc(d[f] || "")}</textarea></div>`;
+  if(src.kind === "refl"){ const r = RATES[src.key] || "";
+    return `<span class="ck-rf-h">Reflection</span><div class="ck-rf-box${free ? " is-free" : ""}" id="ck-rf-box">${rfModeSwitch("ckReflMode('')", "ckReflMode('free')", free, "Achievements \u00b7 Targets")}
+      <div class="rate-chips ck-rf-q" role="group" aria-label="Self-assessment">${["top","mid","bottom"].map(k=>`<button type="button" class="rate-chip${r === k ? " sel" : ""}" data-rate="${k}" onclick="ckReflRate('${k}')">${RATE_LABEL[k]}</button>`).join("")}</div>
+      <div class="ck-rf-q">${ta("achieve", "Achievements", "What went well this time?")}${ta("target", "Targets", "What will you focus on next time?")}</div><div class="ck-rf-fw">${ta("free", "Free write")}</div></div>`; }
+  return `<span class="ck-rf-h">Tasting notes</span><div class="ck-rf-box${free ? " is-free" : ""}" id="ck-rf-box">${rfModeSwitch("ckReflMode('')", "ckReflMode('free')", free, "Stop \u00b7 Start \u00b7 Continue")}
+    <div class="ck-rf-q">${ta("stop", "Stop", "What got in the way? What will you leave behind?")}${ta("start", "Start", "What's one new thing you want to try?")}${ta("cont", "Continue", "What worked that you want to keep doing?")}</div><div class="ck-rf-fw">${ta("free", "Free write")}</div></div>`;
+}
+function ckReflRender(){ const box = $("ck-refl"); if(!box) return; const src = ckReflSrc(); box.hidden = !src; box.innerHTML = src ? ckReflHTML(src) : ""; }
+function ckReflMode(mode){ const src = ckReflSrc(); if(!src) return; ckReflSave(src, "mode", mode || ""); rfModeShow($("ck-rf-box"), mode || ""); jbPreviewSoon(); }
+function ckReflRate(r){ const src = ckReflSrc(); if(!src || src.kind !== "refl") return; if(RATES[src.key] === r) delete RATES[src.key]; else RATES[src.key] = r;
+  try{ localStorage.setItem(RATE_KEY, JSON.stringify(RATES)); }catch(e){}
+  document.querySelectorAll("#ck-rf-box .rate-chip").forEach(b=>b.classList.toggle("sel", b.dataset.rate === (RATES[src.key] || ""))); }
+// the record's own card, with what's typed on the cook page laid over it (dish, story, photo, concepts, and any reflection field)
+function ckReflBase(src, rf){
+  const ref = src.kind + ":" + src.key, pick = l=>l.find(m=>m.ref === ref && (src.kind !== "score" || (m.pi || 0) === src.pi || (!m.pi && !src.pi)));
+  if(!rf || !Object.keys(rf).length) return pick(pjModel()) || null;
+  const d = ckReflData(src), old = Object.assign({}, d); Object.assign(d, rf);
+  try{ return pick(pjModel()) || null; } finally { Object.keys(rf).forEach(k=>{ if(k in old) d[k] = old[k]; else delete d[k]; }); }
+}
+function jbSocModel(ov){
   if(!JB_OPEN || !$("ck-room")) return null;
-  const v = ckFormValues(), n = Object.assign({}, (CK_ENTRY && NOTES[CK_ENTRY]) || {}, v), T = x=>String(x == null ? "" : x).trim();
+  ov = ov || {};
+  const v = Object.assign(ckFormValues(), ov.story != null ? { story:ov.story } : {}), n = Object.assign({}, (CK_ENTRY && NOTES[CK_ENTRY]) || {}, v), T = x=>String(x == null ? "" : x).trim();
   if(ckIsFree(n) || !n.room) return null;
   const d = CK_FORM || {}, dish = T(n.dish) || T(n.title), when = +n.when || Date.now();
   const photo = { img:CK_PHOTO || null, f:d.focus || null, z:d.zoom || 1 };
+  const src = ckReflSrc(), base = src && ckReflBase(src, ov.rf);
+  if(base){                                                          // a lesson's or a challenge's card: its reflection stays on its back (Dec 25)
+    const x = Object.assign({}, base, { id:"build:" + (CK_ENTRY || "new") }), story = T(v.story), SB = "The story behind the dish";
+    if(dish){ if(base.title === base.dish) x.title = dish; x.dish = dish; }
+    const i = x.rows.findIndex(r=>r[0] === SB); x.rows = x.rows.slice();
+    if(i >= 0){ if(story) x.rows[i] = [SB, story]; else x.rows.splice(i, 1); } else if(story){ if(src.kind === "refl") x.rows.unshift([SB, story]); else x.rows.push([SB, story]); }
+    if(CK_PHOTO) x.p = [photo];
+    if((n.concepts || []).length) x.c = n.concepts.slice(0, 2);
+    return x;
+  }
   const x = { id:"build:" + (CK_ENTRY || "new"), dish, title:dish, c:(n.concepts || []).slice(0, 2), t:when, when,
               rows:[["The story behind the dish", T(n.story)]].filter(r=>r[1]), p:[photo] };
   if(n.room === "kitchen" && n.bite) Object.assign(x, { room:"kitchen", type:"postcard", bite:true, insp:CK_INSP || null });
@@ -12516,7 +12826,7 @@ function jbSocModel(){
   else if(n.room === "community") Object.assign(x, { room:"community", type:"pola", insp:(CK_POTLUCK && CK_POTLUCK.insp) || (n.potluck && n.potluck.insp) || null });
   else if(n.room === "competition"){ const br = T(n.brief); Object.assign(x, { room:"competition", type:"plate", title: br && br.length <= 34 ? br : dish, u:"" }); }
   else { const at = /^(\d+)-([0-2])$/.exec(n.unit || ""), pc = at && ((CSC_EPISODES[at[1]] || {}).practice || {}).concept;
-    Object.assign(x, { room:"classroom", type:"slide", u: at ? `${pjUnitWord(at[1])}, ${PJ_LESSON[at[2]]}` : T(n.brief).length <= 44 ? T(n.brief) : "" });
+    Object.assign(x, { room:"classroom", type:pjClassType(!!at && at[2] === "2"), u: at ? `${pjUnitWord(at[1])}, ${PJ_LESSON[at[2]]}` : T(n.brief).length <= 44 ? T(n.brief) : "" });
     if(at) Object.assign(x, { title: at[2] === "2" ? T((CHALLENGES[at[1]] || {}).q) || dish : dish, c: x.c.length || !pc ? x.c : [pc] }); }
   return x;
 }
