@@ -1648,6 +1648,49 @@ h2.title .story-line{ margin:6px 0 0; display:block; }
 .is-got .kp-face .kp-ph{ aspect-ratio:auto; height:100%; border-radius:0; }
 .is-got .kp-face::after{ content:""; position:absolute; inset:0; background:linear-gradient(180deg, rgba(0,0,0,0) 45%, rgba(0,0,0,.55)); }
 .is-got .kp-face .kp-w{ position:relative; z-index:1; color:#FFFFFF; margin-bottom:.6em; text-shadow:0 2px 6px rgba(0,0,0,.35); }
+/* The Kitchen wheel (Ms. Maz, Dec 25): spin from what's left of the six. Her call (9:25 am): "the cream slices. makes
+   everything cream with black writing except the center roundel and the one slice that is selected." */
+.kw{ display:grid; grid-template-columns:minmax(0,330px) minmax(0,1fr); gap:46px; align-items:center; max-width:800px; margin:4px auto 46px; }
+.kw-wheel{ position:relative; width:100%; aspect-ratio:1 / 1; }
+.kw-disc{ position:absolute; inset:0; padding:0; margin:0; border:0; background:none; border-radius:50%; cursor:pointer; transform-origin:50% 50%; will-change:transform; }
+.kw-disc svg{ display:block; width:100%; height:100%; overflow:visible; }
+.kw-ptr{ position:absolute; left:50%; top:-13px; width:26px; height:auto; transform:translateX(-50%); z-index:3; pointer-events:none; filter:drop-shadow(0 2px 2px rgba(0,0,0,.2)); }
+.kw-ptr path{ fill:#FBF7EE; stroke:#1F1E1B; stroke-width:2; stroke-linejoin:round; }
+.kw-hub{ position:absolute; left:50%; top:50%; width:26%; aspect-ratio:1 / 1; transform:translate(-50%,-50%); border-radius:50%; border:0; padding:0; background:#FBF7EE; cursor:pointer; z-index:2;
+  box-shadow:0 0 0 1.5px #1F1E1B, 0 3px 10px rgba(0,0,0,.12); display:flex; align-items:center; justify-content:center; transition:transform .15s ease; }
+.kw-hub:hover{ transform:translate(-50%,-50%) scale(1.05); }
+.kw-hub svg{ display:block; width:80%; height:auto; }
+.kw.is-spinning .kw-hub, .kw.is-spinning .kw-disc{ cursor:default; }
+.kw-t{ text-anchor:middle; dominant-baseline:central; }
+.kw-t.f-times{ font-family:'Playfair Display', Georgia, serif; font-weight:700; font-size:23px; }
+.kw-t.f-places{ font-family:'Anton', Impact, sans-serif; font-weight:400; font-size:26px; text-transform:uppercase; letter-spacing:.01em; }
+.kw-t.f-people{ font-family:'Shadows Into Light', cursive; font-weight:400; font-size:30px; }
+.kw-t.f-cultures{ font-family:'Great Vibes', cursive; font-weight:400; font-size:34px; }
+.kw-t.f-occasions{ font-family:'Courier New', Courier, monospace; font-weight:700; font-size:15px; text-transform:uppercase; letter-spacing:.02em; }
+.kw-t.f-flavors{ font-family:'Bungee', sans-serif; font-weight:400; font-size:17px; }
+.kw-rim{ fill:#FBF7EE; stroke:#1F1E1B; stroke-width:2.5; }
+.kw-seg path, .kw-seg circle{ fill:#FBF7EE; stroke:#1F1E1B; stroke-width:1.3; transition:fill .25s ease; }
+.kw-t{ fill:#1F1E1B; transition:fill .25s ease; }
+.kw-seg.on path, .kw-seg.on circle{ fill:var(--green); }
+.kw-seg.on .kw-t{ fill:#FBF7EE; }
+.kw-side{ min-width:0; }
+.kw-side .kicker{ color:var(--green); margin-bottom:10px; }
+.kw-word{ font-size:18px; margin:4px 0 12px; animation:kwPop .45s cubic-bezier(.2,1.4,.4,1); }
+.kw-word .kp-w{ --ws:1.6; }
+.kw-def{ font-size:14px; line-height:1.5; color:var(--ink-soft); margin:0 0 4px; max-width:340px; }
+.kw-btns{ display:flex; gap:10px; flex-wrap:wrap; margin-top:20px; }
+.btn.kw-again{ background:#FFFFFF; color:var(--green); border-color:var(--green); }
+.btn.kw-again:hover{ background:var(--green); color:var(--cream); }
+.kw-or{ text-align:center; font-family:var(--font-label); font-weight:700; font-size:11px; letter-spacing:.18em; text-transform:uppercase; color:var(--ink-soft); margin:0 0 18px; }
+.kp-pick.is-spun{ outline:2.5px solid var(--green); outline-offset:5px; transform:translateY(-3px) rotate(0deg); }
+@keyframes kwPop{ from{ transform:scale(.6); opacity:0; } to{ transform:scale(1); opacity:1; } }
+@media (max-width:700px){
+  .kw{ grid-template-columns:minmax(0,1fr); gap:26px; justify-items:center; text-align:center; margin-bottom:34px; }
+  .kw-wheel{ max-width:290px; }
+  .kw-def{ margin:0 auto 4px; }
+  .kw-btns{ justify-content:center; }
+}
+@media (prefers-reduced-motion:reduce){ .kw-word{ animation:none; } }
 /* her earlier postcards */
 .kp-sec-wall{ margin-top:70px; }
 .kp-wall{ display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:34px 30px; }
@@ -7768,7 +7811,7 @@ const NAV_HOME = ["Cooking Show", ()=>show("home")];
 NAV.about = { back:NAV_HOME };
 NAV.blog = { back:NAV_HOME };
 // Kitchen: back to the Hub; Journal your cook goes further
-NAV.kitchen = ()=>({ back:NAV_HOME, next:{ label:"Journal your cook", fn:()=>jbKitchen() } });
+NAV.kitchen = ()=>({ back:NAV_HOME, next:{ label:"Journal your cook", fn:()=>jbKitchen(kwPicked() || undefined) } });
 // Community: back to the Hub; once there's a brief, Reset the table and Add this to my PJ; Journal your cook goes further
 NAV.community = ()=>{
   const ready = !!(KG.insp && KG.card && KG.shown), rolled = !!(KG.insp || KG.card || KG.pick != null || KG.own);
@@ -12275,13 +12318,13 @@ function kpHydrate(root){
 // One of the six: blank until the visitor cooks it, then their own two photos with the word over them
 function kpPickHTML(id, got, cls, go){
   const t = cv2Type(id); if(!t) return "";
-  if(got) return `<button type="button" class="${cls} is-got" onclick="${go}('${got.n.id}')" aria-label="${esc(t.label)}: ${esc(ckKitchenLine(got.n.inspoCap, got.n.myName) || got.n.dish || "")}">
+  if(got) return `<button type="button" class="${cls} is-got" data-insp="${id}" onclick="${go}('${got.n.id}')" aria-label="${esc(t.label)}: ${esc(ckKitchenLine(got.n.inspoCap, got.n.myName) || got.n.dish || "")}">
       <span class="kp-face">${kpPhotos(got.n.bite ? [{ key:got.n.photoKey }] : [{ key:got.n.inspoKey }, { key:got.n.photoKey }])}${kpWord(id)}</span>${kpStamp()}${kpMark(got.t)}</button>`;
-  return `<button type="button" class="${cls}" onclick="jbKitchen('${id}')" aria-label="${esc(t.label)}: ${esc(CV2_INSP_DEF[id] || "")}">
+  return `<button type="button" class="${cls}" data-insp="${id}" onclick="jbKitchen('${id}')" aria-label="${esc(t.label)}: ${esc(CV2_INSP_DEF[id] || "")}">
       <span class="kp-face">${kpWord(id)}<span class="kp-def">${esc(CV2_INSP_DEF[id] || "")}</span></span><span class="kp-box"></span></button>`;
 }
 function renderKitchen(){
-  const cards = kitchenCards(), lead = cards[0], rest = cards.slice(1), mine = kitchenSet();
+  const cards = kitchenCards(), lead = cards[0], rest = cards.slice(1), kws = kwState(), mine = kws.rack;
   const cap = c=>ckKitchenCap(c.from, c.by || "Ms. Maz").map(t=>`<span>${esc(t)}</span>`).join(" ");
   const blank = `<span class="kp-blank"></span>`;
   $("kitchen-body").innerHTML = `
@@ -12295,8 +12338,10 @@ function renderKitchen(){
     </div>
 
     <div class="kp-sec">
-      <div class="kp-sec-h"><span class="kicker">Pick an inspiration</span><p class="lede">[Ms. Maz: the hook: collect all six postcards.]</p></div>
-      <div class="kp-rack">${CV2_TYPES.map(t=>kpPickHTML(t.id, mine[t.id], "kp-card kp-pick", "kitchenOpenMine")).join("")}</div>
+      <div class="kp-sec-h"><span class="kicker">Spin an inspiration</span><p class="lede">[Ms. Maz: the hook: spin the wheel, collect all six postcards.]</p></div>
+      ${kwHTML(kws)}
+      <p class="kw-or">or pick a postcard</p>
+      <div class="kp-rack">${CV2_TYPES.map(t=>kpPickHTML(t.id, mine[t.id], "kp-card kp-pick" + (!mine[t.id] && kwPicked(kws) === t.id ? " is-spun" : ""), "kitchenOpenMine")).join("")}</div>
     </div>
 
     ${rest.length ? `<div class="kp-sec kp-sec-wall"><div class="kp-wall">${rest.map(c=>`<figure class="kp-card kp-mine">${kpPhotos(c.pair)}
@@ -12319,7 +12364,97 @@ function renderKitchen(){
       </button>
     </div>`;
   kpHydrate($("kitchen-body"));
+  kwFitSoon();
 }
+/* The Kitchen wheel (Ms. Maz, Dec 25): "a wheel of names where they spin (select) from what's left of the 6 categories
+   … where one category gets removed each time they complete a cook over time". Her calls: spin again any time; once all
+   six are collected the wheel refills for the next set; a Small Bite takes its category off too; a blank postcard can
+   still be tapped. Sets follow the PJ's rule (pjPages): each saved Kitchen cook, oldest first, goes into the first set
+   that lacks its inspiration. The wheel holds what the set in progress still lacks; the six postcards show that set
+   (or the last full set, until the next one has a cook). */
+const KW_KEY = "cs-kwheel-v1";                                    // the last spin, on this device only: {insp, set}
+const KW = { insp:null, set:0, rot:0, busy:false, _t:0 };
+try{ const s = JSON.parse(localStorage.getItem(KW_KEY) || "null"); if(s && cv2Type(s.insp)){ KW.insp = s.insp; KW.set = +s.set || 0; } }catch(e){}
+function kwStore(){ try{ if(KW.insp) localStorage.setItem(KW_KEY, JSON.stringify({ insp:KW.insp, set:KW.set })); else localStorage.removeItem(KW_KEY); }catch(e){} }
+function kitchenSets(){
+  const cooks = [];
+  Object.values(NOTES).forEach(n=>{
+    if(!n || n.kind !== "cook" || n.room !== "kitchen" || n.status === "draft" || n.step === "process" || ckIsFree(n) || !cv2Type(n.insp)) return;
+    cooks.push({ n, t:+(n.savedAt || n.when) || 0 });
+  });
+  cooks.sort((a, b)=>a.t - b.t);
+  const sets = [];
+  cooks.forEach(c=>{ let s = sets.find(x=>!x[c.n.insp]); if(!s) sets.push(s = {}); s[c.n.insp] = c; });
+  return sets;
+}
+function kwState(){
+  const sets = kitchenSets(), full = s=>CV2_TYPES.every(t=>s[t.id]);
+  let at = sets.findIndex(s=>!full(s)); if(at < 0) at = sets.length;   // every set full: a fresh one starts
+  const cur = sets[at] || {};
+  return { set:at + 1, left:CV2_TYPES.filter(t=>!cur[t.id]).map(t=>t.id), rack: Object.keys(cur).length || !sets.length ? cur : sets[sets.length - 1] };
+}
+// the spin still standing: it's for this set, and its postcard isn't cooked yet
+function kwPicked(st){ st = st || kwState(); return KW.insp && KW.set === st.set && st.left.includes(KW.insp) ? KW.insp : null; }
+function kwSegs(left, on){
+  const n = left.length, R = 150, s = 360 / n, rt = n === 1 ? .5 : n === 2 ? .55 : .63;
+  const P = a=>{ const r = (a - 90) * Math.PI / 180; return (R * Math.cos(r)).toFixed(2) + " " + (R * Math.sin(r)).toFixed(2); };
+  return left.map((id, i)=>{
+    const a0 = i * s, mid = n === 1 ? 0 : a0 + s / 2, w = n <= 2 ? R * 1.02 : 2 * rt * R * Math.sin(Math.PI / n) * .84;
+    const shape = n === 1 ? `<circle r="${R}"/>` : `<path d="M0 0 L${P(a0)} A${R} ${R} 0 0 1 ${P(a0 + s)} Z"/>`;
+    return `<g class="kw-seg${id === on ? " on" : ""}" data-insp="${id}">${shape}<g transform="rotate(${mid.toFixed(2)})"><text class="kw-t f-${id}" x="0" y="${(-rt * R).toFixed(1)}" data-w="${w.toFixed(1)}">${esc(cv2Type(id).label)}</text></g></g>`;
+  }).join("");
+}
+function kwHTML(st){
+  const on = kwPicked(st);
+  return `<div class="kw${on ? " has-pick" : ""}" id="kw">
+      <div class="kw-wheel">
+        <button type="button" class="kw-disc" id="kw-disc" onclick="kwSpin()" aria-label="Spin the wheel" style="transform:rotate(${KW.rot}deg)">
+          <svg viewBox="-158 -158 316 316" aria-hidden="true"><circle class="kw-rim" r="153"/>${kwSegs(st.left, on)}</svg></button>
+        <svg class="kw-ptr" viewBox="0 0 30 34" aria-hidden="true"><path d="M3 2 H27 L15 31 Z"/></svg>
+        <button type="button" class="kw-hub" onclick="kwSpin()" aria-label="Spin the wheel">${mastLogo("KITCHEN", "var(--green)")}</button>
+      </div>
+      <div class="kw-side" aria-live="polite">${kwSide(on, st)}</div>
+    </div>`;
+}
+function kwSide(on, st){
+  const head = `<span class="kicker">${st.set > 1 ? `Set ${st.set} · ` : ""}${st.left.length} of 6 to go</span>`;
+  if(!on) return `${head}<div class="kw-btns"><button type="button" class="btn primary" onclick="kwSpin()">Spin the wheel</button></div>`;
+  return `${head}<div class="kw-word">${kpWord(on)}</div><p class="kw-def">${esc(CV2_INSP_DEF[on] || "")}</p>
+    <div class="kw-btns"><button type="button" class="btn primary" onclick="jbKitchen('${on}')">Journal your cook <span class="arr">&rarr;</span></button>
+      <button type="button" class="btn kw-again" onclick="kwSpin()">Spin again</button></div>`;
+}
+function kwSpin(){
+  if(KW.busy) return;
+  const st = kwState(), left = st.left, n = left.length, disc = $("kw-disc"), root = $("kw"); if(!n || !disc || !root) return;
+  const k = Math.floor(Math.random() * n), s = 360 / n, a = n === 1 ? 0 : k * s + s * (.18 + Math.random() * .64);
+  const cur = ((KW.rot % 360) + 360) % 360; let d = (360 - a) % 360 - cur; if(d <= 0) d += 360;
+  KW.rot += d + 360 * (5 + Math.floor(Math.random() * 3)); KW.busy = true;
+  root.classList.add("is-spinning"); root.classList.remove("has-pick");
+  root.querySelectorAll(".kw-seg.on").forEach(g=>g.classList.remove("on"));
+  document.querySelectorAll(".kp-pick.is-spun").forEach(b=>b.classList.remove("is-spun"));
+  const ms = matchMedia("(prefers-reduced-motion: reduce)").matches ? 900 : 4600;
+  disc.style.transition = `transform ${ms}ms cubic-bezier(.13,.67,.12,1)`;
+  void disc.offsetWidth; disc.style.transform = `rotate(${KW.rot}deg)`;
+  clearTimeout(KW._t); KW._t = setTimeout(()=>kwLand(left[k], st.set), ms + 60);
+}
+function kwLand(id, set){
+  KW.busy = false; KW.insp = id; KW.set = set; kwStore();
+  const root = $("kw"), disc = $("kw-disc"); if(!root) return;
+  if(disc){ disc.style.transition = "none"; KW.rot = ((KW.rot % 360) + 360) % 360; disc.style.transform = `rotate(${KW.rot}deg)`; }
+  root.classList.remove("is-spinning"); root.classList.add("has-pick");
+  const g = root.querySelector(`.kw-seg[data-insp="${id}"]`); if(g) g.classList.add("on");
+  const side = root.querySelector(".kw-side"); if(side) side.innerHTML = kwSide(id, kwState());
+  document.querySelectorAll(`#kitchen-body .kp-pick[data-insp="${id}"]:not(.is-got)`).forEach(b=>b.classList.add("is-spun"));
+  if(typeof navPaint === "function") navPaint();
+}
+// a word too wide for its slice shrinks to fit (fonts differ a lot in width)
+function kwFit(){
+  document.querySelectorAll("#kw .kw-t[data-w]").forEach(t=>{
+    t.style.fontSize = ""; let len = 0; try{ len = t.getComputedTextLength(); }catch(e){}
+    const w = +t.dataset.w; if(len > w) t.style.fontSize = (parseFloat(getComputedStyle(t).fontSize) * w / len).toFixed(1) + "px";
+  });
+}
+function kwFitSoon(){ requestAnimationFrame(kwFit); if(document.fonts && document.fonts.ready) document.fonts.ready.then(kwFit); setTimeout(kwFit, 400); }
 // A postcard the visitor has filled opens its cook in the Process Journal
 function kitchenOpenMine(id){
   goJournal();
