@@ -3244,6 +3244,59 @@ button.p-it{ cursor:pointer; } button.p-it:hover{ transform:rotate(0deg) transla
 /* Free writes with no room: the journal's own charcoal (the Process Journal menu pill), on the ivory */
 .jr-build:not([data-room="kitchen"]) .ck-k-only{ display:none; }
 .jr-build[data-bite="1"] .ck-k-pc{ display:none; }
+/* The builder, one page (Ms. Maz, Dec 25): Which franchise, By Intention or By Chance, the prompt, Photo, Dish, the
+   franchise's own fields, Tell Your Story, Date, the card. It saves as you go; Done and Share sit in the bar. */
+.jr-build[data-room="community"]{ --ckc:#C73E63; } .jr-build[data-room="kitchen"]{ --ckc:#3E8C5C; }
+.jr-build[data-room="competition"]{ --ckc:#3F66B0; } .jr-build[data-room="classroom"]{ --ckc:#8E6A16; }
+.jr-build .ckb{ max-width:640px; margin:0 auto; padding:4px 22px 24px; }
+.ckb-sec{ padding:20px 0; border-top:1px solid var(--line); }
+.ckb-sec:first-child{ border-top:0; padding-top:12px; }
+.ckb-sec > .cf-field{ margin:0; } .ckb-sec > .cf-field + .cf-field{ margin-top:16px; }
+.ckb-lb{ display:flex; justify-content:space-between; align-items:baseline; gap:10px; margin:0 0 10px; font-family:var(--font-label); font-weight:700; font-size:11px; letter-spacing:.16em; text-transform:uppercase; color:var(--ink-soft); }
+.ck-hows{ display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); border:1.5px solid var(--ckc, var(--ink)); border-radius:999px; overflow:hidden; }
+.ck-howb{ height:46px; border:0; background:#fff; color:var(--ckc, var(--ink)); font:600 15px var(--font-display); cursor:pointer; }
+.ck-howb[aria-pressed="true"]{ background:var(--ckc, var(--ink)); color:#FBF7EE; }
+.ckr-top{ display:flex; justify-content:flex-end; min-height:8px; }
+.ckr-reset{ border:0; background:none; padding:4px 0; font:600 13px var(--font-label); color:var(--ink-soft); cursor:pointer; }
+.ckr-row{ display:flex; gap:18px; align-items:center; justify-content:center; flex-wrap:wrap; padding:10px 0 4px; }
+.ckr-die{ width:96px; height:96px; box-sizing:border-box; border:2px solid #1F1E1B; border-radius:16px; background:#fff; display:flex; align-items:center; justify-content:center; font-size:14px; transform:rotate(-5deg); }
+.ckr-card{ width:86px; height:118px; border-radius:10px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px; box-shadow:0 6px 14px rgba(0,0,0,.14); transform:rotate(4deg); font:600 13px var(--font-display); }
+.ckr-card + .ckr-card{ transform:rotate(-3deg); }
+.ckr-card svg{ width:44px; height:44px; display:block; }
+.jr-build .btn.ckr-go, .jr-build .btn.ckr-flip{ display:block; margin:10px auto 0; }
+.jr-build .btn.ckr-go{ background:var(--ckc); border-color:var(--ckc); color:#FBF7EE; }
+.jr-build .btn.ckr-flip{ background:#fff; color:var(--ckc); border-color:var(--ckc); }
+.ckr-note{ display:flex; gap:12px; align-items:center; margin:16px 0 0; padding:14px 16px; border-radius:12px; background:#fff; border:1px solid var(--line); font:500 14px/1.4 var(--font-display); }
+.ckr-note svg{ width:22px; height:22px; flex:none; }
+.ck-chance .kw{ margin:4px auto 6px; gap:26px; }
+.jr-build[data-how="chance"][data-room="community"] #ck-game{ display:none; }
+.jr-build[data-how="chance"][data-room="kitchen"] #ck-game [data-g="insp"]{ display:none; }
+.jr-build:not([data-room="kitchen"]):not([data-room="community"]) .ck-km-only{ display:none; }
+.jr-build .ck-card-sec .jr-post-live{ position:static; max-width:380px; margin:0 auto; }
+.jr-build .ck-card-sec .ck-note{ text-align:center; margin:10px auto 0; max-width:380px; }
+.ck-more-story{ display:block; margin:16px auto 0; border:0; background:none; padding:8px; font:600 15px var(--font-display); color:var(--ckc, var(--ink)); text-decoration:underline; text-underline-offset:4px; cursor:pointer; }
+.ck-story{ margin-top:12px; border:1px solid var(--line); border-radius:14px; background:#fff; padding:14px 16px; }
+.ck-st-row{ display:flex; align-items:center; gap:10px; padding:9px 0; border-top:1px solid var(--line); font:500 14px var(--font-display); }
+.ck-st-row:first-of-type{ border-top:0; }
+.ck-st-row .ck-st-t{ flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.ck-st-n{ width:24px; height:24px; border-radius:50%; background:var(--ckc, var(--ink)); color:#FBF7EE; font:700 12px var(--font-label); display:flex; align-items:center; justify-content:center; flex:none; }
+.ck-st-row button{ border:1px solid var(--line); background:#fff; border-radius:8px; min-width:34px; height:34px; cursor:pointer; font:600 14px var(--font-display); }
+.ck-st-add{ margin-top:10px; }
+.ck-st-add > summary{ cursor:pointer; font:600 14px var(--font-display); padding:6px 0; }
+.ck-st-go{ display:block; width:100%; margin-top:14px; }
+.ck-refl-wrap{ margin-top:12px; border:1.5px solid var(--line); border-radius:12px; background:#fff; padding:12px 14px; }
+.ck-refl-wrap > summary{ cursor:pointer; font:600 14px var(--font-display); }
+.ck-refl-wrap > summary span{ font-weight:500; color:var(--ink-soft); }
+.ck-refl-wrap .ck-refl{ margin-top:12px; }
+.ckb .ck-kname{ flex-wrap:wrap; row-gap:8px; } .ckb .ck-kname input{ min-width:0; flex:1 1 120px; }
+.ckr-die{ font-size:11px; }
+.jr-build[data-how="chance"] .ck-chance:not([hidden]) + .ck-game{ margin-top:24px; }
+@media (max-width:520px){
+  .ckr-row{ gap:12px; }
+  .ckr-die{ width:78px; height:78px; font-size:9.5px; }
+  .ckr-card{ width:68px; height:94px; font-size:11.5px; }
+  .ckr-card svg{ width:34px; height:34px; }
+}
 .ck-kinds{ display:flex; gap:10px; flex-wrap:wrap; }
 .ck-kindb{ display:flex; flex-direction:column; align-items:flex-start; gap:2px; min-width:9.5em; padding:10px 16px; border:1.5px solid var(--line); border-radius:14px; background:#fff; color:var(--ink); font:700 14px/1.2 "Hanken Grotesk",sans-serif; cursor:pointer; text-align:left; }
 .ck-kindb small{ font-weight:500; font-size:12px; color:var(--ink-soft); }
@@ -7811,7 +7864,7 @@ const NAV_HOME = ["Cooking Show", ()=>show("home")];
 NAV.about = { back:NAV_HOME };
 NAV.blog = { back:NAV_HOME };
 // Kitchen: back to the Hub; Journal your cook goes further
-NAV.kitchen = ()=>({ back:NAV_HOME, next:{ label:"Journal your cook", fn:()=>jbKitchen(kwPicked() || undefined) } });
+NAV.kitchen = ()=>({ back:NAV_HOME, next:{ label:"Journal your cook", fn:()=>{ const p = kwPicked(); jbKitchen(p || undefined, p ? 1 : 0); } } });
 // Community: back to the Hub; once there's a brief, Reset the table and Add this to my PJ; Journal your cook goes further
 NAV.community = ()=>{
   const ready = !!(KG.insp && KG.card && KG.shown), rolled = !!(KG.insp || KG.card || KG.pick != null || KG.own);
@@ -7826,7 +7879,7 @@ NAV.journal = ()=>{
   if(JB_OPEN){
     const b = JB_BACK && JB_BACK.name && JB_BACK.name !== "journal" ? JB_BACK : null;
     const nm = b ? ({ home:"Cooking Show", community:"Community", kitchen:"Kitchen", classroom:"Classroom", complanding:"Competition", competition:"Competition", cv2board:"Season board", board:"Season board", challenge:"Season board", recap:"Season recap" })[b.name] || "Back" : "Process Journal";
-    return { back:[nm, ()=>jbLeave()], save:{ label:"Save to my PJ", fn:()=>ckSaveToJournal() }, next:{ label:"Share to social media", fn:()=>jbShare() } };
+    return { back:[nm, ()=>jbLeave()], save:{ label:"Done", fn:()=>ckDone() }, next:{ label:"Share", fn:()=>jbShare() } };
   }
   if(PUB.view === "maz") return { back:["Process Journal", ()=>pubView("mine")] };
   return { back:NAV_HOME,
@@ -10811,7 +10864,7 @@ function addChallengeBrief(btn){
 // Potluck of the Draw, once the brief lands
 function jrPotluckCard(){
   const t = cv2Type(KG.insp);
-  return { kicker:"Potluck of the Draw", title: t ? t.label : "", line: KG.insp ? cv2InspDefFull(KG.insp) : "", concepts:kgCards().slice(), brief:kgBrief(), insp:KG.insp };
+  return { kicker:"Potluck of the Draw", title: t ? t.label : "", line: KG.insp ? cv2InspDefFull(KG.insp) : "", concepts:kgCards().slice(), brief:kgBrief(), insp:KG.insp, own:!!KG.own };
 }
 function addPotluckBrief(btn){
   if(!KG.insp || !KG.card) return;
@@ -10951,7 +11004,7 @@ async function jrThreadCook(bid){
   const fin = jrThreadNotes(bid, "final").pop(); if(fin){ jbOpen(fin.id); return; }
   const c = b.card || {}, id = jrNewId("cook");
   const pre = { id, room:b.room, concepts:(c.concepts || []).slice(), thread:bid, step:"final" };
-  if(b.src && b.src.kind === "potluck"){ Object.assign(pre, { brief:c.brief || "", potluck: c.insp ? { insp:c.insp, brief:c.brief || "" } : null }); }
+  if(b.src && b.src.kind === "potluck"){ Object.assign(pre, { brief:c.brief || "", potluck: c.insp ? { insp:c.insp, brief:c.brief || "" } : null, insp:c.insp || null, how: c.own ? "intention" : "chance", rolled: !c.own }); }
   if(b.src && b.src.kind === "kitchen"){
     pre.inspoCap = b.credit || "";
     try{ const blob = b.photoKey ? await mediaGet(b.photoKey) : null;
@@ -11551,59 +11604,191 @@ function renderJournal(){
 let JB_OPEN = false, JB_EL = null, JB_PRESET = null, JB_PAIR = null, JR_FOLDED = new Set();
 function ckBuilderHTML(){
   const tags = [["#CookingShowKitchen","k"],["#CookingShowClassroom","c"],["#CookingShowCompetition","o"],["#CookingShowCommunity","m"]];
+  const n = CK_ENTRY && NOTES[CK_ENTRY];
   return `<div class="jr-card jr-build" id="jr-build">
     <div class="jr-topline">
       <span class="jr-ctx jr-ctx-main">Free write</span>
     </div>
-    <div class="jr-spread">
-      <div class="jr-page jr-page-post">
-        <div class="jr-post jr-post-live"><img id="ck-post-img" alt="" onclick="jbFrameTap(event)"></div>
-        <p class="ck-note" id="ck-note" aria-live="polite"></p>
-      </div>
-      <div class="jr-page jr-page-notes">
-        <div class="cook-form" id="cook-form" oninput="ckFormInput(event)" onchange="ckFormInput(event)">
-          <!-- Which franchise comes first, always shown (Ms. Maz, Dec 21) -->
-          <div class="cf-field ck-franchise"><label for="ck-room">Which franchise?</label><select id="ck-room"><option value="">&mdash;</option><option value="community">Community</option><option value="kitchen">Kitchen</option><option value="competition">Competition</option><option value="classroom">Classroom</option></select></div>
-          <!-- Kitchen: a postcard (the inspiration and your dish) or a Small Bite (one photo) (Ms. Maz, Dec 23) -->
-          <div class="cf-field ck-k-only ck-kind"><label id="ck-kind-l">Postcard or Small Bite?</label><div class="ck-kinds" role="group" aria-labelledby="ck-kind-l"><button type="button" class="ck-kindb" data-bite="0" aria-pressed="true" onclick="ckBitePick(false)">Postcard<small>two photos</small></button><button type="button" class="ck-kindb" data-bite="1" aria-pressed="false" onclick="ckBitePick(true)">Small Bite<small>one photo</small></button></div></div>
-          <div class="cf-field ck-c-only"${CK_ENTRY && NOTES[CK_ENTRY] && NOTES[CK_ENTRY].from ? " hidden" : ""}><label for="ck-unit">Unit</label><select id="ck-unit">${ckUnitOptions(CK_ENTRY && NOTES[CK_ENTRY] ? NOTES[CK_ENTRY].unit : JB_PRESET && JB_PRESET.unit)}</select></div>
-          <div class="cf-field"><label for="ck-dish">Your dish</label><input type="text" id="ck-dish" placeholder="e.g. Grandma&rsquo;s Sunday gravy, reimagined"></div>
-          <div class="cf-field ck-k-only ck-k-pc"><label for="ck-inspo">Inspiration photo</label><div class="ck-photo"><button type="button" class="btn small ck-red" onclick="document.getElementById('ck-inspo').click()">Upload photo</button><input type="file" id="ck-inspo" accept="image/*" style="display:none" onchange="ckInspoPhoto(this)"><img id="ck-inspo-thumb" class="ck-photo-thumb" alt="" style="display:none"></div>
-            <div class="ck-kname"><span>From</span><input type="text" id="ck-inspo-cap" maxlength="24" placeholder="e.g. Grandma&rsquo;s, Popcorn Country" aria-label="From: where the inspiration comes from"></div>
-            <div class="ck-kbrief">${jrBriefBtn(!!(CK_ENTRY && NOTES[CK_ENTRY] && NOTES[CK_ENTRY].thread && NOTES[NOTES[CK_ENTRY].thread]), "addKitchenBrief(this)", "ck-kbrief")}</div></div>
-          <div class="cf-field ck-k-only ck-k-pc"><label for="ck-myname">Your Cooking Show name</label>
-            <div class="ck-kname"><span>to</span><input type="text" id="ck-myname" maxlength="24" placeholder="e.g. Ms. Maz" autocomplete="nickname"><span>&rsquo;s Kitchen</span></div></div>
-          <div class="cf-field"><label for="ck-photo">Your photo</label><div class="ck-photo"><button type="button" class="btn small ck-red" onclick="document.getElementById('ck-photo').click()">Upload photo</button><input type="file" id="ck-photo" accept="image/*" style="display:none" onchange="ckPhoto(this)"><img id="ck-photo-thumb" class="ck-photo-thumb" alt="" style="display:none"></div></div>
-          <div class="cf-field"><label for="ck-story">Your story <span class="cf-hint">&mdash; the heart of it</span></label><textarea id="ck-story" rows="5" data-fit="story" placeholder="What did you make, and why? Tell us the story behind the plate."></textarea></div>
-          <div class="cf-field ck-refl" id="ck-refl" hidden></div>
-          <div class="cf-field ck-date"><label for="ck-date">Date</label><input type="date" id="ck-date" max="${pjDayOf(Date.now())}"></div>
-          <!-- What the game set (concepts, brief): shown as chips, changed by hand (Ms. Maz, Dec 19) -->
+    <div class="ckb">
+      <div class="cook-form" id="cook-form" oninput="ckFormInput(event)" onchange="ckFormInput(event)">
+        <!-- Which franchise comes first, always shown (Ms. Maz, Dec 21) -->
+        <section class="ckb-sec"><div class="cf-field ck-franchise"><label for="ck-room">Which franchise?</label><select id="ck-room"><option value="">&mdash;</option><option value="community">Community</option><option value="kitchen">Kitchen</option><option value="competition">Competition</option><option value="classroom">Classroom</option></select></div></section>
+        <!-- By Intention or By Chance (Ms. Maz, Dec 25): Community and Kitchen for now -->
+        <section class="ckb-sec" id="ck-how" hidden><p class="ckb-lb" id="ck-how-l">How are you cooking?</p>
+          <div class="ck-hows" role="group" aria-labelledby="ck-how-l"><button type="button" class="ck-howb" data-how="intention" aria-pressed="false" onclick="ckHowPick('intention')">By Intention</button><button type="button" class="ck-howb" data-how="chance" aria-pressed="false" onclick="ckHowPick('chance')">By Chance</button></div></section>
+        <section class="ckb-sec ck-prompt"><p class="ckb-lb">The prompt</p>
+          <div class="ck-chance" id="ck-chance" hidden></div>
           <div class="ck-game" id="ck-game">
             <div class="ck-given" id="ck-given" hidden></div>
-            <div class="cf-field ck-g ck-k-only" data-g="insp"><label>Which inspiration?</label><div class="ck-insps" id="ck-insps">${CV2_TYPES.map(t=>`<button type="button" class="ck-insp" data-insp="${t.id}" aria-pressed="false" aria-label="${esc(t.label)}" onclick="ckInspPick('${t.id}')">${kpWord(t.id)}</button>`).join("")}</div></div>
+            <div class="cf-field ck-g ck-km-only" data-g="insp"><label>Which inspiration?</label><div class="ck-insps" id="ck-insps">${CV2_TYPES.map(t=>`<button type="button" class="ck-insp" data-insp="${t.id}" aria-pressed="false" aria-label="${esc(t.label)}" onclick="ckInspPick('${t.id}')">${kpWord(t.id)}</button>`).join("")}</div></div>
             <div class="cf-field ck-g" data-g="concepts"><label>Which concept(s) did you cook?</label><div class="ck-concepts" id="ck-concepts"></div></div>
             <div class="cf-field ck-g" data-g="brief"><label for="ck-brief">Which challenge or brief?</label><input type="text" id="ck-brief" placeholder="e.g. Unit 2 &mdash; Winner, Winner, or your own brief"></div>
           </div>
-          <!-- Not on the card: the link, the caption and its hashtags (the story is its back, Dec 22) -->
-          <details class="ck-more" id="ck-more"><summary>More</summary>
-          <div class="cf-field"><label for="ck-link">Photo or video link <span class="cf-hint">&mdash; Google Drive, iCloud, Dropbox, YouTube</span></label><input type="url" id="ck-link" inputmode="url" placeholder="https://"></div>
-          <div class="cf-field"><label for="ck-caption">Caption</label><textarea id="ck-caption" rows="6"></textarea>
-            <div class="ck-tags">
-              <span class="csm-tags-label">Tag your story</span>
-              <div class="ck-tag-row">${tags.map(([t,k])=>`<button type="button" class="csm-tag csm-tag-${k} ck-tag" data-tag="${t}" onclick="ckTagToggle(this.dataset.tag)">${t}</button>`).join("")}</div>
-              <div class="ck-tag-row">${CONCEPTS.map(c=>`<button type="button" class="ck-tag ck-tag-concept" style="--cc:${c.color};--cf:${c.fg}" data-tag="#${c.name.replace(/\s+/g,"")}" onclick="ckTagToggle(this.dataset.tag)">#${esc(c.name.replace(/\s+/g,""))}</button>`).join("")}</div>
-            </div>
+          <div class="cf-field ck-c-only"${n && n.from ? " hidden" : ""}><label for="ck-unit">Unit</label><select id="ck-unit">${ckUnitOptions(n ? n.unit : JB_PRESET && JB_PRESET.unit)}</select></div>
+        </section>
+        <section class="ckb-sec">
+          <!-- Kitchen: a postcard (the inspiration and your dish) or a Small Bite (one photo) (Ms. Maz, Dec 23) -->
+          <div class="cf-field ck-k-only ck-kind"><label id="ck-kind-l">Postcard or Small Bite?</label><div class="ck-kinds" role="group" aria-labelledby="ck-kind-l"><button type="button" class="ck-kindb" data-bite="0" aria-pressed="true" onclick="ckBitePick(false)">Postcard<small>two photos</small></button><button type="button" class="ck-kindb" data-bite="1" aria-pressed="false" onclick="ckBitePick(true)">Small Bite<small>one photo</small></button></div></div>
+          <div class="cf-field ck-k-only ck-k-pc"><label for="ck-inspo">Inspiration photo</label><div class="ck-photo"><button type="button" class="btn small ck-red" onclick="document.getElementById('ck-inspo').click()">Upload photo</button><input type="file" id="ck-inspo" accept="image/*" style="display:none" onchange="ckInspoPhoto(this)"><img id="ck-inspo-thumb" class="ck-photo-thumb" alt="" style="display:none"></div>
+            <div class="ck-kbrief">${jrBriefBtn(!!(n && n.thread && NOTES[n.thread]), "addKitchenBrief(this)", "ck-kbrief")}</div></div>
+          <div class="cf-field"><label for="ck-photo">Your photo</label><div class="ck-photo"><button type="button" class="btn small ck-red" onclick="document.getElementById('ck-photo').click()">Upload photo</button><input type="file" id="ck-photo" accept="image/*" style="display:none" onchange="ckPhoto(this)"><img id="ck-photo-thumb" class="ck-photo-thumb" alt="" style="display:none"></div></div>
+        </section>
+        <section class="ckb-sec"><div class="cf-field"><label for="ck-dish">Dish</label><input type="text" id="ck-dish" placeholder="e.g. Grandma&rsquo;s Sunday gravy, reimagined"></div></section>
+        <section class="ckb-sec ck-k-only ck-k-pc"><div class="cf-field"><label for="ck-inspo-cap">The caption</label>
+          <div class="ck-kname"><span>From</span><input type="text" id="ck-inspo-cap" maxlength="24" placeholder="e.g. Grandma&rsquo;s, Popcorn Country" aria-label="From: where the inspiration comes from"><span>to</span><input type="text" id="ck-myname" maxlength="24" placeholder="e.g. Ms. Maz" autocomplete="nickname" aria-label="to whose Kitchen"><span>&rsquo;s Kitchen</span></div></div></section>
+        <section class="ckb-sec"><div class="cf-field"><label for="ck-story">Tell Your Story</label><textarea id="ck-story" rows="5" data-fit="story" placeholder="What did you make, and why? Tell us the story behind the plate."></textarea></div>
+          <details class="ck-refl-wrap" id="ck-refl-wrap" hidden><summary>Reflection <span>(optional)</span></summary><div class="cf-field ck-refl" id="ck-refl" hidden></div></details></section>
+        <section class="ckb-sec"><div class="cf-field ck-date"><label for="ck-date">Date</label><input type="date" id="ck-date" max="${pjDayOf(Date.now())}"></div></section>
+        <section class="ckb-sec ck-card-sec"><p class="ckb-lb">Your card</p>
+          <div class="jr-post jr-post-live"><img id="ck-post-img" alt="" onclick="jbFrameTap(event)"></div>
+          <p class="ck-note" id="ck-note" aria-live="polite"></p>
+          <button type="button" class="ck-more-story" onclick="ckStoryOpen()">There&rsquo;s more to the story &rarr;</button>
+          <div class="ck-story" id="ck-story-panel" hidden></div>
+        </section>
+        <!-- Not on the card: the link, the caption and its hashtags -->
+        <details class="ck-more" id="ck-more"><summary>More</summary>
+        <div class="cf-field"><label for="ck-link">Photo or video link <span class="cf-hint">&mdash; Google Drive, iCloud, Dropbox, YouTube</span></label><input type="url" id="ck-link" inputmode="url" placeholder="https://"></div>
+        <div class="cf-field"><label for="ck-caption">Caption</label><textarea id="ck-caption" rows="6"></textarea>
+          <div class="ck-tags">
+            <span class="csm-tags-label">Tag your story</span>
+            <div class="ck-tag-row">${tags.map(([t,k])=>`<button type="button" class="csm-tag csm-tag-${k} ck-tag" data-tag="${t}" onclick="ckTagToggle(this.dataset.tag)">${t}</button>`).join("")}</div>
+            <div class="ck-tag-row">${CONCEPTS.map(c=>`<button type="button" class="ck-tag ck-tag-concept" style="--cc:${c.color};--cf:${c.fg}" data-tag="#${c.name.replace(/\s+/g,"")}" onclick="ckTagToggle(this.dataset.tag)">#${esc(c.name.replace(/\s+/g,""))}</button>`).join("")}</div>
           </div>
-
-          </details>
-          <div class="cf-actions">
-            <!-- Save to my PJ and Share to social media are in the bar at the bottom; the way back is top left (Dec 23) -->
-            <button type="button" class="jr-del jb-discard" onclick="jbDiscard(this)"${CK_ENTRY && NOTES[CK_ENTRY] && NOTES[CK_ENTRY].status === "draft" ? "" : " hidden"}>Delete this draft</button>
-          </div>
+        </div>
+        </details>
+        <div class="cf-actions">
+          <!-- Done and Share are in the bar at the bottom; the way back is top left -->
+          <button type="button" class="jr-del jb-discard" onclick="jbDiscard(this)"${n && n.status === "draft" ? "" : " hidden"}>Delete this draft</button>
         </div>
       </div>
     </div>
   </div>`;
+}
+/* By Intention or By Chance (Ms. Maz, Dec 25): "two equally valid ways to earn a post". By Chance only when the site saw
+   the roll; re-rolling one piece makes it By Intention, so the builder offers no single re-roll, only "Reset the board",
+   after which the next roll is a first roll again. Community rolls the die and flips a card here; Kitchen spins the
+   wheel here. A cook already made counts By Intention. Stored per entry: how, rolled, chance. */
+let CK_HOW = null, CK_ROLLED = false;
+const ckKM = r=>r === "kitchen" || r === "community";
+function ckHowOn(){ const r = ($("ck-room") && $("ck-room").value) || "", n = CK_ENTRY && NOTES[CK_ENTRY];
+  const free = n ? ckIsFree(n) : !!(JB_PRESET && JB_PRESET.free); return ckKM(r) && !free && !(n && n.step === "process"); }
+function ckHowNow(){ return ckHowOn() ? (CK_HOW || "intention") : ""; }
+function ckChanceNow(){ return ckHowNow() === "chance" && !!CK_ROLLED; }
+function ckPotluckVal(){ const r = $("ck-room") && $("ck-room").value;
+  if(r === "community" && ckHowNow() === "intention" && CK_INSP) return Object.assign({}, CK_POTLUCK || {}, { insp:CK_INSP, own:true });
+  return CK_POTLUCK || null; }
+function ckHowSync(){
+  const b = $("jr-build"), box = $("ck-how"), how = ckHowNow(); if(!b) return;
+  b.dataset.how = how; if(box) box.hidden = !how;
+  document.querySelectorAll("#ck-how .ck-howb").forEach(x=>x.setAttribute("aria-pressed", String(x.dataset.how === how)));
+  ckRollRender();
+}
+function ckBoardClear(){ CK_ROLLED = false; CK_POTLUCK = null; CK_INSP = null; ckInspSync(); ckSetCards([]); const br = $("ck-brief"); if(br) br.value = ""; }
+function ckHowPick(how){
+  if(how === ckHowNow()) return;
+  if(how === "chance") ckBoardClear();                              // a fresh board: the first roll decides
+  CK_HOW = how; ckHowSync(); jbGivenLayout(); ckSyncCaption(); jbPreviewSoon(); ckAutosave();
+}
+function ckReset(){ ckBoardClear(); ckRollRender(); ckSyncCaption(); jbPreviewSoon(); ckAutosave(); }
+function ckSetCards(ids){ document.querySelectorAll("#ck-concepts .ck-concept").forEach(b=>b.classList.toggle("on", ids.includes(b.dataset.cid))); }
+function ckOnCards(){ return [...document.querySelectorAll("#ck-concepts .ck-concept.on")].map(b=>b.dataset.cid); }
+function ckBriefFor(insp, ids){
+  try{ if(ids.length === 1) return cv2EpisodeBrief(insp, ids[0], null, null);
+       const w = cv2InspNoun(insp); return `Choose ${w.a}. Tell ${w.poss} story with ${cv2CapsConcepts(kgTwoLens(ids[0], ids[1]), ids)}.`; }catch(e){ return ""; }
+}
+function ckSetBrief(t){ const br = $("ck-brief"); if(br) br.value = t || ""; }
+function ckRoll(){
+  const faces = (typeof CV2_INSPIRE_FACE_IDS !== "undefined" && CV2_INSPIRE_FACE_IDS.length) ? CV2_INSPIRE_FACE_IDS : CV2_TYPES.map(t=>t.id);
+  const insp = faces[Math.floor(Math.random() * faces.length)], cid = CONCEPTS[Math.floor(Math.random() * CONCEPTS.length)].id;
+  CK_INSP = insp; CK_ROLLED = true; ckInspSync(); ckSetCards([cid]);
+  CK_POTLUCK = { insp, brief:ckBriefFor(insp, [cid]) }; ckSetBrief(CK_POTLUCK.brief);
+  ckRollRender(); ckSyncCaption(); jbPreviewSoon(); ckAutosave();
+}
+function ckFlip2(){
+  const on = ckOnCards(); if(on.length !== 1 || !CK_INSP) return;
+  const rest = CONCEPTS.filter(c=>c.id !== on[0]), ids = [on[0], rest[Math.floor(Math.random() * rest.length)].id];
+  ckSetCards(ids); CK_POTLUCK = Object.assign({}, CK_POTLUCK || {}, { insp:CK_INSP, brief:ckBriefFor(CK_INSP, ids) }); ckSetBrief(CK_POTLUCK.brief);
+  ckRollRender(); ckSyncCaption(); jbPreviewSoon(); ckAutosave();
+}
+function ckrCard(id){ const c = concept(id); return c ? `<span class="ckr-card" style="background:${c.color};color:${c.fg || "#FBF7EE"}">${pjIcon(c, c.fg || "#FBF7EE", c.color)}<b>${esc(c.name)}</b></span>` : ""; }
+const CKR_BAG = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 11h14l-1.5 8h-11z M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="#1F1E1B" stroke-width="1.6" stroke-linejoin="round"/></svg>`;
+function ckHasPhoto(){ const n = CK_ENTRY && NOTES[CK_ENTRY]; return !!(CK_PHOTO || (n && n.photoKey && MEDIA[n.photoKey])); }
+function ckRollRender(){
+  const box = $("ck-chance"); if(!box) return;
+  const r = ($("ck-room") && $("ck-room").value) || "";
+  if(ckHowNow() !== "chance"){ box.hidden = true; box.innerHTML = ""; return; }
+  box.hidden = false;
+  if(box.querySelector(".kw.is-spinning")) return;                    // never redraw a wheel mid-spin
+  const note = CK_ROLLED && !ckHasPhoto() ? `<p class="ckr-note">${CKR_BAG}<span>Go cook. This waits in your PJ as a dish in progress.</span></p>` : "";
+  const top = `<div class="ckr-top">${CK_ROLLED ? `<button type="button" class="ckr-reset" onclick="ckReset()">&#8634; Reset the board</button>` : ""}</div>`;
+  if(r === "community"){
+    if(!CK_ROLLED){ box.innerHTML = `<button type="button" class="btn ckr-go" onclick="ckRoll()">Roll the die and flip a card</button>`; return; }
+    const ids = ckOnCards();
+    box.innerHTML = `${top}<div class="ckr-row"><span class="ckr-die">${kpWord(CK_INSP)}</span>${ids.map(ckrCard).join("")}</div>${ids.length === 1 ? `<button type="button" class="btn ckr-flip" onclick="ckFlip2()">+ Flip a second card</button>` : ""}${note}`;
+    return;
+  }
+  if(r === "kitchen"){
+    if(!CK_ROLLED){ box.innerHTML = kwHTML(kwState(), "ckw", null, ckWheelSide()); kwFitSoon(); return; }
+    box.innerHTML = `${top}<div class="ckr-row"><span class="ckr-die">${kpWord(CK_INSP)}</span></div><p class="kw-def" style="text-align:center;margin:8px auto 0">${esc(CV2_INSP_DEF[CK_INSP] || "")}</p>${note}`;
+  }
+}
+function ckWheelSide(){ const st = kwState(); return `<span class="kicker">${st.left.length} of 6 to go</span><div class="kw-btns"><button type="button" class="btn primary" onclick="kwSpin('ckw')">Spin the wheel</button></div>`; }
+function ckWheelLanded(id){ CK_INSP = id; CK_ROLLED = true; ckInspSync(); ckSaveDraft(true); setTimeout(()=>{ ckRollRender(); ckSyncCaption(); jbPreviewSoon(); }, 900); }
+// Saved as you go (Ms. Maz, Dec 25): a cook is finished once its card has a dish and its photo(s); until then it waits in
+// the PJ as a dish in progress.
+function ckAutoFinish(n){
+  if(!n || n.status !== "draft") return;
+  const kit2 = n.room === "kitchen" && !n.bite, inspo = !!(CK_INSPO || (n.inspoKey && MEDIA[n.inspoKey]));
+  if((n.dish || "").trim() && ckHasPhoto() && (!kit2 || inspo)){ n.status = "saved"; n.savedAt = n.savedAt || Date.now(); }
+}
+function ckDone(){
+  const id = ckSaveDraft();
+  if(JB_BACK){ jbLeave(); return; }
+  jbClose(true); renderJournal(); if(typeof navPaint === "function") navPaint();
+  if(id && NOTES[id]) pjGo(pjRefOf(id));
+}
+/* There's more to the story (Ms. Maz, Dec 25): Share sends this card, front and back; here you string it together with
+   other entries from your PJ and share them as one carousel. What's strung together stays linked on the entry (links). */
+let CK_STORY = [];
+function ckStoryModels(){ return pjModel().filter(m=>SOC_H[m.type] && m.ref !== (CK_ENTRY ? pjRefOf(CK_ENTRY) : "")); }
+function ckStoryLabel(m){ return [PJ_FR[m.room] || "", (m.dish || m.title || "").trim(), pjDayEn(m)].filter(Boolean).join(" \u00b7 "); }
+function ckStoryOpen(){
+  const p = $("ck-story-panel"); if(!p) return;
+  if(!p.hidden){ p.hidden = true; return; }
+  ckSaveDraft(); const n = CK_ENTRY && NOTES[CK_ENTRY];
+  CK_STORY = ["me"].concat(((n && n.links) || []).filter(r=>r !== "me"));
+  p.hidden = false; ckStoryRender();
+}
+function ckStoryRender(){
+  const p = $("ck-story-panel"); if(!p) return;
+  const ms = ckStoryModels().sort((a, b)=>(b.t || 0) - (a.t || 0)), by = new Map(ms.map(m=>[m.ref, m]));
+  CK_STORY = CK_STORY.filter(r=>r === "me" || by.has(r));
+  const lab = r=>r === "me" ? "This card" : ckStoryLabel(by.get(r));
+  const rows = CK_STORY.map((r, i)=>`<div class="ck-st-row"><span class="ck-st-n">${i + 1}</span><span class="ck-st-t">${esc(lab(r))}</span>
+    <button type="button" aria-label="Move up" onclick="ckStoryMove(${i},-1)"${i ? "" : " disabled"}>&uarr;</button><button type="button" aria-label="Move down" onclick="ckStoryMove(${i},1)"${i < CK_STORY.length - 1 ? "" : " disabled"}>&darr;</button><button type="button" aria-label="Take out" onclick="ckStoryToggle('${r}')">&times;</button></div>`).join("");
+  const rest = ms.filter(m=>!CK_STORY.includes(m.ref)).slice(0, 40);
+  p.innerHTML = `<p class="ckb-lb">Your story</p>${rows || `<p class="ck-note">Nothing picked yet.</p>`}
+    <details class="ck-st-add"${CK_STORY.length < 2 ? " open" : ""}><summary>+ Add from your PJ</summary>${rest.map(m=>`<div class="ck-st-row"><span class="ck-st-t">${esc(ckStoryLabel(m))}</span><button type="button" aria-label="Add" onclick="ckStoryToggle('${esc(m.ref)}')">+</button></div>`).join("") || `<p class="ck-note">Your other entries show here.</p>`}</details>
+    <button type="button" class="btn primary ck-st-go" onclick="ckStoryShare(this)"${CK_STORY.length ? "" : " disabled"}>Share all ${CK_STORY.length} &rarr;</button>`;
+}
+function ckStoryToggle(ref){ const i = CK_STORY.indexOf(ref); if(i >= 0) CK_STORY.splice(i, 1); else CK_STORY.push(ref); ckStoryKeep(); ckStoryRender(); }
+function ckStoryMove(i, d){ const j = i + d; if(j < 0 || j >= CK_STORY.length) return; [CK_STORY[i], CK_STORY[j]] = [CK_STORY[j], CK_STORY[i]]; ckStoryKeep(); ckStoryRender(); }
+function ckStoryKeep(){ const id = ckSaveDraft(true); if(id && NOTES[id]){ NOTES[id].links = CK_STORY.filter(r=>r !== "me"); saveNotes(); } }
+async function ckStoryShare(btn){
+  const by = new Map(ckStoryModels().map(m=>[m.ref, m])), ms = CK_STORY.map(r=>r === "me" ? jbSocModel() : by.get(r)).filter(Boolean);
+  if(!ms.length) return; if(btn) btn.disabled = true;
+  try{
+    const files = [];
+    for(let i = 0; i < ms.length; i++){
+      const cv = await socCanvas(ms[i], "front", 1); if(!cv) continue;
+      const b = await new Promise(r=>{ try{ cv.toBlob(r, "image/jpeg", .92); }catch(e){ r(null); } });
+      if(b) files.push(typeof File === "function" ? new File([b], `Cooking Show story - ${i + 1}.jpg`, { type:"image/jpeg" }) : b);
+    }
+    ckStoryKeep();
+    const phone = !!(window.matchMedia && matchMedia("(pointer: coarse)").matches);
+    if(phone && navigator.canShare && navigator.canShare({ files })){ try{ await navigator.share({ files }); return; }catch(e){ if(e && e.name === "AbortError") return; } }
+    files.forEach((f, k)=>setTimeout(()=>{ const a = document.createElement("a"); a.href = URL.createObjectURL(f); a.download = f.name || `Cooking Show story - ${k + 1}.jpg`; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href), 4000); }, k * 300));
+  } finally { if(btn) btn.disabled = false; }
 }
 // Build (or rebuild) the open entry's spread in the journal.
 function jbRender(){
@@ -11643,13 +11828,13 @@ function jbGameVals(){
 }
 function jbGivenLayout(){
   const game = $("ck-game"); if(!game) return;
-  const v = jbGameVals(), sum = !!v.room && !CK_CHANGING, n = CK_ENTRY && NOTES[CK_ENTRY];
+  const v = jbGameVals(), km = ckKM(v.room), sum = !!v.room && !CK_CHANGING && !km, n = CK_ENTRY && NOTES[CK_ENTRY];
   const free = n ? ckIsFree(n) : !!(JB_PRESET && JB_PRESET.free);
   CK_SUMMED = { room: false, concepts: sum && v.cids.length > 0, brief: sum && !!v.brief, insp: sum && v.room === "kitchen" && !!v.insp };
   const f = k => game.querySelector(`[data-g="${k}"]`);
   f("concepts").hidden = CK_SUMMED.concepts;
   f("insp").hidden = CK_SUMMED.insp;
-  f("brief").hidden = sum;
+  f("brief").hidden = sum || km;
   game.classList.toggle("is-changing", CK_CHANGING);
   jbGivenChips();
 }
@@ -11657,7 +11842,7 @@ function jbGivenChips(){
   const el = $("ck-given"); if(!el) return;
   const v = jbGameVals(), btn = t=>`<button type="button" class="ck-change" onclick="jbChange()">${t}</button>`;
   if(CK_CHANGING){ el.hidden = false; el.classList.remove("is-lone"); el.innerHTML = `<div class="ck-given-row">${btn("Done")}</div>`; return; }
-  if(!v.room){ el.hidden = true; el.innerHTML = ""; return; }
+  if(!v.room || ckKM(v.room)){ el.hidden = true; el.innerHTML = ""; return; }
   const chips = [];
   if(CK_SUMMED.room) chips.push(`<span class="ck-given-room">${esc(ckFr(v.room).name)}</span>`);
   if(CK_SUMMED.insp && v.room === "kitchen" && v.insp) chips.push(`<span class="ck-given-i">${kpWord(v.insp)}</span>`);
@@ -11681,7 +11866,7 @@ function jbFrameTap(e){
   }
   const inp = $("ck-photo"); if(inp) inp.click();
 }
-function jbTint(){ const b = $("jr-build"), r = $("ck-room"); if(b){ b.dataset.room = (r && r.value) || ""; b.dataset.bite = CK_BITE && b.dataset.room === "kitchen" ? "1" : ""; } jbLabel(); }
+function jbTint(){ const b = $("jr-build"), r = $("ck-room"); if(b){ b.dataset.room = (r && r.value) || ""; b.dataset.bite = CK_BITE && b.dataset.room === "kitchen" ? "1" : ""; } jbLabel(); ckHowSync(); }
 function jbAttach(){ const slot = $("jr-builder-slot"); if(slot && JB_EL && JB_EL.parentNode !== slot) slot.appendChild(JB_EL); }
 // The cook page is a page of its own (Dec 23): its top line, with the way back, sits right above it.
 function jbScroll(){ setTimeout(()=>{ const t = document.querySelector("#screen-journal .nv-top") || $("jr-build"); if(t && t.scrollIntoView){ try{ t.scrollIntoView({ block:"start", behavior:"instant" }); }catch(e){ t.scrollIntoView(true); } } }, 30); }
@@ -11741,11 +11926,11 @@ function jbCommunity(){
   if(CK_ENTRY && NOTES[CK_ENTRY] && NOTES[CK_ENTRY].status === "draft" && !ckIsFree(NOTES[CK_ENTRY])) jbOpen(CK_ENTRY); else jbOpen(null, { room:"community", free:false });
 }
 // Kitchen's button: the page in progress, or a blank Kitchen page (an inspiration and your version of it).
-function jbKitchen(insp){
-  const n = CK_ENTRY && NOTES[CK_ENTRY], it = cv2Type(insp) ? insp : null;
+function jbKitchen(insp, chance){
+  const n = CK_ENTRY && NOTES[CK_ENTRY], it = cv2Type(insp) ? insp : null, how = it ? (chance ? { how:"chance", rolled:true } : { how:"intention" }) : {};
   // a page in progress takes the postcard only if it's a Kitchen page with no other inspiration; otherwise it waits in the PJ as a draft
-  if(n && n.status === "draft" && !ckIsFree(n) && (!it || (n.room === "kitchen" && (!n.insp || n.insp === it)))){ if(it){ n.insp = it; saveNotes(); } jbOpen(CK_ENTRY); }
-  else jbOpen(null, { room:"kitchen", free:false, insp:it });
+  if(n && n.status === "draft" && !ckIsFree(n) && (!it || (n.room === "kitchen" && (!n.insp || n.insp === it)))){ if(it){ n.insp = it; Object.assign(n, how); saveNotes(); } jbOpen(CK_ENTRY); }
+  else jbOpen(null, Object.assign({ room:"kitchen", free:false, insp:it }, how));
 }
 /* Getting out of a post (Ms. Maz, Dec 23: "i can't back out of a process journal post once i've started to make one").
    Close keeps what's written as a draft and goes back to the page the post was started from; Delete this draft
@@ -12373,7 +12558,7 @@ function renderKitchen(){
    that lacks its inspiration. The wheel holds what the set in progress still lacks; the six postcards show that set
    (or the last full set, until the next one has a cook). */
 const KW_KEY = "cs-kwheel-v1";                                    // the last spin, on this device only: {insp, set}
-const KW = { insp:null, set:0, rot:0, busy:false, _t:0 };
+const KW = { insp:null, set:0, busy:false, _t:0 };
 try{ const s = JSON.parse(localStorage.getItem(KW_KEY) || "null"); if(s && cv2Type(s.insp)){ KW.insp = s.insp; KW.set = +s.set || 0; } }catch(e){}
 function kwStore(){ try{ if(KW.insp) localStorage.setItem(KW_KEY, JSON.stringify({ insp:KW.insp, set:KW.set })); else localStorage.removeItem(KW_KEY); }catch(e){} }
 function kitchenSets(){
@@ -12404,52 +12589,56 @@ function kwSegs(left, on){
     return `<g class="kw-seg${id === on ? " on" : ""}" data-insp="${id}">${shape}<g transform="rotate(${mid.toFixed(2)})"><text class="kw-t f-${id}" x="0" y="${(-rt * R).toFixed(1)}" data-w="${w.toFixed(1)}">${esc(cv2Type(id).label)}</text></g></g>`;
   }).join("");
 }
-function kwHTML(st){
-  const on = kwPicked(st);
-  return `<div class="kw${on ? " has-pick" : ""}" id="kw">
+const KW_ROT = {};
+function kwHTML(st, rid, on, side){
+  rid = rid || "kw"; if(on === undefined || on === null) on = rid === "kw" ? kwPicked(st) : null;
+  return `<div class="kw${on ? " has-pick" : ""}" id="${rid}">
       <div class="kw-wheel">
-        <button type="button" class="kw-disc" id="kw-disc" onclick="kwSpin()" aria-label="Spin the wheel" style="transform:rotate(${KW.rot}deg)">
+        <button type="button" class="kw-disc" id="${rid}-disc" onclick="kwSpin('${rid}')" aria-label="Spin the wheel" style="transform:rotate(${KW_ROT[rid] || 0}deg)">
           <svg viewBox="-158 -158 316 316" aria-hidden="true"><circle class="kw-rim" r="153"/>${kwSegs(st.left, on)}</svg></button>
         <svg class="kw-ptr" viewBox="0 0 30 34" aria-hidden="true"><path d="M3 2 H27 L15 31 Z"/></svg>
-        <button type="button" class="kw-hub" onclick="kwSpin()" aria-label="Spin the wheel">${mastLogo("KITCHEN", "var(--green)")}</button>
+        <button type="button" class="kw-hub" onclick="kwSpin('${rid}')" aria-label="Spin the wheel">${mastLogo("KITCHEN", "var(--green)")}</button>
       </div>
-      <div class="kw-side" aria-live="polite">${kwSide(on, st)}</div>
+      <div class="kw-side" aria-live="polite">${side != null ? side : kwSide(on, st)}</div>
     </div>`;
 }
 function kwSide(on, st){
   const head = `<span class="kicker">${st.set > 1 ? `Set ${st.set} · ` : ""}${st.left.length} of 6 to go</span>`;
   if(!on) return `${head}<div class="kw-btns"><button type="button" class="btn primary" onclick="kwSpin()">Spin the wheel</button></div>`;
   return `${head}<div class="kw-word">${kpWord(on)}</div><p class="kw-def">${esc(CV2_INSP_DEF[on] || "")}</p>
-    <div class="kw-btns"><button type="button" class="btn primary" onclick="jbKitchen('${on}')">Journal your cook <span class="arr">&rarr;</span></button>
+    <div class="kw-btns"><button type="button" class="btn primary" onclick="jbKitchen('${on}', 1)">Journal your cook <span class="arr">&rarr;</span></button>
       <button type="button" class="btn kw-again" onclick="kwSpin()">Spin again</button></div>`;
 }
-function kwSpin(){
-  if(KW.busy) return;
-  const st = kwState(), left = st.left, n = left.length, disc = $("kw-disc"), root = $("kw"); if(!n || !disc || !root) return;
+function kwSpin(rid){
+  rid = rid || "kw"; if(KW.busy) return;
+  const st = kwState(), left = st.left, n = left.length, disc = $(rid + "-disc"), root = $(rid); if(!n || !disc || !root) return;
   const k = Math.floor(Math.random() * n), s = 360 / n, a = n === 1 ? 0 : k * s + s * (.18 + Math.random() * .64);
-  const cur = ((KW.rot % 360) + 360) % 360; let d = (360 - a) % 360 - cur; if(d <= 0) d += 360;
-  KW.rot += d + 360 * (5 + Math.floor(Math.random() * 3)); KW.busy = true;
+  const rot = KW_ROT[rid] || 0, cur = ((rot % 360) + 360) % 360; let d = (360 - a) % 360 - cur; if(d <= 0) d += 360;
+  KW_ROT[rid] = rot + d + 360 * (5 + Math.floor(Math.random() * 3)); KW.busy = true;
   root.classList.add("is-spinning"); root.classList.remove("has-pick");
   root.querySelectorAll(".kw-seg.on").forEach(g=>g.classList.remove("on"));
-  document.querySelectorAll(".kp-pick.is-spun").forEach(b=>b.classList.remove("is-spun"));
+  if(rid === "kw") document.querySelectorAll(".kp-pick.is-spun").forEach(b=>b.classList.remove("is-spun"));
   const ms = matchMedia("(prefers-reduced-motion: reduce)").matches ? 900 : 4600;
   disc.style.transition = `transform ${ms}ms cubic-bezier(.13,.67,.12,1)`;
-  void disc.offsetWidth; disc.style.transform = `rotate(${KW.rot}deg)`;
-  clearTimeout(KW._t); KW._t = setTimeout(()=>kwLand(left[k], st.set), ms + 60);
+  void disc.offsetWidth; disc.style.transform = `rotate(${KW_ROT[rid]}deg)`;
+  clearTimeout(KW._t); KW._t = setTimeout(()=>kwLand(left[k], st.set, rid), ms + 60);
 }
-function kwLand(id, set){
-  KW.busy = false; KW.insp = id; KW.set = set; kwStore();
-  const root = $("kw"), disc = $("kw-disc"); if(!root) return;
-  if(disc){ disc.style.transition = "none"; KW.rot = ((KW.rot % 360) + 360) % 360; disc.style.transform = `rotate(${KW.rot}deg)`; }
+function kwLand(id, set, rid){
+  rid = rid || "kw"; KW.busy = false;
+  if(rid === "kw"){ KW.insp = id; KW.set = set; kwStore(); }
+  const root = $(rid), disc = $(rid + "-disc"); if(!root) return;
+  if(disc){ disc.style.transition = "none"; KW_ROT[rid] = (((KW_ROT[rid] || 0) % 360) + 360) % 360; disc.style.transform = `rotate(${KW_ROT[rid]}deg)`; }
   root.classList.remove("is-spinning"); root.classList.add("has-pick");
   const g = root.querySelector(`.kw-seg[data-insp="${id}"]`); if(g) g.classList.add("on");
-  const side = root.querySelector(".kw-side"); if(side) side.innerHTML = kwSide(id, kwState());
-  document.querySelectorAll(`#kitchen-body .kp-pick[data-insp="${id}"]:not(.is-got)`).forEach(b=>b.classList.add("is-spun"));
-  if(typeof navPaint === "function") navPaint();
+  if(rid === "kw"){
+    const side = root.querySelector(".kw-side"); if(side) side.innerHTML = kwSide(id, kwState());
+    document.querySelectorAll(`#kitchen-body .kp-pick[data-insp="${id}"]:not(.is-got)`).forEach(b=>b.classList.add("is-spun"));
+    if(typeof navPaint === "function") navPaint();
+  } else if(typeof ckWheelLanded === "function") ckWheelLanded(id);
 }
 // a word too wide for its slice shrinks to fit (fonts differ a lot in width)
 function kwFit(){
-  document.querySelectorAll("#kw .kw-t[data-w]").forEach(t=>{
+  document.querySelectorAll(".kw .kw-t[data-w]").forEach(t=>{
     t.style.fontSize = ""; let len = 0; try{ len = t.getComputedTextLength(); }catch(e){}
     const w = +t.dataset.w; if(len > w) t.style.fontSize = (parseFloat(getComputedStyle(t).fontSize) * w / len).toFixed(1) + "px";
   });
@@ -12740,7 +12929,8 @@ function ckFormValues(){
   return { dish:g("ck-dish"), brief:g("ck-brief"), story:g("ck-story"), link:g("ck-link").trim(), caption:g("ck-caption"),
            captionManual:CK_CAP_MANUAL, tagsOn:[...CK_TAGS_ON], tagsOff:[...CK_TAGS_OFF],
            concepts:[...document.querySelectorAll('#ck-concepts .ck-concept.on')].map(b=>b.dataset.cid),
-           room:g("ck-room"), bite: g("ck-room") === "kitchen" && CK_BITE, potluck:CK_POTLUCK || null, inspoCap:g("ck-inspo-cap"), myName:g("ck-myname"), insp:CK_INSP || null, unit:g("ck-unit") || null };
+           room:g("ck-room"), bite: g("ck-room") === "kitchen" && CK_BITE, potluck:ckPotluckVal(), inspoCap:g("ck-inspo-cap"), myName:g("ck-myname"), insp:CK_INSP || null, unit:g("ck-unit") || null,
+           how:ckHowNow() || null, rolled:!!CK_ROLLED, chance:ckChanceNow() };
 }
 function ckHasContent(v){ return !!([v.dish, v.brief, v.story, v.link, v.inspoCap].some(x=>(x || "").trim()) || v.concepts.length || CK_PHOTO || CK_INSPO); }
 let CK_SAVE_T = 0;
@@ -12751,7 +12941,7 @@ function ckSaveDraft(force){
   const v = ckFormValues();
   if(!force && !(CK_ENTRY && NOTES[CK_ENTRY]) && !ckHasContent(v)) return null;
   if(!CK_ENTRY || !NOTES[CK_ENTRY]){ ckSetEntry(jrNewId("cook")); NOTES[CK_ENTRY] = { id:CK_ENTRY, kind:"cook", status:"draft", when:Date.now(), date:jrToday(), free:!!(JB_PRESET && JB_PRESET.free) }; }
-  Object.assign(NOTES[CK_ENTRY], v, { edited:Date.now() });
+  Object.assign(NOTES[CK_ENTRY], v, { edited:Date.now() }); ckAutoFinish(NOTES[CK_ENTRY]);
   saveNotes(); ckSaveDate();
   { const del = document.querySelector("#jr-build .jb-discard"); if(del) del.hidden = NOTES[CK_ENTRY].status !== "draft"; }
   return CK_ENTRY;
@@ -12768,6 +12958,7 @@ function ckRestoreForm(){
   CK_CAP_MANUAL = !!(n && n.captionManual); CK_POTLUCK = (n && n.potluck) || null; CK_PHOTO = null; CK_INSPO = null;
   CK_INSP = (n ? n.insp : (JB_PRESET && JB_PRESET.insp)) || null; ckInspSync();
   CK_BITE = !!(n ? n.bite : (JB_PRESET && JB_PRESET.bite)); ckBiteSync();
+  CK_HOW = (n ? n.how : (JB_PRESET && JB_PRESET.how)) || null; CK_ROLLED = !!(n ? n.rolled : (JB_PRESET && JB_PRESET.rolled));
   if(n){
     const set = (id, v)=>{ if($(id) && v != null) $(id).value = v; };
     set("ck-dish", n.dish); set("ck-brief", n.brief); set("ck-story", n.story); set("ck-link", n.link);
@@ -12924,7 +13115,7 @@ function ckReflHTML(src){
   return `<span class="ck-rf-h">Tasting notes</span><div class="ck-rf-box${free ? " is-free" : ""}" id="ck-rf-box">${rfModeSwitch("ckReflMode('')", "ckReflMode('free')", free, "Stop \u00b7 Start \u00b7 Continue")}
     <div class="ck-rf-q">${ta("stop", "Stop", "What got in the way? What will you leave behind?")}${ta("start", "Start", "What's one new thing you want to try?")}${ta("cont", "Continue", "What worked that you want to keep doing?")}</div><div class="ck-rf-fw">${ta("free", "Free write")}</div></div>`;
 }
-function ckReflRender(){ const box = $("ck-refl"); if(!box) return; const src = ckReflSrc(); box.hidden = !src; box.innerHTML = src ? ckReflHTML(src) : ""; }
+function ckReflRender(){ const box = $("ck-refl"); if(!box) return; const src = ckReflSrc(); box.hidden = !src; box.innerHTML = src ? ckReflHTML(src) : ""; const w = $("ck-refl-wrap"); if(w) w.hidden = !src; }
 function ckReflMode(mode){ const src = ckReflSrc(); if(!src) return; ckReflSave(src, "mode", mode || ""); rfModeShow($("ck-rf-box"), mode || ""); jbPreviewSoon(); }
 function ckReflRate(r){ const src = ckReflSrc(); if(!src || src.kind !== "refl") return; if(RATES[src.key] === r) delete RATES[src.key]; else RATES[src.key] = r;
   try{ localStorage.setItem(RATE_KEY, JSON.stringify(RATES)); }catch(e){}
