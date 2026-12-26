@@ -2948,13 +2948,13 @@ body.journal.pj-maz .masthead h1::after{ content:""; position:absolute; left:-.0
 .jr-emboss svg{ display:block; width:100%; height:auto; overflow:visible; }
 /* the open notebook: every page sits in one strip; the view shows two (one on a phone) and a page turn slides the strip */
 .bk-view{ container-type:inline-size; aspect-ratio:26 / 21; position:relative; overflow:hidden; overflow:clip; }
-.bk-strip{ --pg:50cqw; --pgh:calc(var(--pg) * 21 / 13); position:relative; height:var(--pgh); transform:translateX(calc(var(--pg) * var(--view, 0) * -1)); transition:transform .5s cubic-bezier(.3,.7,.2,1); }
+.bk-strip{ --pg:50cqw; --phr:1.6154; --pgr:1; --pgh:calc(var(--pg) * var(--phr)); --pu:calc(var(--pg) * var(--pgr)); position:relative; height:var(--pgh); transform:translateX(calc(var(--pg) * var(--view, 0) * -1)); transition:transform .5s cubic-bezier(.3,.7,.2,1); }
 .bk-strip.bk-instant{ transition:none; }
 .p-pg{ position:absolute; top:0; left:calc(var(--pg) * var(--at, 0)); width:var(--pg); height:var(--pgh); overflow:hidden; color:var(--p-ink); }
 .p-pg.l{ background:linear-gradient(90deg, transparent 92%, rgba(50,50,60,.1)), #FEFEFD; box-shadow:inset 1px 0 0 #E2E1DD, inset 0 1px 0 #E2E1DD, inset 0 -1px 0 #E2E1DD; }
 .p-pg.r{ background:linear-gradient(270deg, transparent 95%, rgba(50,50,60,.05)), #FEFEFD; box-shadow:inset -1px 0 0 #E2E1DD, inset 0 1px 0 #E2E1DD, inset 0 -1px 0 #E2E1DD; }
 .p-pg.is-cover, .p-pg.is-desk{ background:none; box-shadow:none; }
-.p-no{ position:absolute; bottom:1.4%; font:400 calc(var(--pg) * .05)/1 var(--p-hand); } .l > .p-no{ left:4%; } .r > .p-no{ right:4%; }
+.p-no{ position:absolute; bottom:1.4%; font:400 calc(var(--pu) * .05)/1 var(--p-hand); } .l > .p-no{ left:4%; } .r > .p-no{ right:4%; }
 .jr-pp-nav{ display:flex; align-items:center; justify-content:center; gap:14px; margin-top:14px; font-family:var(--font-label); font-weight:800; font-size:11.5px; letter-spacing:.1em; text-transform:uppercase; color:#6E6D68; flex-wrap:wrap; }
 .jr-pp-nav[hidden]{ display:none; }
 .jr-pp-btn{ width:44px; height:44px; border-radius:50%; border:1.5px solid #3A3834; background:#FFF; color:#3A3834; font-size:22px; line-height:1; cursor:pointer; display:inline-flex; align-items:center; justify-content:center; padding:0 0 2px; }
@@ -2964,33 +2964,33 @@ body.journal.pj-maz .masthead h1::after{ content:""; position:absolute; left:-.0
 .pj-jump button[aria-pressed=true], .pj-views button[aria-pressed=true]{ background:#3A3834; color:#FBF7EE; }
 .pj-views{ display:flex; flex-wrap:wrap; justify-content:center; gap:8px; margin:0 0 18px; }
 /* the title: small cut-out letters, drawn in line (Ms. Maz, Dec 22, 3:39 pm: "cut out tiles in the PJ for the headings") */
-.p-ttl{ position:absolute; left:5.5%; top:2.9%; height:calc(var(--pg) * .092); } .p-pg.r > .p-ttl{ left:auto; top:auto; right:5.5%; bottom:5.8%; } .p-ttl svg{ display:block; height:100%; width:auto; overflow:visible; }
+.p-ttl{ position:absolute; left:5.5%; top:2.9%; height:calc(var(--pu) * .092); } .p-pg.r > .p-ttl{ left:auto; top:auto; right:5.5%; bottom:5.8%; } .p-ttl svg{ display:block; height:100%; width:auto; overflow:visible; }
 /* the franchise's color (Ms. Maz, Dec 22): its name and the frame. The concept's: the line inside the frame. Where the two are close, "i like the color echoes" */
 .p-pg{ --fr:var(--p-ink); } .p-pg[data-room="kitchen"], #pj-card.p-postcard{ --fr:#3E8C5C; } .p-pg[data-room="classroom"], #pj-card.p-slide{ --fr:#C6901F; } .p-pg[data-room="competition"], #pj-card.p-plate{ --fr:#3F66B0; } .p-pg[data-room="community"], #pj-card.p-pola{ --fr:#C73E63; } #pj-card.p-note{ --fr:var(--p-ink); }
 .p-ttl .t-out{ fill:#fff; stroke:var(--fr); } .p-ttl .t-in{ fill:var(--fr); stroke:var(--fr); } .p-ttl .t-c{ fill:var(--fr); } .p-ttl .t-w{ fill:#fff; }
 .p-face::after{ content:""; position:absolute; inset:.2em; border:max(2px, .25em) solid; border-color:var(--k1, transparent) var(--k2, transparent) var(--k2, transparent) var(--k1, transparent); pointer-events:none; z-index:2; }
 .p-pola .p-face::after{ inset:.28em; } .p-plate .p-face::after{ inset:1.42em; border-radius:50%; } .p-note .p-face::after{ display:none; }
 .p-blank .p-face::after, .p-open .p-face::after{ inset:0; border:max(1.4px, .12em) solid var(--fr); } .p-plate.p-blank .p-face::after, .p-plate.p-open .p-face::after{ inset:1.42em; }
-.p-cap, .p-art, .p-sk{ position:absolute; left:calc(var(--x) * 1%); top:calc(var(--y) * 1%); width:calc(var(--w) * 1%); }
+.p-cap, .p-art, .p-sk{ position:absolute; left:calc(var(--x) * (100 - var(--w) * var(--pgr, 1)) / max(1, 100 - var(--w)) * 1%); top:calc(var(--y) * 1%); width:calc(var(--w) * var(--pgr, 1) * 1%); }
 /* captions are typed (Ms. Maz, Dec 22, 3:39 pm: "all captions get typed in a simple typrwriter style font"; "keep the plates handwritten brush and
    community polaroid title my handwritten brush too"). What the cook writes on the backs stays in handwriting */
-.p-cap{ font:400 calc(var(--pg) * .033)/1.3 var(--p-type); text-align:center; text-wrap:balance; overflow-wrap:anywhere; } .p-cap .kp-w{ --ws:1; font-size:calc(var(--pg) * .044); margin-bottom:.35em; color:var(--p-ink); overflow-wrap:normal; }
-.p-cap .kp-w.f-places{ font-size:calc(var(--pg) * .058); } .p-cap .kp-w.f-people, .p-cap .kp-w.f-cultures{ font-size:calc(var(--pg) * .066); } .p-cap .kp-w.f-occasions{ font-size:calc(var(--pg) * .033); } .p-cap .kp-w.f-flavors{ font-size:calc(var(--pg) * .04); }
+.p-cap{ font:400 calc(var(--pu) * .033)/1.3 var(--p-type); text-align:center; text-wrap:balance; overflow-wrap:anywhere; } .p-cap .kp-w{ --ws:1; font-size:calc(var(--pu) * .044); margin-bottom:.35em; color:var(--p-ink); overflow-wrap:normal; }
+.p-cap .kp-w.f-places{ font-size:calc(var(--pu) * .058); } .p-cap .kp-w.f-people, .p-cap .kp-w.f-cultures{ font-size:calc(var(--pu) * .066); } .p-cap .kp-w.f-occasions{ font-size:calc(var(--pu) * .033); } .p-cap .kp-w.f-flavors{ font-size:calc(var(--pu) * .04); }
 .p-cap .p-aw{ display:block; width:42%; margin:.35em auto 0; } .p-cap .p-aw.is-l svg{ transform:scaleX(-1); } .p-cap .p-aw svg{ display:block; width:100%; overflow:visible; }
 /* the game pieces, sketched beside the entry */
-.p-sk{ display:flex; justify-content:center; align-items:flex-start; gap:calc(var(--pg) * .022); line-height:1; } .p-cap .p-sk{ position:static; width:auto; gap:calc(var(--pg) * .012); margin-top:calc(var(--pg) * .012); }
-.p-ski{ display:block; flex:none; } .p-ski > svg{ display:block; margin:0 auto; overflow:visible; stroke-width:3.2; } .p-sk-card{ width:calc(var(--pg) * .085); } .p-sk-coin{ width:calc(var(--pg) * .105); } .p-sk-post{ width:calc(var(--pg) * .075); }
+.p-sk{ display:flex; justify-content:center; align-items:flex-start; gap:calc(var(--pu) * .022); line-height:1; } .p-cap .p-sk{ position:static; width:auto; gap:calc(var(--pu) * .012); margin-top:calc(var(--pu) * .012); }
+.p-ski{ display:block; flex:none; } .p-ski > svg{ display:block; margin:0 auto; overflow:visible; stroke-width:3.2; } .p-sk-card{ width:calc(var(--pu) * .085); } .p-sk-coin{ width:calc(var(--pu) * .105); } .p-sk-post{ width:calc(var(--pu) * .075); }
 .p-sk .p-ic *{ fill:#FEFEFD; stroke:inherit; stroke-width:2.6; stroke-linejoin:round; stroke-linecap:round; } .p-sk .is-ghost > svg{ stroke:var(--p-line); }
 .p-die{ position:relative; flex:none; width:3.1em; height:3.1em; border-radius:.55em; background:#fff; box-shadow:inset 0 0 0 .1em var(--p-ink), 0 .14em .3em rgba(0,0,0,.3); display:flex; align-items:center; justify-content:center; overflow:hidden; } .p-die .kp-w{ --ws:1; color:var(--p-ink); line-height:1; }
 .p-die .kp-w.f-times{ font-size:.98em; } .p-die .kp-w.f-places{ font-size:1em; } .p-die .kp-w.f-people{ font-size:1.2em; } .p-die .kp-w.f-cultures{ font-size:.86em; } .p-die .kp-w.f-occasions{ font-size:.415em; letter-spacing:-.02em; } .p-die .kp-w.f-flavors{ font-size:.53em; }
-.p-sk .p-die{ font-size:calc(var(--pg) * .036); background:none; box-shadow:none; border:.09em solid var(--p-ink); border-radius:.5em .7em .45em .65em / .65em .45em .7em .5em; } .p-sk .p-die.is-ghost{ border-color:var(--p-line); } .p-sk .p-die.is-ghost .kp-w{ color:#66645E; }
+.p-sk .p-die{ font-size:calc(var(--pu) * .036); background:none; box-shadow:none; border:.09em solid var(--p-ink); border-radius:.5em .7em .45em .65em / .65em .45em .7em .5em; } .p-sk .p-die.is-ghost{ border-color:var(--p-line); } .p-sk .p-die.is-ghost .kp-w{ color:#66645E; }
 /* and solid, on the backs */
 .p-tk{ position:relative; display:block; flex:none; background:var(--c); } .p-tk svg{ position:absolute; display:block; } .p-tk.is-coin{ width:3.3em; height:3.3em; border-radius:50%; box-shadow:0 0 0 .14em #fff, 0 .14em .3em rgba(0,0,0,.35), inset 0 0 0 .13em var(--c), inset 0 0 0 .2em rgba(255,255,255,.55); } .p-tk.is-coin svg{ width:2.1em; left:.6em; top:.6em; } .p-tk.is-ghost{ background:#fff; box-shadow:inset 0 0 0 .1em var(--c); }
 .p-tk.is-post{ width:2.3em; height:2.8em; background:radial-gradient(circle at .23em .23em, transparent .13em, #fff .15em) -.23em -.23em/.46em .46em; filter:drop-shadow(0 .06em .08em rgba(0,0,0,.3)); transform:rotate(-2deg); margin-top:.2em; } .p-tk.is-post + .p-tk.is-post{ transform:rotate(2.5deg); } .p-tk.is-post i{ position:absolute; inset:.24em; background:var(--c); } .p-tk.is-post svg{ width:1.6em; left:.35em; top:.6em; }
 .p-chip{ position:relative; display:inline-block; width:1.35em; height:1.35em; border-radius:.28em; background:var(--c); vertical-align:-.32em; margin-right:.3em; -webkit-text-stroke:0; } .p-chip svg{ position:absolute; left:.2em; top:.2em; width:.95em; height:.95em; }
 .p-art svg, .p-arw svg{ display:block; width:100%; height:auto; overflow:visible; } .p-pen{ fill:none; stroke:var(--p-ink); stroke-width:2.5; stroke-linecap:round; stroke-linejoin:round; }
 /* one entry: 20em wide at any size */
-.p-it{ position:absolute; left:calc(var(--x) * 1%); top:calc(var(--y) * 1%); width:20em; font-size:calc(var(--pg) * var(--w) / 2000); transform:rotate(var(--r, 0deg)); display:block; transition:transform .22s ease; margin:0; padding:0; border:0; background:none; color:inherit; text-align:left; line-height:1.3; letter-spacing:0; text-transform:none; }
+.p-it{ position:absolute; left:calc(var(--x) * (100 - var(--w) * var(--pgr, 1)) / max(1, 100 - var(--w)) * 1%); top:calc(var(--y) * 1%); width:20em; font-size:calc(var(--pu) * var(--w) / 2000); transform:rotate(var(--r, 0deg)); display:block; transition:transform .22s ease; margin:0; padding:0; border:0; background:none; color:inherit; text-align:left; line-height:1.3; letter-spacing:0; text-transform:none; }
 button.p-it{ cursor:pointer; } button.p-it:hover{ transform:rotate(0deg) translateY(-.2em) scale(1.02); z-index:5; } button.p-it:focus-visible{ outline:2px solid var(--p-ink); outline-offset:.6em; }
 .p-it.is-out{ visibility:hidden; } .p-it.is-flash{ animation:p-flash 1.4s ease; } @keyframes p-flash{ 30%{ transform:rotate(0deg) scale(1.07); } }
 .p-mnt{ display:block; position:relative; width:100%; height:100%; } .p-mats{ position:absolute; inset:0; display:block; filter:drop-shadow(0 .05em .06em rgba(30,25,20,.28)); } .p-mats i{ position:absolute; display:block; background:var(--fr); }
@@ -3080,6 +3080,82 @@ button.p-it{ cursor:pointer; } button.p-it:hover{ transform:rotate(0deg) transla
 .p-words{ max-width:7in; margin:0 auto; } .p-word{ break-inside:avoid; border-top:1px solid #1B1A19; padding:12px 0 14px; font-size:13.5px; line-height:1.5; color:#1B1A19; } .p-word h3{ margin:0; font:600 18px/1.2 'Outfit',sans-serif; } .p-word .p-wh{ margin:2px 0 8px; font:700 11.5px/1.4 'Hanken Grotesk',sans-serif; } .p-word h4{ margin:8px 0 0; font:700 11.5px/1.4 'Hanken Grotesk',sans-serif; letter-spacing:0; text-transform:none; } .p-word p{ margin:0; white-space:pre-wrap; } .p-word .p-ph{ width:1.7in; height:1.3in; margin-top:6px; }
 @media (max-width:700px){ .bk-view{ aspect-ratio:13 / 21; } .bk-strip{ --pg:100cqw; } .jr-book{ margin-inline:auto; } #pj-lift{ padding:20px 12px; } .pj-tools{ margin-top:22px; } .pj-tools button, .pj-tools a, .pj-tools label{ padding:0 13px; font-size:14px; } }
 @media (prefers-reduced-motion:reduce){ .bk-strip, .p-it, #pj-lift, .pj-tools{ transition:none; } .p-it.is-flash{ animation:none; } }
+/* ---------- The Process Journal page (Ms. Maz, Dec 26) ----------
+   "The heading is too big, the booklet doesn't feel center stage, and the navigation buttons are under the journal." Then: "could the
+   tabs go down the right side of the notebook? can the franchise name be bigger on each page? could the header become a sidebar on
+   the left?" Same open notebook, same pages. On a computer: the masthead as a sidebar, the whole spread on the first screen, the
+   chapters as tabs down its right edge (filled = go there, white = the one you're in, as with the nav pills), the page arrows beside it. */
+.p-ttl{ top:2.3%; height:calc(var(--pu) * .13); }
+body.journal header.masthead{ padding:12px 20px 4px; }
+body.journal .brand-nav{ margin-bottom:10px; }
+body.journal .mast-lockup{ gap:12px; }
+body.journal .mast-lockup .mast-logo svg{ height:46px; }
+body.journal .masthead h1, body.journal.pj-maz .masthead h1{ font-size:30px; }
+body.journal .masthead .tagline{ font-size:10.5px; letter-spacing:.26em; margin-top:4px; }
+body.journal main{ position:relative; padding-top:10px; }
+.pj-tabs{ display:flex; align-items:flex-end; justify-content:space-between; gap:10px; min-height:38px; padding:0; }
+.pj-tabs .pj-jump{ display:flex; flex-wrap:nowrap; justify-content:flex-start; gap:4px; margin:0; min-width:0; overflow-x:auto; scrollbar-width:none; }
+.pj-tabs .pj-jump::-webkit-scrollbar{ display:none; }
+/* binder tabs (Ms. Maz, Dec 26: "a handwritten binder tab, a little different in color, like a real binder tab, maybe pastel"):
+   pastel dividers labeled in the journal's hand; the chapter you're in sticks out further, outlined in ink */
+.pj-tabs .pj-jump button{ --tp:#E4DFD4; flex:none; min-height:34px; padding:0 13px; border:0; border-radius:11px 11px 0 0; background:var(--tp); color:#1F1E1B;
+  font:400 18px/1 var(--p-hand, 'Shadows Into Light', cursive); letter-spacing:0; box-shadow:1px -1px 0 rgba(31,30,27,.08), inset 0 2px 0 rgba(255,255,255,.5); cursor:pointer; }
+.pj-tabs .pj-jump button[data-room=kitchen]{ --tp:#CDE7D4; } .pj-tabs .pj-jump button[data-room=classroom]{ --tp:#F5E2A4; }
+.pj-tabs .pj-jump button[data-room=competition]{ --tp:#CAD9F2; } .pj-tabs .pj-jump button[data-room=community]{ --tp:#F3C9D5; }
+.pj-tabs .pj-jump button[aria-pressed=true]{ min-height:40px; margin-bottom:-1px; border:1.5px solid #1F1E1B; border-bottom:0; position:relative; z-index:2; }
+.pj-tabs .pj-jump button:focus-visible, .pj-findbtn:focus-visible, .pj-sideback:focus-visible{ outline:2px solid #1F1E1B; outline-offset:2px; }
+.pj-findbtn{ flex:none; width:38px; height:38px; margin-bottom:5px; border-radius:50%; border:1.5px solid #3A3834; background:#FFF; color:#3A3834; display:inline-flex; align-items:center; justify-content:center; gap:8px; cursor:pointer; padding:0; }
+.pj-findbtn svg{ width:17px; height:17px; flex:none; } .pj-findbtn[aria-expanded=true]{ background:#3A3834; color:#FBF7EE; } .pj-findbtn[hidden]{ display:none; }
+.pj-findslot{ max-width:1040px; margin:0 auto 10px; } .pj-findslot[hidden]{ display:none; } .pj-findslot .jr-find{ margin:0; }
+@media (max-width:999px){ .pj-side{ display:none; } }
+.jr-cover-print .p-pg.l, .jr-cover-print .p-pg.r{ background:#FEFEFD; box-shadow:inset 0 0 0 1px #E2E1DD; }   /* printed one page to a sheet */
+.jr-book.is-bare > .pj-views{ margin:18px 0 0; }
+@media (min-width:701px){
+  .bk-view{ aspect-ratio:34 / 22; }
+  .bk-strip{ --phr:1.2941; --pgr:.8011; }   /* letter-shaped pages (17:22) */
+  .jr-book:not(.is-bare){ position:relative; left:-17px; width:clamp(min(440px, 100% - 164px), var(--jr-room, 9999px) * 34 / 22, min(1280px, 100% - 164px)); max-width:none; margin:0 auto 18px; }
+  .jr-book:not(.is-bare) > .pj-views{ position:absolute; left:0; top:calc(100cqw * 22 / 34 + 6px); margin:0; gap:6px; flex-wrap:nowrap; }
+  .jr-book:not(.is-bare) > .pj-views button{ min-height:32px; padding:0 12px; font-size:12.5px; }
+  .jr-book .pj-tabs{ position:absolute; top:22px; left:calc(100% - 1px); z-index:3; flex-direction:column; align-items:flex-start; justify-content:flex-start; gap:10px; min-height:0; }
+  .jr-book .pj-tabs .pj-jump{ flex-direction:column; align-items:flex-start; gap:6px; overflow:visible; }
+  .jr-book .pj-tabs .pj-jump button{ writing-mode:vertical-rl; min-height:0; width:34px; padding:16px 0; border:0; border-radius:0 12px 12px 0; font-size:19px;
+    box-shadow:1px 1px 0 rgba(31,30,27,.08), inset -2px 0 0 rgba(255,255,255,.5); }
+  .jr-book .pj-tabs .pj-jump button[aria-pressed=true]{ width:42px; min-height:0; margin:0 0 0 -1px; border:1.5px solid #1F1E1B; border-left:0; }
+  .jr-book .pj-tabs .pj-findbtn{ margin:6px 0 0 1px; }
+  .jr-book .jr-pp-nav{ margin-top:10px; min-height:20px; }
+  .jr-book .jr-pp-nav .jr-pp-btn{ position:absolute; top:calc(100cqw * 11 / 34 - 22px); }
+  .jr-book .jr-pp-nav .jr-pp-btn:first-child{ left:-62px; } .jr-book .jr-pp-nav .jr-pp-btn:last-child{ right:-96px; }
+  body.journal #screen-journal > .nv-top{ position:absolute; left:20px; right:20px; top:-51px; min-height:44px; margin:0; padding:0; border:0; pointer-events:none; }
+  body.journal #screen-journal > .nv-top > *{ pointer-events:auto; }
+  body.journal #screen-journal > .nv-top .crumb{ visibility:hidden; }
+}
+@media (min-width:1000px){
+  body.journal main{ max-width:1320px; }
+  body.journal:not(.pj-building) .mast-lockup{ display:none; }
+  body.journal:not(.pj-building) header.masthead{ padding-bottom:0; }
+  body.journal:not(.pj-building) #screen-journal > .nv-top{ display:none; }
+  #screen-journal:not(.is-building) #journal-body{ display:grid; grid-template-columns:auto minmax(0, 1fr); column-gap:12px; align-items:start; }
+  #screen-journal:not(.is-building) #journal-body > *{ grid-column:2; }
+  #screen-journal:not(.is-building) #journal-body > .pj-side{ grid-column:1; grid-row:1 / span 4; position:sticky; top:16px; }
+  #screen-journal:not(.is-building) #journal-body > .jr-book.is-bare, #screen-journal:not(.is-building) #journal-body > .pj-findslot{ width:100%; }
+  /* Ms. Maz, Dec 26: "could the heading be turned fully sideways so that it runs up the left side of the screen?" */
+  .pj-side{ display:flex; flex-direction:column; align-items:center; gap:12px; height:max(440px, calc(100svh - 86px - var(--nv-h, 68px))); }
+  .pj-sideback{ flex:none; width:40px; height:40px; padding:0 0 2px; border-radius:50%; border:1.5px solid #3A3834; background:#FFF; color:#3A3834; font:500 20px/1 var(--font-body, 'Outfit', sans-serif); display:inline-flex; align-items:center; justify-content:center; cursor:pointer; }
+  .pj-side-logo svg{ display:block; width:72px; height:auto; }
+  .pj-side-name{ margin-top:auto; display:flex; flex-direction:column; align-items:flex-start; gap:8px; writing-mode:vertical-rl; transform:rotate(180deg); }
+  .pj-side-title{ position:relative; margin:0; white-space:nowrap; font-family:var(--font-display); font-weight:400; font-variation-settings:'opsz' 144;
+    font-size:min(76px, max(40px, calc((100svh - 240px - var(--nv-h, 68px)) / 6.9))); line-height:1; letter-spacing:-.01em; color:var(--ink); }
+  .pj-maz .pj-side-title{ font-family:var(--pj-brush); letter-spacing:0; }
+  .pj-side-tag{ margin:0; white-space:nowrap; font-family:var(--font-label); font-size:11px; font-weight:600; letter-spacing:.3em; text-transform:uppercase; color:#3A3834; }
+}
+@media (max-width:700px){
+  .jr-book:not(.is-bare){ display:flex; flex-direction:column; }
+  .jr-book > .pj-views{ order:-1; margin:0 0 12px; }
+  .jr-book .jr-pp-nav{ position:sticky; bottom:calc(var(--nv-h, 70px) + 8px); z-index:5; width:max-content; margin:10px auto 0; padding:5px 8px; background:#FFF; border:1px solid var(--line); border-radius:999px; box-shadow:0 4px 14px rgba(31,30,27,.12); }
+  body.journal #screen-journal > .nv-top .crumb{ display:none; }
+  body.journal #screen-journal > .nv-top{ margin-bottom:12px; }
+}
+
 
 /* ---------- One cook, start to finish: the brief, free writes along the way, the cook ---------- */
 .jr-step{ display:flex; align-items:center; gap:10px; padding:9px 16px; background:#FFFFFF; border-top:1px solid var(--line);
@@ -7728,7 +7804,7 @@ const MASTHEAD = {
   },
   journal:{
     title:'Process Journal',
-    tagline:"Artifacts of Learning",
+    tagline:"Stories from My Kitchen",
     sub:""
   },
   blog:{
@@ -8032,7 +8108,7 @@ function show(name){
   document.body.classList.toggle("csc", mode==="csc");
   document.body.classList.toggle("comp", mode==="comp");
   document.body.classList.toggle("csm", mode==="csm");
-  document.body.classList.toggle("home", mode==="home" || mode==="journal");   // the journal keeps the full-size masthead
+  document.body.classList.toggle("home", mode==="home");   // the journal has a slim masthead of its own (Dec 26), so the notebook fits the first screen
   document.body.classList.toggle("journal", mode==="journal");
   document.body.classList.toggle("blog", mode==="blog");
   setMasthead(mode);
@@ -10367,10 +10443,11 @@ function pjHydrate(root){
 let JR_BK = null;
 function jrCoverHTML(model, pub){
   const est = jrEstLabel(pub ? (model.length ? model[0].t : Date.now()) : jrStartedAt(model)), leather = `<div class="jr-leather" role="img" aria-label="Process Journal, ${esc(est.replace(/^EST\./, "est."))}"><div class="jr-emboss">${jrEmbossSVG(est)}</div></div>`;
-  if(!model.length) return `<div class="jr-book no-print is-bare" id="jr-cover">${leather}</div>`;
+  if(!model.length) return `<div class="jr-book no-print is-bare" id="jr-cover">${leather}${pubSwitchHTML()}</div>`;
   return `<div class="jr-book no-print" id="jr-cover"><template id="pj-cover">${leather}</template>
+    <div class="pj-tabs no-print"><div class="pj-jump" id="pj-jump" role="group" aria-label="Chapters" hidden></div>${pub ? "" : `<button type="button" class="pj-findbtn" id="pj-findbtn" aria-label="Search your journal" aria-expanded="false" aria-controls="pj-findslot" onclick="jrFindOpen()" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>`}</div>
     <div class="bk-view" id="bk-view" tabindex="-1"><div class="bk-strip" id="bk-strip"></div></div>
-    <div class="jr-pp-nav" id="jr-pp-nav" hidden></div><div class="pj-jump" id="pj-jump" hidden></div>
+    <div class="jr-pp-nav" id="jr-pp-nav" hidden></div>${pubSwitchHTML()}
   </div>`;
 }
 function jrBookBuild(model, pub){
@@ -10388,6 +10465,7 @@ function jrBookBuild(model, pub){
 function jrBookLayout(want, keep){
   const BK = JR_BK, strip = $("bk-strip"), view = $("bk-view"); if(!BK || !strip || !view) return;
   if(want) BK.want = want;
+  jrFit();
   const w = view.clientWidth; if(!w) return;                         // not showing yet: the ResizeObserver lays it out when it is
   BK.w = w; BK.per = jrPpPerView();
   if(!keep || !BK.pages.length){
@@ -10434,6 +10512,33 @@ function jrBookShow(at, instant){
 function jrBookTurn(d){ const BK = JR_BK; if(!BK) return; const stops = jrBookStops(); jrBookShow(stops[Math.max(0, Math.min(stops.length - 1, (BK.si || 0) + d))]); }
 function jrBookRoom(r){ const BK = JR_BK; if(!BK) return; const k = BK.pages.findIndex(p=>p.room === r); if(k >= 0) jrBookShow(k); }
 function jrPpPerView(){ try{ return matchMedia("(max-width:700px)").matches ? 1 : 2; }catch(e){ return 2; } }
+/* Ms. Maz, Dec 26: the whole open notebook on the first screen, the chapters and page arrows right at it, nothing to scroll for.
+   On a computer the notebook is as big as the screen's height allows, between the masthead and the bar at the bottom. */
+function jrFit(){
+  const b = $("jr-cover"), v = $("bk-view"); if(!b || !v) return;
+  const bar = document.querySelector(".nv-bar"), bh = bar && getComputedStyle(bar).display !== "none" ? Math.round(bar.getBoundingClientRect().height) : 0;
+  document.body.style.setProperty("--nv-h", bh + "px");
+  if(jrPpPerView() === 1){ b.style.removeProperty("--jr-room"); return; }
+  const top = v.getBoundingClientRect().top + (window.scrollY || 0);
+  b.style.setProperty("--jr-room", Math.max(0, Math.floor(window.innerHeight - top - bh - 40)) + "px");
+}
+let JR_FIT_T = 0;
+window.addEventListener("resize", ()=>{ clearTimeout(JR_FIT_T); JR_FIT_T = setTimeout(()=>{ if(JR_BK && document.body.classList.contains("journal")) jrFit(); }, 120); });
+/* search moves up beside the chapter tabs: the button opens it above the notebook */
+function jrFindPlace(){
+  const f = $("jr-find"), slot = $("pj-findslot"), btns = document.querySelectorAll(".pj-findbtn");
+  btns.forEach(b=>b.hidden = !f);
+  if(!f || !slot) return;
+  slot.appendChild(f);
+  const on = !!(JR_FIND.q || JR_FIND.rooms.size || JR_FIND.cids.size);
+  slot.hidden = !on; btns.forEach(b=>b.setAttribute("aria-expanded", on));
+}
+function jrFindOpen(){
+  const slot = $("pj-findslot"); if(!slot) return;
+  slot.hidden = !slot.hidden; document.querySelectorAll(".pj-findbtn").forEach(b=>b.setAttribute("aria-expanded", !slot.hidden));
+  jrFit();
+  if(!slot.hidden){ const q = $("jf-q"); if(q) q.focus(); }
+}
 try{ matchMedia("(max-width:700px)").addEventListener("change", ()=>jrBookLayout(null, true)); }catch(e){}
 // opens the notebook at an entry (an entry folded into a record opens the record)
 function pjRefOf(id){ const n = NOTES[id], f = n && n.from; return f && f.kind === "refl" && journalReflectionHas(f.key) ? "refl:" + f.key : f && f.kind === "score" && JOURNAL[f.key] ? "score:" + f.key : "note:" + id; }
@@ -10548,8 +10653,8 @@ async function jrCoverForPrint(){
   const cover = $("jr-cover"), BK = JR_BK; if(!cover) return null;
   const c = document.createElement("div"); c.className = "jr-book jr-cover-print" + (pjHers() ? " pj-maz" : "");
   c.style.setProperty("--jr-art-cover", getComputedStyle(cover).getPropertyValue("--jr-art-cover").trim());   // the print window gets only the first <style>
-  const pg = 336; let h = cover.querySelector(".jr-leather") ? cover.querySelector(".jr-leather").outerHTML : "";
-  if(BK) for(let i = 2; i < BK.pages.length; i += 2) h += `<div class="bk-sheet"><div class="bk-view" style="width:${2 * pg}px;height:${(pg * 21 / 13).toFixed(1)}px"><div class="bk-strip" style="--pg:${pg}px">${[0, 1].map(k=>BK.pages[i + k] ? `<div class="p-pg ${k ? "r" : "l"}" data-room="${BK.pages[i + k].room || ""}" style="--at:${k}">${pjPageHTML(BK.pages[i + k], i + k - 2, BK.pages.slice(2), { pub:BK.pub })}</div>` : "").join("")}</div></div></div>`;
+  const pg = 660; let h = cover.querySelector(".jr-leather") ? cover.querySelector(".jr-leather").outerHTML : "";
+  if(BK) for(let i = 2; i < BK.pages.length; i += 1) h += `<div class="bk-sheet"><div class="bk-view" style="width:${pg}px;height:${(pg * 22 / 17).toFixed(1)}px"><div class="bk-strip" style="--pg:${pg}px;--phr:1.2941;--pgr:.8011">${[0].map(k=>BK.pages[i + k] ? `<div class="p-pg ${(i + k) % 2 ? "r" : "l"}" data-room="${BK.pages[i + k].room || ""}" style="--at:${k}">${pjPageHTML(BK.pages[i + k], i + k - 2, BK.pages.slice(2), { pub:BK.pub })}</div>` : "").join("")}</div></div></div>`;
   const head = document.querySelector("#journal-report .rc-masthead");
   if(BK && BK.shown.length) h += (head ? head.outerHTML : "") + `<div class="p-words">${BK.pages.slice(2).map(p=>p.items.map(it=>it.m ? pjWordsHTML(it.m) : "").join("")).join("")}</div>`;
   c.innerHTML = h; await pjHydrate(c);
@@ -10594,6 +10699,16 @@ async function pubPhoto(id){
   PUB_PHOTOS.set(id, p); p.then(b=>{ if(!b) PUB_PHOTOS.delete(id); }); return p;
 }
 // the switch above the notebook: there once something is public
+/* Ms. Maz, Dec 26: on a computer the masthead becomes a sidebar on the left: the roundel, the journal's name and tagline, the way
+   back and search. On a phone (and a narrow window) the slim masthead stays on top and only the journal switch shows here. */
+function pjSideHTML(pub){
+  const m = MASTHEAD.journal, n = NAV.journal(), back = n && n.back ? n.back[0] : "";
+  return `<aside class="pj-side no-print" aria-label="Process Journal">
+    ${back ? `<button type="button" class="pj-sideback" onclick="navDo('back')" aria-label="Back to ${esc(back)}" title="${esc(back)}"><span aria-hidden="true">\u2190</span></button>` : ""}
+    <div class="pj-side-logo" aria-hidden="true">${MAST_LOGOS.journal}</div>
+    <div class="pj-side-name"><h1 class="pj-side-title">${m.title}</h1>${m.tagline ? `<p class="pj-side-tag">${esc(m.tagline)}</p>` : ""}</div>
+  </aside>`;
+}
 function pubSwitchHTML(){
   if(!PUB.entries || !Object.keys(PUB.entries).length) return "";
   const b = (v, t)=>`<button type="button" aria-pressed="${PUB.view === v}" onclick="pubView('${v}')">${t}</button>`;
@@ -10603,7 +10718,7 @@ function pubView(v){ PUB.view = v; setRoute(v === "maz" ? "journal/msmaz" : "jou
 function goPublicJournal(){ PUB.view = "maz"; renderJournal(); show("journal"); setRoute("journal/msmaz"); window.scrollTo && window.scrollTo(0, 0); }
 function renderPublicJournal(){
   const list = pubList();
-  $("journal-body").innerHTML = pubSwitchHTML() + jrCoverHTML(list, true);
+  $("journal-body").innerHTML = pjSideHTML(true) + jrCoverHTML(list, true);
   jrBookBuild(list, true); jrBookLayout("newest");
 }
 function pubStart(){                            // on the journal page: read it now, then every minute
@@ -11530,7 +11645,7 @@ function renderJournal(){
   const refls = byNew(reflsO);
   const empty = !refls.length && !seasonCooks.length && !scs.length && !comms.length && !kits.length && !frees.length;
   const model = pjModel();
-  $("journal-body").innerHTML = `${pubSwitchHTML()}${jrCoverHTML(model)}
+  $("journal-body").innerHTML = `${pjSideHTML(false)}<div class="pj-findslot no-print" id="pj-findslot" hidden></div>${jrCoverHTML(model)}
     <div class="panel jr-panel">
       ${empty ? "" : jrFindHTML()}
       <p class="lede">${journalBlurb()}</p>
@@ -11587,8 +11702,10 @@ function renderJournal(){
     </div>`;
   hydrateMedia();
   jbAttach();
+  jrFindPlace();                                    // search goes up beside the chapter tabs (Dec 26)
   jrBookBuild(model);                               // the entries go into the notebook (laid out by jrFindApply)
   jrFindApply();
+  setTimeout(()=>{ if(JR_BK) jrBookLayout(null, true); }, 60);   // once the bar at the bottom is painted, fit the notebook again
   jrHydratePosts();
   bkRenderStrip(); bkRestoredNote();
   syncPaint(); syncStart();                         // the account row, and Firebase loading in the background
@@ -11870,7 +11987,7 @@ function jbTint(){ const b = $("jr-build"), r = $("ck-room"); if(b){ b.dataset.r
 function jbAttach(){ const slot = $("jr-builder-slot"); if(slot && JB_EL && JB_EL.parentNode !== slot) slot.appendChild(JB_EL); }
 // The cook page is a page of its own (Dec 23): its top line, with the way back, sits right above it.
 function jbScroll(){ setTimeout(()=>{ const t = document.querySelector("#screen-journal .nv-top") || $("jr-build"); if(t && t.scrollIntoView){ try{ t.scrollIntoView({ block:"start", behavior:"instant" }); }catch(e){ t.scrollIntoView(true); } } }, 30); }
-function jbPageSync(){ const sc = $("screen-journal"); if(sc) sc.classList.toggle("is-building", !!JB_OPEN); }
+function jbPageSync(){ const sc = $("screen-journal"); if(sc) sc.classList.toggle("is-building", !!JB_OPEN); document.body.classList.toggle("pj-building", !!JB_OPEN); }
 function jbOpen(id, preset){
   if(CK_ENTRY && CK_ENTRY !== id && NOTES[CK_ENTRY] && $("cook-form")) ckSaveDraft();   // the page that was open stays as it was
   const onJournal = $("screen-journal") && $("screen-journal").classList.contains("active");
